@@ -15,10 +15,38 @@ import styles from './Hero.module.css';
  * B. Hero — the statement. Giant type with deliberate breaks, an abstract 3D
  * BEYOND symbol and drifting light, all reacting to the pointer.
  */
+/** Marker rhythm across the headline: two words plain, the third highlighted. */
+const isMarked = (wordIndex: number) => wordIndex % 3 === 2;
+
+/** A headline word painted with the glowing Signal Lime marker as the page scrolls. */
+function Marked({ children }: { children: string }) {
+  return (
+    <span className={styles.hl} data-hl>
+      <span className={styles.hlMark} aria-hidden="true" />
+      <span className={styles.hlText}>{children}</span>
+      <span className={styles.hlInk} aria-hidden="true">
+        {children}
+      </span>
+    </span>
+  );
+}
+
+/** Renders a line's words, wrapping the ones that fall on the marker rhythm. */
+function words(text: string, startIndex: number) {
+  return text.split(' ').map((word, i) => (
+    <Fragment key={i}>
+      {i > 0 ? ' ' : null}
+      {isMarked(startIndex + i) ? <Marked>{word}</Marked> : word}
+    </Fragment>
+  ));
+}
+
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const scrollTo = useScrollTo();
   const secondary = hasPublishedWork ? hero.secondary : hero.secondaryFallback;
+  const l2Start = hero.titleLines[0].split(' ').length;
+  const l3Start = l2Start + hero.titleLines[1].split(' ').length;
 
   useGSAP(
     () => {
@@ -45,7 +73,21 @@ export function Hero() {
         .from(q(`.${styles.meta} > *`), { opacity: 0, y: -10, stagger: 0.07, duration: 0.9 }, 0.45)
         .from(q(`.${styles.author}, .${styles.audience}, .${styles.subtitle}`), { opacity: 0, y: 28, stagger: 0.08, duration: 1.2 }, 0.55)
         .from(q(`.${styles.actions} > *`), { opacity: 0, y: 22, stagger: 0.1, duration: 1.1 }, 0.72)
-        .from(q(`.${styles.cue}`), { opacity: 0, duration: 1 }, 1.2);
+        .from(q(`.${styles.cue}`), { opacity: 0, duration: 1 }, 1.2)
+        .set(q(`.${styles.title} .${styles.mask}`), { overflow: 'visible' });
+
+      /* ---- Scroll: the first scroll paints the marked words with the glowing
+         marker (in time, while the headline is still on screen); scrolling
+         back to the very top wipes it off again. */
+      const marks = q('[data-hl]');
+      if (marks.length) {
+        const paint = gsap.timeline({
+          scrollTrigger: { trigger: el, start: 'top+=8 top', toggleActions: 'play none none reverse' },
+        });
+        marks.forEach((m, i) =>
+          paint.fromTo(m, { '--p': 0 }, { '--p': 1, duration: 0.85, ease: 'power2.inOut' }, i * 0.32),
+        );
+      }
 
       const offReveal = onIntroReveal(() => tl.play());
 
@@ -141,7 +183,7 @@ export function Hero() {
           <h1 id="hero-title" className={styles.title}>
             <span className={`${styles.line} ${styles.l1}`}>
               <span className={styles.mask}>
-                <span className={styles.lineInner}>{hero.titleLines[0]}</span>
+                <span className={styles.lineInner}>{words(hero.titleLines[0], 0)}</span>
               </span>
             </span>{' '}
             <span className={`${styles.line} ${styles.l2}`}>
@@ -149,7 +191,9 @@ export function Hero() {
                 <Fragment key={i}>
                   {i > 0 ? ' ' : null}
                   <span className={`${styles.mask} ${styles.word}`}>
-                    <span className={styles.lineInner}>{word}</span>
+                    <span className={styles.lineInner}>
+                      {isMarked(l2Start + i) ? <Marked>{word}</Marked> : word}
+                    </span>
                   </span>
                 </Fragment>
               ))}
@@ -157,7 +201,7 @@ export function Hero() {
             <span className={`${styles.line} ${styles.l3}`}>
               <span className={styles.mask}>
                 <span className={styles.lineInner}>
-                  {hero.titleLines[2]}
+                  {words(hero.titleLines[2], l3Start)}
                   <span className={styles.dot} aria-hidden="true" />
                   <span className="visually-hidden">.</span>
                 </span>

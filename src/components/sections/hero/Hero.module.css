@@ -123,6 +123,54 @@
   padding-inline-start: clamp(0rem, 8vw, 9rem);
 }
 
+/* ---- Glowing marker: Signal Lime painted behind a word, right to left ---- */
+
+.hl {
+  --p: 0;
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.hlMark {
+  position: absolute;
+  inset: 0.12em -0.06em 0.05em;
+  z-index: -1;
+  border-radius: 0.04em;
+  background: var(--c-lime);
+  box-shadow:
+    0 0 0.28em rgb(199 243 74 / 0.55),
+    0 0 0.9em rgb(199 243 74 / 0.3);
+  transform: scaleX(var(--p));
+  transform-origin: 100% 50%;
+}
+
+.hlText {
+  position: relative;
+}
+
+/* Charcoal copy of the word, revealed exactly where the marker has passed */
+.hlInk {
+  position: absolute;
+  inset: 0;
+  color: var(--c-ink);
+  white-space: nowrap;
+  clip-path: inset(-0.3em -0.1em -0.3em calc((1 - var(--p)) * 100%));
+  pointer-events: none;
+}
+
+.hl + .dot {
+  margin-inline-start: 0.18em;
+}
+
+:global(html[data-motion='reduced']) .hl {
+  --p: 1;
+}
+
+:global(html[data-motion='reduced']) .title .mask {
+  overflow: visible;
+}
+
 .dot {
   display: inline-block;
   width: 0.19em;
