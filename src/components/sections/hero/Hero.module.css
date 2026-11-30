@@ -22,7 +22,7 @@
   height: 70vmax;
   inset-inline-end: -18vmax;
   top: -22vmax;
-  background: radial-gradient(closest-side, rgb(53 92 255 / 0.34), rgb(53 92 255 / 0.08) 55%, transparent 72%);
+  background: radial-gradient(closest-side, rgb(245 246 248 / 0.075), rgb(245 246 248 / 0.018) 55%, transparent 72%);
 }
 
 
@@ -39,9 +39,9 @@
   position: absolute;
   z-index: 0;
   inset-inline-end: max(2vw, calc((100vw - var(--container)) / 2 - 2vw));
-  top: clamp(5.25rem, 10vh, 7.5rem);
-  width: min(23vw, 22rem);
-  opacity: 0.9;
+  top: clamp(10rem, 19vh, 12rem);
+  width: min(19vw, 18.5rem);
+  opacity: 0.95;
 }
 
 .inner {
@@ -84,7 +84,7 @@
   align-self: end;
   font-family: var(--font-en);
   font-size: clamp(3.4rem, 0.6rem + 9.2vw, 10.75rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.04em;
   color: var(--c-white);
@@ -147,12 +147,12 @@
   display: grid;
   gap: 0.2rem;
   padding-inline-start: 1rem;
-  border-inline-start: 3px solid var(--c-cobalt);
+  border-inline-start: 3px solid var(--c-lime);
 }
 
 .authorName {
   font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   color: var(--fg-strong);
 }

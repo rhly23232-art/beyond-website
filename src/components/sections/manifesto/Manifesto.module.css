@@ -25,7 +25,7 @@
   grid-column: 1 / span 11;
   font-family: var(--font-en);
   font-size: clamp(2.4rem, 0.9rem + 5.4vw, 7rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.035em;
   text-wrap: initial;
@@ -41,8 +41,8 @@
   z-index: 1;
 }
 
-.wordWrap[data-tone='cobalt'] .word {
-  color: #7f9bff;
+.wordWrap[data-tone='silver'] .word {
+  color: var(--c-silver);
 }
 
 .wordWrap[data-tone='strong'] .word {
@@ -307,5 +307,25 @@
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .statementBody {
     grid-column: 3 / -1;
+  }
+}
+
+/* Reduced motion on desktop: no pinned scene — the three steps simply stack. */
+@media (min-width: 1024px) {
+  :global(html[data-motion='reduced']) .scene {
+    height: auto;
+    min-height: 0;
+  }
+
+  :global(html[data-motion='reduced']) .bigWords {
+    display: none;
+  }
+
+  :global(html[data-motion='reduced']) .steps {
+    gap: 3rem;
+  }
+
+  :global(html[data-motion='reduced']) .step {
+    grid-area: auto;
   }
 }

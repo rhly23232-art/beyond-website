@@ -45,11 +45,11 @@
 }
 
 .body li::marker {
-  color: var(--c-cobalt);
+  color: var(--c-lime);
 }
 
 .body a {
-  color: var(--c-cobalt-deep);
+  color: var(--c-lime);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

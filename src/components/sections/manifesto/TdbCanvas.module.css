@@ -5,8 +5,8 @@
   width: 100%;
   border-radius: var(--r-xl);
   background:
-    radial-gradient(80% 70% at 50% 45%, rgb(53 92 255 / 0.14), transparent 70%),
-    linear-gradient(180deg, rgb(36 43 57 / 0.55), rgb(23 28 39 / 0.55));
+    radial-gradient(80% 70% at 50% 45%, rgb(245 246 248 / 0.031), transparent 70%),
+    linear-gradient(180deg, rgb(46 46 46 / 0.55), rgb(36 36 36 / 0.55));
   box-shadow: inset 0 0 0 1px rgb(245 246 248 / 0.08);
   overflow: visible;
   isolation: isolate;
@@ -54,7 +54,7 @@
 
 .links path {
   fill: none;
-  stroke: rgb(140 164 255 / 0.75);
+  stroke: rgb(199 243 74 / 0.75);
   stroke-width: 0.28;
   stroke-dasharray: 1 1;
 }
@@ -213,8 +213,8 @@
 
 .block[data-kind='hero'] .solid {
   background:
-    radial-gradient(70% 90% at 15% 85%, rgb(232 237 255 / 0.18), transparent 60%),
-    linear-gradient(135deg, var(--c-cobalt) 0%, var(--c-cobalt-deep) 60%, #1a2fa8 100%);
+    radial-gradient(70% 90% at 15% 85%, rgb(245 246 248 / 0.18), transparent 60%),
+    linear-gradient(135deg, var(--c-lime) 0%, var(--c-lime) 60%, var(--c-graphite-deep) 100%);
 }
 
 .block[data-kind='text'] .solid {
@@ -238,7 +238,7 @@
 }
 
 .block[data-kind='card'] .solid {
-  background: rgb(36 43 57 / 0.9);
+  background: rgb(46 46 46 / 0.9);
   box-shadow: inset 0 0 0 1px rgb(245 246 248 / 0.1);
 }
 
@@ -248,7 +248,7 @@
   top: 14%;
   width: 16%;
   aspect-ratio: 1;
-  border: 1.5px solid #a9bbff;
+  border: 1.5px solid #c7f34a;
 }
 
 .lineA,
@@ -304,7 +304,7 @@
 .codeHead i {
   width: 6px;
   height: 6px;
-  background: #a9bbff;
+  background: #c7f34a;
 }
 
 .code p {
@@ -316,11 +316,11 @@
 }
 
 .tag {
-  color: #8ca4ff;
+  color: #c7f34a;
 }
 
 .attr {
-  color: #cfd8ff;
+  color: #e4e4e6;
 }
 
 .live {
@@ -333,7 +333,7 @@
   gap: 0.4rem;
   padding: 0.35rem 0.6rem;
   border-radius: 6px;
-  background: var(--c-cobalt);
+  background: var(--c-lime);
   color: var(--c-white);
   font-family: var(--font-en);
   font-size: 0.8125rem;

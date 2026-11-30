@@ -11,35 +11,26 @@ import { Analytics } from '@vercel/analytics/next';
 import { services } from '@/content/services';
 import './globals.css';
 
-/* Fonts are self-hosted: Heebo is split into Hebrew + Latin subsets with
+/* Fonts are self-hosted. Google Sans is split into Hebrew + Latin subsets with
    explicit unicode ranges, so the browser only downloads what a page uses.
-   (next/font options must be literals, hence the repeated range strings.) */
+   (next/font options must be literals, hence the repeated range strings.)
+   The BEYOND logotype is outlined SVG (Space Mono Bold) and needs no web font. */
 
-const heeboHebrew = localFont({
-  src: './fonts/heebo-hebrew-wght-normal.woff2',
-  weight: '100 900',
+const googleSansHebrew = localFont({
+  src: './fonts/google-sans-hebrew-wght-normal.woff2',
+  weight: '400 700',
   style: 'normal',
-  variable: '--font-heebo-he',
+  variable: '--font-gs-he',
   display: 'swap',
   adjustFontFallback: false,
   declarations: [{ prop: 'unicode-range', value: 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F' }],
 });
 
-const heeboLatin = localFont({
-  src: './fonts/heebo-latin-wght-normal.woff2',
-  weight: '100 900',
+const googleSansLatin = localFont({
+  src: './fonts/google-sans-latin-wght-normal.woff2',
+  weight: '400 700',
   style: 'normal',
-  variable: '--font-heebo-latin',
-  display: 'swap',
-  adjustFontFallback: false,
-  declarations: [{ prop: 'unicode-range', value: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' }],
-});
-
-const grotesk = localFont({
-  src: './fonts/space-grotesk-latin-wght-normal.woff2',
-  weight: '300 700',
-  style: 'normal',
-  variable: '--font-grotesk',
+  variable: '--font-gs-latin',
   display: 'swap',
   adjustFontFallback: false,
   declarations: [{ prop: 'unicode-range', value: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' }],
@@ -86,7 +77,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#10131A',
+  themeColor: '#1A1A1A',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
@@ -124,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="he"
       dir="rtl"
-      className={`${heeboHebrew.variable} ${heeboLatin.variable} ${grotesk.variable}`}
+      className={`${googleSansHebrew.variable} ${googleSansLatin.variable}`}
       suppressHydrationWarning
     >
       <head>

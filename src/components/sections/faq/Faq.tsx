@@ -62,7 +62,7 @@ export function Faq() {
   const current = open >= 0 ? faq.items[open] : null;
 
   return (
-    <section id="faq" ref={root} className={`section ${styles.faq}`} data-theme="light" aria-labelledby="faq-title">
+    <section id="faq" ref={root} className={`section ${styles.faq}`} data-theme="dark" aria-labelledby="faq-title">
       <div className="container">
         <SectionHeading
           id="faq-title"

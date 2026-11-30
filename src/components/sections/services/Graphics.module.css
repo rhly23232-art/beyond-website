@@ -77,12 +77,12 @@
 .matrix[data-q='tr'] [data-quad='tr'],
 .matrix[data-q='bl'] [data-quad='bl'],
 .matrix[data-q='br'] [data-quad='br'] {
-  background: rgb(53 92 255 / 0.18);
+  background: rgb(199 243 74 / 0.126);
   color: var(--c-soft-white);
 }
 
 .matrix[data-q='tr'] [data-quad='tr'] {
-  background: rgb(53 92 255 / 0.26);
+  background: rgb(199 243 74 / 0.182);
   color: var(--c-white);
 }
 
@@ -164,11 +164,11 @@
 
 .pathLive {
   fill: none;
-  stroke: var(--c-cobalt);
+  stroke: var(--c-lime);
   stroke-width: 3;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 8px rgb(53 92 255 / 0.6));
+  filter: drop-shadow(0 0 8px rgb(245 246 248 / 0.132));
 }
 
 .stop rect {
@@ -194,8 +194,8 @@
 .journey[data-passed='2'] [data-stop]:is([data-stop='0'], [data-stop='1'], [data-stop='2']) rect,
 .journey[data-passed='3'] [data-stop]:not([data-stop='4']) rect,
 .journey[data-passed='4'] [data-stop] rect {
-  fill: var(--c-cobalt);
-  stroke: var(--c-cobalt);
+  fill: var(--c-lime);
+  stroke: var(--c-lime);
 }
 
 .journey[data-passed='0'] [data-stop='0'] text,
@@ -309,7 +309,7 @@
   height: 2.5rem;
   padding: 0 0.35rem 0 0.9rem;
   border-radius: var(--r);
-  background: var(--c-cobalt);
+  background: var(--c-lime);
   color: #fff;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -362,8 +362,8 @@
   justify-self: start;
   padding: 0.3rem 0.7rem;
   border-radius: var(--r);
-  background: rgb(53 92 255 / 0.24);
-  color: #d3dcff;
+  background: rgb(199 243 74 / 0.168);
+  color: #e4e4e6;
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -387,7 +387,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: calc(var(--r) * 0.6);
-  background: var(--c-cobalt);
+  background: var(--c-lime);
 }
 
 .sCard b {
@@ -415,25 +415,25 @@
 
 .system[data-mode='light'] .sCard {
   background: var(--c-white);
-  box-shadow: inset 0 0 0 1px rgb(16 19 26 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(26 26 26 / 0.1);
 }
 
 .system[data-mode='light'] .sCard b,
 .system[data-mode='light'] .sInput i {
-  background: rgb(16 19 26 / 0.3);
+  background: rgb(26 26 26 / 0.3);
 }
 
 .system[data-mode='light'] .sInput {
-  box-shadow: inset 0 0 0 1px rgb(16 19 26 / 0.25);
+  box-shadow: inset 0 0 0 1px rgb(26 26 26 / 0.25);
 }
 
 .system[data-mode='light'] .sToggle {
-  background: rgb(16 19 26 / 0.15);
+  background: rgb(26 26 26 / 0.15);
 }
 
 .system[data-mode='light'] .sChip {
-  background: var(--c-cobalt-mist);
-  color: var(--c-cobalt-deep);
+  background: var(--surface-strong);
+  color: var(--c-lime);
 }
 
 /* 04 · Layout ------------------------------------------------------------ */
@@ -499,8 +499,8 @@
 
 .lBlock[data-b='img'] {
   background:
-    radial-gradient(60% 80% at 20% 90%, rgb(232 237 255 / 0.28), transparent 60%),
-    linear-gradient(135deg, var(--c-cobalt), var(--c-cobalt-deep));
+    radial-gradient(60% 80% at 20% 90%, rgb(245 246 248 / 0.28), transparent 60%),
+    linear-gradient(135deg, var(--c-lime), var(--c-lime));
 }
 
 .layoutTabs {
@@ -562,7 +562,7 @@
 .editorBar i {
   width: 6px;
   height: 6px;
-  background: #a9bbff;
+  background: #c7f34a;
 }
 
 .editor p {
@@ -571,8 +571,8 @@
 }
 
 .editor p[data-on='true'] {
-  background: rgb(53 92 255 / 0.22);
-  box-shadow: inset 2px 0 0 #a9bbff;
+  background: rgb(199 243 74 / 0.154);
+  box-shadow: inset 2px 0 0 #c7f34a;
 }
 
 .ln {
@@ -589,11 +589,11 @@
 }
 
 .tag {
-  color: #8ca4ff;
+  color: #c7f34a;
 }
 
 .attr {
-  color: #cfd8ff;
+  color: #e4e4e6;
 }
 
 .preview {
@@ -611,14 +611,14 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 0.3rem;
   border-radius: 5px;
-  background: rgb(16 19 26 / 0.08);
+  background: rgb(26 26 26 / 0.08);
   transition:
     box-shadow 0.3s var(--ease-out),
     background-color 0.3s var(--ease-out);
 }
 
 .region[data-region='hero'] {
-  background: linear-gradient(135deg, var(--c-cobalt), var(--c-cobalt-deep));
+  background: linear-gradient(135deg, var(--c-lime), var(--c-lime));
 }
 
 .region[data-region='grid'] {
@@ -627,7 +627,7 @@
 
 .region[data-region='grid'] i {
   border-radius: 4px;
-  background: rgb(16 19 26 / 0.1);
+  background: rgb(26 26 26 / 0.1);
 }
 
 .region[data-region='footer'] {
@@ -636,8 +636,8 @@
 
 .region[data-on='true'] {
   box-shadow:
-    0 0 0 2px #a9bbff,
-    0 0 0 5px rgb(169 187 255 / 0.25);
+    0 0 0 2px #c7f34a,
+    0 0 0 5px rgb(199 243 74 / 0.25);
 }
 
 /* 06 · Network ----------------------------------------------------------- */
@@ -659,12 +659,12 @@
 }
 
 .network .netLink[data-on='true'] {
-  stroke: var(--c-cobalt);
+  stroke: var(--c-lime);
   stroke-width: 2;
 }
 
 .pulse {
-  fill: #a9bbff;
+  fill: #c7f34a;
 }
 
 .netNode rect {
@@ -685,8 +685,8 @@
 }
 
 .netNode[data-on='true'] rect {
-  fill: var(--c-cobalt);
-  stroke: var(--c-cobalt);
+  fill: var(--c-lime);
+  stroke: var(--c-lime);
 }
 
 .core rect:first-child {

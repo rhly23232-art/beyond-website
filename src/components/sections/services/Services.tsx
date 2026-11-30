@@ -64,7 +64,7 @@ export function Services() {
       id="services"
       ref={root}
       className={`section ${styles.services}`}
-      data-theme="light"
+      data-theme="graphite"
       aria-labelledby="services-title"
     >
       <div className="container">

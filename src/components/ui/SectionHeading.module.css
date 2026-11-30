@@ -20,7 +20,7 @@
 .title {
   font-family: var(--font-en);
   font-size: var(--fs-h2);
-  font-weight: 800;
+  font-weight: 700;
   line-height: var(--lh-head);
   letter-spacing: var(--tracking-head);
   color: var(--fg-strong);
@@ -52,12 +52,6 @@
   margin-inline-start: 0.08em;
   background: var(--c-lime);
   vertical-align: baseline;
-}
-
-:global([data-theme='light']) .mark,
-:global([data-theme='mist']) .mark,
-:global([data-theme='wash']) .mark {
-  background: var(--c-cobalt);
 }
 
 .foot {

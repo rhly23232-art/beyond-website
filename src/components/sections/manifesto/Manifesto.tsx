@@ -119,8 +119,8 @@ export function Manifesto() {
 
         // Each phase colours the scene a little differently
         master
-          .to(scene, { '--scene-bg': '#171C27', duration: 0.3 }, 0.9)
-          .to(scene, { '--scene-bg': '#1b2130', duration: 0.3 }, 1.9);
+          .to(scene, { '--scene-bg': '#242424', duration: 0.3 }, 0.9)
+          .to(scene, { '--scene-bg': '#1f1f1f', duration: 0.3 }, 1.9);
 
         return () => {
           stRef.current = null;

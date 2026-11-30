@@ -36,7 +36,7 @@ type NativeButtonProps = CommonProps & {
 export type ButtonProps = LinkProps | NativeButtonProps;
 
 /**
- * Brand button. Primary = Electric Cobalt with the Signal Lime arrow tile.
+ * Brand button. Primary = Signal Lime with a charcoal arrow tile.
  * In-page anchors scroll smoothly (and move focus); magnetic pull on desktop.
  */
 export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(props, forwardedRef) {

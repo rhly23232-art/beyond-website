@@ -4,25 +4,31 @@
    ========================================================================== */
 
 :root {
-  /* ---- Brand palette ---------------------------------------------------- */
-  --c-ink: #10131a; /* Midnight Ink — anchor & dark backgrounds */
-  --c-graphite: #171c27; /* Graphite — secondary dark surfaces */
-  --c-graphite-deep: #242b39; /* Deep Graphite — layers & depth */
-  --c-cobalt: #355cff; /* Electric Cobalt — lead colour, actions */
-  --c-cobalt-deep: #2145e8; /* Cobalt Deep — interaction states */
-  --c-lime: #c7f34a; /* Signal Lime — signal only, never a fill colour */
-  --c-soft-white: #f5f6f8; /* Soft White — light backgrounds */
-  --c-white: #ffffff; /* Pure White — surfaces & content */
-  --c-cobalt-mist: #e8edff; /* Cobalt Mist — information areas */
-  --c-lime-wash: #f0f7d8; /* Lime Wash — soft highlights */
+  /* ---- Brand palette (final branding) ------------------------------------ */
+  --c-ink: #1a1a1a; /* Charcoal — deepest background, the edge of every surface */
+  --c-graphite: #242424; /* Graphite — the main brand surface */
+  --c-graphite-deep: #2e2e2e; /* Raised graphite — cards and layers */
+  --c-glow: #383838; /* Charcoal glow — the soft light at the centre of a surface */
+  --c-steel: #444445; /* Steel — dividers on charcoal */
+  --c-silver: #cacacc; /* Silver — secondary type */
+  --c-lime: #c7f34a; /* Signal Lime — the one accent colour */
+  --c-lime-mint: #b0ed88; /* Lime mint — where the brand gradient ends */
+  --c-soft-white: #f5f6f8; /* Soft White — primary type and marks */
+  --c-white: #ffffff;
+
+  /* Brand gradient (frame borders, rules): Signal Lime → Lime mint */
+  --g-brand: linear-gradient(90deg, var(--c-lime), var(--c-lime-mint));
+  /* Brand surface: charcoal with a soft central glow */
+  --g-surface: radial-gradient(120% 140% at 42% 45%, var(--c-glow) 0%, var(--c-graphite) 42%, var(--c-ink) 100%);
+  /* Brand grid: hairline graph-paper cells */
+  --grid-cell: clamp(40px, 2.4rem + 1.6vw, 64px);
+  --grid-line: rgb(245 246 248 / 0.045);
 
   /* ---- Type families ---------------------------------------------------- */
-  /* Hebrew body: Heebo. Latin falls through to Heebo's Latin subset.        */
-  --font-he: var(--font-heebo-he), var(--font-heebo-latin), 'Arial Hebrew', Arial, system-ui,
-    sans-serif;
-  /* Display / English: Space Grotesk for Latin glyphs, Heebo for Hebrew.    */
-  --font-en: var(--font-grotesk), var(--font-heebo-he), var(--font-heebo-latin), Arial, system-ui,
-    sans-serif;
+  /* Google Sans everywhere (Hebrew + Latin subsets). The BEYOND logotype is  */
+  /* outlined Space Mono Bold and never depends on a web font.               */
+  --font-he: var(--font-gs-he), var(--font-gs-latin), 'Arial Hebrew', Arial, system-ui, sans-serif;
+  --font-en: var(--font-gs-latin), var(--font-gs-he), Arial, system-ui, sans-serif;
 
   /* ---- Fluid type scale ------------------------------------------------- */
   --fs-giant: clamp(3.4rem, 0.9rem + 10.4vw, 12.5rem);
@@ -122,8 +128,8 @@
   --bg-3: var(--c-graphite-deep);
   --fg: var(--c-soft-white);
   --fg-strong: var(--c-white);
-  --fg-dim: rgb(245 246 248 / 0.68);
-  --fg-faint: rgb(245 246 248 / 0.52);
+  --fg-dim: var(--c-silver);
+  --fg-faint: rgb(245 246 248 / 0.56);
   --line: rgb(245 246 248 / 0.1);
   --line-strong: rgb(245 246 248 / 0.22);
   --surface: rgb(245 246 248 / 0.04);
@@ -137,11 +143,11 @@
 [data-theme='graphite'] {
   --bg: var(--c-graphite);
   --bg-2: var(--c-graphite-deep);
-  --bg-3: #2d3546;
+  --bg-3: var(--c-glow);
   --fg: var(--c-soft-white);
   --fg-strong: var(--c-white);
-  --fg-dim: rgb(245 246 248 / 0.7);
-  --fg-faint: rgb(245 246 248 / 0.54);
+  --fg-dim: var(--c-silver);
+  --fg-faint: rgb(245 246 248 / 0.58);
   --line: rgb(245 246 248 / 0.11);
   --line-strong: rgb(245 246 248 / 0.24);
   --surface: rgb(245 246 248 / 0.045);
@@ -152,56 +158,21 @@
   color-scheme: dark;
 }
 
+/* Light scope — only for utility screens (the admin inbox). */
 [data-theme='light'] {
   --bg: var(--c-soft-white);
   --bg-2: var(--c-white);
-  --bg-3: var(--c-cobalt-mist);
+  --bg-3: #ebebed;
   --fg: var(--c-ink);
   --fg-strong: var(--c-ink);
-  --fg-dim: rgb(16 19 26 / 0.7);
-  --fg-faint: rgb(16 19 26 / 0.62);
-  --line: rgb(16 19 26 / 0.1);
-  --line-strong: rgb(16 19 26 / 0.2);
-  --surface: rgb(16 19 26 / 0.03);
-  --surface-strong: rgb(16 19 26 / 0.06);
-  --accent: var(--c-cobalt);
-  --accent-ink: var(--c-white);
-  --focus: var(--c-cobalt);
-  color-scheme: light;
-}
-
-[data-theme='mist'] {
-  --bg: var(--c-cobalt-mist);
-  --bg-2: var(--c-white);
-  --bg-3: #d9e1ff;
-  --fg: var(--c-ink);
-  --fg-strong: var(--c-ink);
-  --fg-dim: rgb(16 19 26 / 0.72);
-  --fg-faint: rgb(16 19 26 / 0.62);
-  --line: rgb(33 69 232 / 0.14);
-  --line-strong: rgb(33 69 232 / 0.26);
-  --surface: rgb(255 255 255 / 0.6);
-  --surface-strong: rgb(255 255 255 / 0.85);
-  --accent: var(--c-cobalt);
-  --accent-ink: var(--c-white);
-  --focus: var(--c-cobalt-deep);
-  color-scheme: light;
-}
-
-[data-theme='wash'] {
-  --bg: var(--c-lime-wash);
-  --bg-2: var(--c-white);
-  --bg-3: #e6f0c4;
-  --fg: var(--c-ink);
-  --fg-strong: var(--c-ink);
-  --fg-dim: rgb(16 19 26 / 0.72);
-  --fg-faint: rgb(16 19 26 / 0.62);
-  --line: rgb(16 19 26 / 0.12);
-  --line-strong: rgb(16 19 26 / 0.22);
-  --surface: rgb(255 255 255 / 0.55);
-  --surface-strong: rgb(255 255 255 / 0.85);
-  --accent: var(--c-cobalt);
-  --accent-ink: var(--c-white);
-  --focus: var(--c-cobalt-deep);
+  --fg-dim: rgb(26 26 26 / 0.72);
+  --fg-faint: rgb(26 26 26 / 0.62);
+  --line: rgb(26 26 26 / 0.1);
+  --line-strong: rgb(26 26 26 / 0.2);
+  --surface: rgb(26 26 26 / 0.03);
+  --surface-strong: rgb(26 26 26 / 0.06);
+  --accent: var(--c-ink);
+  --accent-ink: var(--c-lime);
+  --focus: var(--c-ink);
   color-scheme: light;
 }

@@ -1,8 +1,8 @@
 /**
  * BEYOND — brand asset generator.
  *
- * Outlines the "BEYOND" logotype from Space Grotesk Bold (so the logo never
- * depends on a font being installed), then writes:
+ * Outlines the "BEYOND" logotype from Space Mono Bold, tracked wide as in the
+ * final branding (so the logo never depends on a font being installed), then writes:
  *   - src/components/brand/logo-data.ts   (geometry consumed by React components)
  *   - public/brand/*.svg                   (full / light / mono / symbol variants)
  *   - src/app/icon.svg                     (favicon)
@@ -17,35 +17,31 @@ import opentype from 'opentype.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fontFile = path.join(
   root,
-  'node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff',
+  'node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff',
 );
 
 const buf = fs.readFileSync(fontFile);
 const font = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
 
 /* ------------------------------------------------------------------ */
-/* Symbol geometry (72 × 72 ink box)                                    */
-/* Open frame · arrow advancing outward through the open corner ·       */
-/* Signal Lime square (the idea that launches the movement).           */
+/* Symbol geometry (72 × 72 box) — traced from the final brand artwork:  */
+/* white open frame · white arrowhead corner · Signal Lime shaft ·       */
+/* Signal Lime square inside the frame · its lime echo outside (an L).   */
 /* ------------------------------------------------------------------ */
-const STROKE = 6;
+const STROKE = 7.26;
 const SYMBOL = {
   size: 72,
   stroke: STROKE,
-  frame: 'M35 13H3V69H59V45',
-  shaft: 'M31 41L67 5',
-  head: 'M49 3H69V23',
-  lime: { x: 13, y: 45, size: 14 },
+  frame: 'M37.67 12.28H10.33V60.84H58.88V41.3',
+  shaft: 'M32.65 37.95L65.02 5.58',
+  head: 'M48.83 4.47H68.37V22.88',
+  lime: { x: 16.74, y: 42.7, size: 11.72 },
+  echo: 'M1.67 44.37V69.49H29.02',
+  echoStroke: 3.35,
 };
 
-/* Favicon version: same concept, heavier strokes for 16–32px legibility. */
-const FAVICON = {
-  frame: 'M34 15H5V67H57V46',
-  shaft: 'M29 43L64 8',
-  head: 'M46 6H66V26',
-  lime: { x: 12, y: 46, size: 15 },
-  stroke: 8,
-};
+/* Favicon version: same drawing, a heavier echo for 16–32px legibility. */
+const FAVICON = { ...SYMBOL, echoStroke: 4.6, echo: 'M2.3 44.37V68.86H29.02' };
 
 /* ------------------------------------------------------------------ */
 /* Logotype                                                             */
@@ -53,7 +49,7 @@ const FAVICON = {
 const CAP_HEIGHT = 42;
 const capUnits = font.tables.os2.sCapHeight; // 700 / 1000
 const fontSize = (CAP_HEIGHT * font.unitsPerEm) / capUnits; // → 60
-const TRACKING = 0.03 * fontSize;
+const TRACKING = 0.4 * fontSize; // the brand logotype is tracked wide
 
 const round = (n) => Math.round(n * 100) / 100;
 const pathToD = (p) =>
@@ -120,10 +116,10 @@ const LOGO_H = round(LOGO_BOTTOM - LOGO_TOP);
 /* ------------------------------------------------------------------ */
 /* Lockup                                                               */
 /* ------------------------------------------------------------------ */
-const GAP = 22;
+const GAP = 24;
 const textX = SYMBOL.size + GAP;
-// Optical centre: the logotype is centred on the frame body (y 10…72).
-const frameCenter = (10 + 72) / 2;
+// Optical centre: the logotype is centred on the frame body (y 8.65…64.47).
+const frameCenter = (8.65 + 64.47) / 2;
 const textY = round(frameCenter - CAP_HEIGHT / 2);
 const LOCKUP_W = round(textX + LOGO_W);
 const LOCKUP_H = SYMBOL.size;
@@ -132,20 +128,34 @@ const LOCKUP_H = SYMBOL.size;
 /* Writers                                                              */
 /* ------------------------------------------------------------------ */
 const C = {
-  ink: '#10131A',
+  ink: '#1A1A1A',
+  graphite: '#242424',
   white: '#F5F6F8',
   lime: '#C7F34A',
+  mint: '#B0ED88',
 };
+
+/* Wordmark: BEYOND followed by the Signal Lime square (as in the brand artwork). */
+const SQUARE = round(CAP_HEIGHT * 0.55);
+const SQUARE_GAP = round(CAP_HEIGHT * 0.6);
+const WORDMARK_W = round(LOGO_W + SQUARE_GAP + SQUARE);
+const SQUARE_Y = round((CAP_HEIGHT - SQUARE) / 2);
 
 const symbolMarkup = (fg, lime, s = SYMBOL) =>
   [
+    `<path d="${s.echo}" fill="none" stroke="${lime}" stroke-width="${s.echoStroke}" stroke-linecap="butt" stroke-linejoin="miter"/>`,
+    `<path d="${s.shaft}" fill="none" stroke="${lime}" stroke-width="${s.stroke}" stroke-linecap="butt"/>`,
     `<g fill="none" stroke="${fg}" stroke-width="${s.stroke}" stroke-linejoin="miter">`,
     `<path d="${s.frame}" stroke-linecap="square"/>`,
-    `<path d="${s.shaft}" stroke-linecap="butt"/>`,
     `<path d="${s.head}" stroke-linecap="square"/>`,
     `</g>`,
     `<rect x="${s.lime.x}" y="${s.lime.y}" width="${s.lime.size}" height="${s.lime.size}" fill="${lime}"/>`,
   ].join('');
+
+const wordmarkMarkup = (fg, lime) =>
+  `<g fill="${fg}">${glyphs.map((g) => `<path d="${g.d}"/>`).join('')}</g><rect x="${round(
+    LOGO_W + SQUARE_GAP,
+  )}" y="${SQUARE_Y}" width="${SQUARE}" height="${SQUARE}" fill="${lime}"/>`;
 
 const logotypeMarkup = (fg) =>
   `<g fill="${fg}" transform="translate(${textX} ${textY})">${glyphs
@@ -187,12 +197,34 @@ out('public/brand/beyond-symbol-on-dark.svg', svg(72, 72, symbolMarkup(C.white, 
 out('public/brand/beyond-symbol-on-light.svg', svg(72, 72, symbolMarkup(C.ink, C.lime), 'BEYOND'));
 out('public/brand/beyond-symbol-mono.svg', svg(72, 72, symbolMarkup(C.ink, C.ink), 'BEYOND'));
 
-// Favicon: symbol on a Midnight Ink tile so it reads on light and dark tabs.
-const fav = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><rect width="72" height="72" rx="14" fill="${C.ink}"/><g transform="translate(9 9) scale(0.75)">${symbolMarkup(
+// Favicon: symbol on a charcoal tile so it reads on light and dark tabs.
+const fav = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><rect width="72" height="72" rx="14" fill="${C.ink}"/><g transform="translate(10.5 10.5) scale(0.708)">${symbolMarkup(
   C.white,
   C.lime,
   FAVICON,
 )}</g></svg>\n`;
+// Wordmark (BEYOND ■)
+const WM_H = CAP_HEIGHT;
+out(
+  'public/brand/beyond-wordmark-on-dark.svg',
+  svg(WORDMARK_W, WM_H, wordmarkMarkup(C.white, C.lime), 'BEYOND'),
+);
+out(
+  'public/brand/beyond-wordmark-on-light.svg',
+  svg(WORDMARK_W, WM_H, wordmarkMarkup(C.ink, C.lime), 'BEYOND'),
+);
+// Stacked lockup (symbol over a small logotype), as on the brand card
+const ST_SCALE = 0.241;
+const ST_W = round(Math.max(72, LOGO_W * ST_SCALE));
+const ST_TEXT_Y = 72 + 14;
+const ST_H = round(ST_TEXT_Y + CAP_HEIGHT * ST_SCALE);
+const stacked = (fg, lime) =>
+  `<g transform="translate(${round((ST_W - 72) / 2)} 0)">${symbolMarkup(fg, lime)}</g><g fill="${fg}" transform="translate(${round(
+    (ST_W - LOGO_W * ST_SCALE) / 2,
+  )} ${ST_TEXT_Y}) scale(${ST_SCALE})">${glyphs.map((g) => `<path d="${g.d}"/>`).join('')}</g>`;
+out('public/brand/beyond-logo-stacked-on-dark.svg', svg(ST_W, ST_H, stacked(C.white, C.lime), 'BEYOND'));
+out('public/brand/beyond-logo-stacked-on-light.svg', svg(ST_W, ST_H, stacked(C.ink, C.lime), 'BEYOND'));
+
 out('src/app/icon.svg', fav);
 out('public/brand/beyond-favicon.svg', fav);
 
@@ -202,12 +234,15 @@ const ts = `/* Auto-generated by scripts/build-brand.mjs — do not edit by hand
 /** Symbol geometry on a 72 × 72 ink box. */
 export const SYMBOL = ${JSON.stringify(SYMBOL, null, 2)} as const;
 
-/** Logotype glyph outlines (Space Grotesk Bold), cap top at y≈0, baseline at y=${CAP_HEIGHT}. */
+/** Logotype glyph outlines (Space Mono Bold, tracked 0.4em), cap top at y≈0, baseline at y=${CAP_HEIGHT}. */
 export const LOGOTYPE = {
   width: ${LOGO_W},
   top: ${LOGO_TOP},
   height: ${LOGO_H},
   capHeight: ${CAP_HEIGHT},
+  /** The Signal Lime square that closes the wordmark (BEYOND ■). */
+  square: { x: ${round(LOGO_W + SQUARE_GAP)}, y: ${SQUARE_Y}, size: ${SQUARE} },
+  wordmarkWidth: ${WORDMARK_W},
   glyphs: ${JSON.stringify(glyphs, null, 2)},
 } as const;
 

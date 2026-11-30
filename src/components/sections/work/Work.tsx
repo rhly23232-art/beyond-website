@@ -10,9 +10,9 @@ import { ProjectPanel } from './ProjectPanel';
 import styles from './Work.module.css';
 
 const ACCENT_BG: Record<string, string> = {
-  cobalt: '#10131A',
+  cobalt: '#1A1A1A',
   lime: '#141a17',
-  mist: '#121726',
+  mist: '#242424',
 };
 
 /**

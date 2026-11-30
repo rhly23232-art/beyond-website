@@ -41,7 +41,7 @@
 
 .header[data-scrolled='true'] .bar,
 .header[data-menu='open'] .bar {
-  background: rgb(16 19 26 / 0.72);
+  background: rgb(26 26 26 / 0.72);
   box-shadow:
     inset 0 0 0 1px rgb(245 246 248 / 0.1),
     0 20px 40px -20px rgb(0 0 0 / 0.5);
@@ -63,12 +63,12 @@
   background: rgb(255 255 255 / 0.82);
   color: var(--c-ink);
   box-shadow:
-    inset 0 0 0 1px rgb(16 19 26 / 0.08),
-    0 20px 40px -24px rgb(16 19 26 / 0.25);
+    inset 0 0 0 1px rgb(26 26 26 / 0.08),
+    0 20px 40px -24px rgb(26 26 26 / 0.25);
 }
 
 .header[data-tone='light'][data-scrolled='true']:not([data-menu='open']) .link {
-  color: rgb(16 19 26 / 0.72);
+  color: rgb(26 26 26 / 0.72);
 }
 
 .header[data-tone='light'][data-scrolled='true']:not([data-menu='open']) .link:hover,
@@ -77,17 +77,17 @@
 }
 
 .header[data-tone='light'][data-scrolled='true']:not([data-menu='open']) .linkRoll::after {
-  color: var(--c-cobalt);
+  color: var(--c-lime);
 }
 
 .header[data-tone='light'][data-scrolled='true']:not([data-menu='open']) .link::before {
-  background: var(--c-cobalt);
+  background: var(--c-lime);
 }
 
 .header[data-tone='light'][data-scrolled='true']:not([data-menu='open']) .toggle,
 .header[data-tone='light'][data-scrolled='true']:not([data-menu='open']) .motion {
   color: var(--c-ink);
-  box-shadow: inset 0 0 0 1px rgb(16 19 26 / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(26 26 26 / 0.18);
 }
 
 /* ---- Desktop navigation ---------------------------------------------- */
@@ -234,7 +234,7 @@
 .toggleIcon i:last-child {
   bottom: 0;
   width: 60%;
-  background: var(--c-cobalt);
+  background: var(--c-lime);
 }
 
 .toggle[aria-expanded='true'] .toggleIcon i:first-child {
@@ -260,7 +260,7 @@
   gap: 2rem;
   padding: calc(4rem + 2.5rem) var(--gutter) 2rem;
   background:
-    radial-gradient(60% 40% at 15% 85%, rgb(53 92 255 / 0.28), transparent 70%), var(--c-ink);
+    radial-gradient(60% 40% at 15% 85%, rgb(245 246 248 / 0.062), transparent 70%), var(--c-ink);
   pointer-events: auto;
   visibility: hidden;
   overflow-y: auto;
@@ -297,7 +297,7 @@
   align-items: baseline;
   gap: 1rem;
   font-size: clamp(2rem, 1.2rem + 4vw, 3.25rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }

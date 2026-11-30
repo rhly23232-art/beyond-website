@@ -43,7 +43,7 @@ export async function sendEmail(data: ContactPayload, id?: number) {
     ['תקציב', labelOf(contact.budgetOptions, data.budget)],
     ['מתי להתחיל', labelOf(contact.timelineOptions, data.timeline)],
   ];
-  const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#10131A">
+  const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1A1A1A">
   <h2 style="margin:0 0 12px">פנייה חדשה מהאתר${id ? ` · #${id}` : ''}</h2>
   <table style="border-collapse:collapse">${rows
     .map(

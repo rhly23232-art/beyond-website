@@ -223,6 +223,7 @@ export function Intro() {
                   data-part="shaft"
                   className={styles.draw}
                   d={SYMBOL.shaft}
+                  stroke="var(--c-lime)"
                   strokeLinecap="butt"
                   pathLength={1}
                 />
@@ -235,14 +236,16 @@ export function Intro() {
                 />
               </g>
             </g>
-            <rect
-              data-part="lime"
-              className={styles.lime}
-              x={SYMBOL.lime.x}
-              y={SYMBOL.lime.y}
-              width={SYMBOL.lime.size}
-              height={SYMBOL.lime.size}
-            />
+            <g data-part="lime" className={styles.lime}>
+              <path
+                d={SYMBOL.echo}
+                fill="none"
+                stroke="var(--c-lime)"
+                strokeWidth={SYMBOL.echoStroke}
+                strokeLinejoin="miter"
+              />
+              <rect x={SYMBOL.lime.x} y={SYMBOL.lime.y} width={SYMBOL.lime.size} height={SYMBOL.lime.size} />
+            </g>
             <g transform={`translate(${LOCKUP.textX} ${LOCKUP.textY})`}>
               <g data-word clipPath={`url(#${glyphClip})`} fill="currentColor">
                 {LOGOTYPE.glyphs.map((g, i) => (

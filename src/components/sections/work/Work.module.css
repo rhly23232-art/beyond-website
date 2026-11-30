@@ -28,7 +28,7 @@
 
 .frameWin i {
   position: absolute;
-  background: var(--c-cobalt);
+  background: var(--c-lime);
 }
 
 .frameWin [data-b='top'] {
@@ -149,22 +149,22 @@
   height: 100%;
   border-radius: var(--r-xl);
   background:
-    radial-gradient(70% 60% at 30% 30%, rgb(53 92 255 / 0.18), transparent 70%),
-    linear-gradient(180deg, #1a2030, #141925);
+    radial-gradient(70% 60% at 30% 30%, rgb(245 246 248 / 0.04), transparent 70%),
+    linear-gradient(180deg, #242424, #1a1a1a);
   box-shadow: inset 0 0 0 1px rgb(245 246 248 / 0.08);
   overflow: hidden;
 }
 
 .panel[data-accent='lime'] .media {
   background:
-    radial-gradient(70% 60% at 70% 30%, rgb(232 237 255 / 0.1), transparent 70%),
+    radial-gradient(70% 60% at 70% 30%, rgb(245 246 248 / 0.1), transparent 70%),
     linear-gradient(180deg, #1b211d, #141815);
 }
 
 .panel[data-accent='mist'] .media {
   background:
-    radial-gradient(70% 60% at 50% 20%, rgb(232 237 255 / 0.12), transparent 70%),
-    linear-gradient(180deg, #1a2034, #131829);
+    radial-gradient(70% 60% at 50% 20%, rgb(245 246 248 / 0.12), transparent 70%),
+    linear-gradient(180deg, #262626, #1c1c1c);
 }
 
 .mediaInner {
@@ -287,7 +287,7 @@
   margin-bottom: 0.3rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: #a9bbff;
+  color: #c7f34a;
 }
 
 .dl dd {
@@ -330,7 +330,7 @@
 
 .name {
   font-size: clamp(2.25rem, 1rem + 3.4vw, 4.75rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--c-white);
@@ -373,7 +373,7 @@
 }
 
 .thinkingBtn:hover {
-  background: var(--c-cobalt-mist);
+  background: var(--surface-strong);
 }
 
 .thinkingIcon {
@@ -470,7 +470,7 @@
 .nextTitle {
   max-width: 14ch;
   font-size: clamp(2.5rem, 1rem + 4vw, 5.25rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
 }

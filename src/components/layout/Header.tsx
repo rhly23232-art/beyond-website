@@ -40,7 +40,7 @@ export function Header() {
 
     // Tone: a light header over light sections, a dark one over dark sections.
     document.querySelectorAll<HTMLElement>('main section[data-theme], footer[data-theme]').forEach((section) => {
-      const light = ['light', 'mist', 'wash'].includes(section.dataset.theme ?? '');
+      const light = section.dataset.theme === 'light';
       ScrollTrigger.create({
         trigger: section,
         start: 'top 40px',

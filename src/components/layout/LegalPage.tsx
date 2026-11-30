@@ -6,7 +6,7 @@ import styles from './LegalPage.module.css';
 export function LegalPage({ kicker, title, updated, children }: { kicker: string; title: string; updated: string; children: ReactNode }) {
   return (
     <>
-      <main id="main" tabIndex={-1} className={`section ${styles.page}`} data-theme="light">
+      <main id="main" tabIndex={-1} className={`section ${styles.page}`} data-theme="dark">
         <article className={`container ${styles.article}`}>
           <header className={styles.header}>
             <p className="kicker">

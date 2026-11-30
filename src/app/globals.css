@@ -78,7 +78,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 800;
+  font-weight: 700;
   line-height: var(--lh-head);
   text-wrap: balance;
 }
@@ -151,6 +151,31 @@ html.lenis body {
   isolation: isolate;
 }
 
+/* Brand surface: hairline graph-paper grid, fading out towards the section edges.
+   Sections with their own structural grid opt out with data-grid="off". */
+.section:not([data-grid='off'])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-position: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10rem, #000 calc(100% - 10rem), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10rem, #000 calc(100% - 10rem), transparent);
+}
+
+/* The brand frame: a hairline Signal Lime → mint gradient border. */
+.brand-frame {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--frame-fill, var(--bg-2)), var(--frame-fill, var(--bg-2))) padding-box,
+    var(--g-brand) border-box;
+}
+
 /* English text inside the Hebrew flow — isolated and laid out left-to-right */
 .en {
   font-family: var(--font-en);
@@ -179,7 +204,7 @@ html.lenis body {
   display: inline-block;
   width: 0.62em;
   height: 0.62em;
-  background: var(--c-cobalt);
+  background: var(--c-lime);
   flex: none;
 }
 

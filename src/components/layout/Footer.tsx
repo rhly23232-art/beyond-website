@@ -139,16 +139,24 @@ export function Footer() {
       </div>
 
       <div className={styles.wordmark} aria-hidden="true">
-        <svg viewBox={`0 ${LOGOTYPE.top} ${LOGOTYPE.width} ${LOGOTYPE.height}`} className={styles.wordSvg}>
+        <svg viewBox={`0 ${LOGOTYPE.top} ${LOGOTYPE.wordmarkWidth} ${LOGOTYPE.height}`} className={styles.wordSvg}>
           <defs>
             <clipPath id="footer-wordmark-clip">
-              <rect x={-2} y={LOGOTYPE.top - 1} width={LOGOTYPE.width + 4} height={LOGOTYPE.height + 2} />
+              <rect x={-2} y={LOGOTYPE.top - 1} width={LOGOTYPE.wordmarkWidth + 4} height={LOGOTYPE.height + 2} />
             </clipPath>
           </defs>
           <g clipPath="url(#footer-wordmark-clip)">
             {LOGOTYPE.glyphs.map((g, i) => (
               <path key={i} className={styles.glyph} d={g.d} />
             ))}
+            <rect
+              className={styles.glyph}
+              x={LOGOTYPE.square.x}
+              y={LOGOTYPE.square.y}
+              width={LOGOTYPE.square.size}
+              height={LOGOTYPE.square.size}
+              fill="var(--c-lime)"
+            />
           </g>
         </svg>
       </div>

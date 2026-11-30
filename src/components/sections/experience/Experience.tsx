@@ -36,7 +36,7 @@ export function Experience() {
           defaults: { ease: 'none' },
           scrollTrigger: { trigger: line, start: 'top 82%', end: 'top 48%', scrub: 0.5 },
         });
-        tl.fromTo(yesh, { fontWeight: 200, opacity: 0.35 }, { fontWeight: 900, opacity: 1 }, 0)
+        tl.fromTo(yesh, { fontWeight: 400, opacity: 0.35 }, { fontWeight: 700, opacity: 1 }, 0)
           .fromTo(text, { opacity: 0.18, x: 30 }, { opacity: 1, x: 0 }, 0)
           .fromTo(note, { opacity: 0, y: 12 }, { opacity: 1, y: 0 }, 0.4)
           .fromTo(tick, { scale: 0, rotate: -90 }, { scale: 1, rotate: 0 }, 0.6);
@@ -69,7 +69,7 @@ export function Experience() {
   const u = experience.update;
 
   return (
-    <section id="experience" ref={root} className={`section ${styles.experience}`} data-theme="wash" aria-labelledby="experience-title">
+    <section id="experience" ref={root} className={`section ${styles.experience}`} data-theme="graphite" aria-labelledby="experience-title">
       <div className={`container ${styles.layout}`}>
         <div className={styles.main}>
           <SectionHeading

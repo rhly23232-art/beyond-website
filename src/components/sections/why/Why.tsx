@@ -96,7 +96,7 @@ export function Why() {
   );
 
   return (
-    <section id="why" ref={root} className={`section ${styles.why}`} data-theme="mist" aria-labelledby="why-title" data-assembled="false">
+    <section id="why" ref={root} className={`section ${styles.why}`} data-theme="graphite" aria-labelledby="why-title" data-assembled="false">
       <div className="container">
         <SectionHeading id="why-title" kicker={why.kicker} titleLines={why.titleLines} lead={why.lead} reveal="sides" />
       </div>

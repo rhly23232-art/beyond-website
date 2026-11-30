@@ -34,10 +34,10 @@ export function HeroSymbol() {
                 {front && (
                   <defs>
                     <linearGradient id="hero-metal" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#E4E7EE" />
-                      <stop offset="0.38" stopColor="#8F98AB" />
-                      <stop offset="0.62" stopColor="#D2D7E1" />
-                      <stop offset="1" stopColor="#626C80" />
+                      <stop offset="0" stopColor="#F5F6F8" />
+                      <stop offset="0.38" stopColor="#9C9C9F" />
+                      <stop offset="0.62" stopColor="#DCDCDE" />
+                      <stop offset="1" stopColor="#6C6C6F" />
                     </linearGradient>
                   </defs>
                 )}
@@ -47,7 +47,7 @@ export function HeroSymbol() {
                   strokeWidth={s.stroke}
                   strokeLinecap="square"
                   strokeLinejoin="miter"
-                  stroke={front ? 'url(#hero-metal)' : i > FRAME_DEPTH - 4 ? '#5d667a' : '#2c3445'}
+                  stroke={front ? 'url(#hero-metal)' : i > FRAME_DEPTH - 4 ? '#5e5e61' : '#2c2c2e'}
                 />
               </svg>
             );
@@ -62,13 +62,17 @@ export function HeroSymbol() {
                 className={`${styles.slice} ${front ? styles.arrowFront : ''}`}
                 style={{ '--z': `${46 + i * 2.2}px` } as React.CSSProperties}
               >
-                <g fill="none" strokeWidth={s.stroke} strokeLinejoin="miter" stroke={front ? '#DCE0E8' : '#3a4356'}>
-                  <path d={s.shaft} strokeLinecap="butt" />
-                  <path d={s.head} strokeLinecap="square" />
+                <g fill="none" strokeWidth={s.stroke} strokeLinejoin="miter">
+                  <path d={s.shaft} strokeLinecap="butt" stroke={front ? 'var(--c-lime)' : '#4f6420'} />
+                  <path d={s.head} strokeLinecap="square" stroke={front ? '#F5F6F8' : '#3a3a3c'} />
                 </g>
               </svg>
             );
           })}
+
+          <svg viewBox="0 0 72 72" className={`${styles.slice} ${styles.echo}`} style={{ '--z': '8px' } as React.CSSProperties}>
+            <path d={s.echo} fill="none" stroke="var(--c-lime)" strokeWidth={s.echoStroke} strokeLinejoin="miter" />
+          </svg>
 
           <span
             className={styles.lime}

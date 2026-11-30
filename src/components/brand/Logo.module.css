@@ -11,7 +11,7 @@
 }
 
 .lime {
-  transform-origin: center;
+  transform-origin: 30% 70%;
 }
 
 /* Hover on the parent link pushes the arrow outward and pulses the idea. */
@@ -22,5 +22,5 @@
 
 :global(a:hover) > .logo .lime,
 :global(a:focus-visible) > .logo .lime {
-  transform: scale(1.2);
+  transform: translate(-2px, 2px);
 }

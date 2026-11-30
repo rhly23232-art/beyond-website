@@ -110,7 +110,7 @@ export function Process() {
   };
 
   return (
-    <section id="process" ref={root} className={`section ${styles.process}`} data-theme="graphite" aria-labelledby="process-title">
+    <section id="process" ref={root} className={`section ${styles.process}`} data-theme="dark" aria-labelledby="process-title">
       <div className="container">
         <SectionHeading
           id="process-title"

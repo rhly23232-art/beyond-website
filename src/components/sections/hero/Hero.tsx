@@ -118,7 +118,7 @@ export function Hero() {
   );
 
   return (
-    <section id="top" ref={root} className={`section ${styles.hero}`} data-theme="dark" aria-labelledby="hero-title">
+    <section id="top" ref={root} className={`section ${styles.hero}`} data-theme="dark" data-grid="off" aria-labelledby="hero-title">
       <div className={styles.bg} aria-hidden="true">
         <GridLines hook="heroline" className={styles.grid} />
         <div className={styles.glow} />

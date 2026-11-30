@@ -39,9 +39,9 @@ export function LayerFace({ id }: { id: string }) {
       )}
       {id === 'craft' && (
         <>
-          <rect x="0" y="0" width="100" height="100" fill="var(--c-cobalt)" />
+          <rect x="0" y="0" width="100" height="100" fill="var(--c-lime)" />
           {Array.from({ length: 12 }, (_, i) => (
-            <path key={i} d={`M${i * 10 - 20} 100L${i * 10 + 20} 0`} stroke="rgb(255 255 255 / 0.18)" strokeWidth={0.8} />
+            <path key={i} d={`M${i * 10 - 20} 100L${i * 10 + 20} 0`} stroke="rgb(26 26 26 / 0.22)" strokeWidth={0.8} />
           ))}
         </>
       )}

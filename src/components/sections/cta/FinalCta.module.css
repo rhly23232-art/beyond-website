@@ -9,7 +9,7 @@
   min-height: 100svh;
   padding-block: calc(var(--header-h) + 2rem) 3rem;
   background:
-    radial-gradient(50% 45% at 50% 34%, rgb(53 92 255 / 0.22), transparent 70%),
+    radial-gradient(50% 45% at 50% 34%, rgb(245 246 248 / 0.048), transparent 70%),
     var(--c-ink);
 }
 
@@ -43,9 +43,14 @@
 }
 
 .bar,
-.lime {
+.lime,
+.limeBar {
   position: absolute;
   transform-origin: 50% 50%;
+}
+
+.limeBar {
+  background: var(--c-lime);
 }
 
 .bar {
@@ -60,7 +65,7 @@
 .glow {
   position: absolute;
   inset: -80%;
-  background: radial-gradient(closest-side, rgb(199 243 74 / 0.16), rgb(53 92 255 / 0.12) 50%, transparent 72%);
+  background: radial-gradient(closest-side, rgb(199 243 74 / 0.16), rgb(245 246 248 / 0.026) 50%, transparent 72%);
   pointer-events: none;
 }
 
@@ -79,7 +84,7 @@
   display: grid;
   justify-items: center;
   font-size: clamp(2.6rem, 0.9rem + 6.4vw, 7.75rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: var(--c-white);

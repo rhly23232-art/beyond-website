@@ -134,21 +134,21 @@
 /* ---- Variants ---------------------------------------------------------- */
 
 .primary {
-  background: var(--c-cobalt);
-  color: var(--c-white);
-}
-
-.primary .icon {
   background: var(--c-lime);
   color: var(--c-ink);
 }
 
+.primary .icon {
+  background: var(--c-ink);
+  color: var(--c-lime);
+}
+
 .primary:hover {
-  background: var(--c-cobalt-deep);
+  background: var(--c-lime-mint);
 }
 
 .primary:focus-visible {
-  outline-color: var(--focus, var(--c-lime));
+  outline-color: var(--c-soft-white);
 }
 
 .secondary {
@@ -162,7 +162,7 @@
 }
 
 .secondary:hover {
-  box-shadow: inset 0 0 0 1px var(--c-cobalt);
+  box-shadow: inset 0 0 0 1px var(--c-lime);
   background: var(--surface, rgb(245 246 248 / 0.04));
 }
 
@@ -189,17 +189,18 @@
 }
 
 .ghost .label {
-  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+  background: var(--g-brand) no-repeat 100% 100% / 100% 2px;
   transition: background-size 0.5s var(--ease-expo);
-  padding-bottom: 2px;
+  padding-bottom: 4px;
 }
 
 .ghost:hover .label {
-  background-size: 100% 1px;
+  background-size: 0 2px;
 }
 
 .ghost .icon {
   --btn-icon: 2rem;
+  color: var(--c-lime);
   box-shadow: inset 0 0 0 1px var(--line-strong, rgb(245 246 248 / 0.24));
 }
 

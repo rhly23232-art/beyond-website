@@ -154,7 +154,7 @@ function SystemGraphic({ active }: GraphicProps) {
       onClick={() => setMode((m) => (m === 'dark' ? 'light' : 'dark'))}
     >
       <div className={styles.tokens}>
-        {['#10131A', '#355CFF', '#C7F34A', '#E8EDFF'].map((c) => (
+        {['#1A1A1A', '#C7F34A', '#B0ED88', '#F5F6F8'].map((c) => (
           <span key={c} className={styles.swatch} style={{ background: c }}>
             <i className="en">{c}</i>
           </span>

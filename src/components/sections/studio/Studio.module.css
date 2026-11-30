@@ -1,7 +1,7 @@
 .studio {
   padding-block: var(--section-pad);
   background:
-    radial-gradient(60% 50% at 0% 100%, rgb(53 92 255 / 0.16), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgb(245 246 248 / 0.035), transparent 70%),
     var(--bg);
 }
 
@@ -43,7 +43,7 @@
 .promise {
   max-width: 36ch;
   padding-inline-start: 1.25rem;
-  border-inline-start: 3px solid var(--c-cobalt);
+  border-inline-start: 3px solid var(--c-lime);
   font-size: var(--fs-h4);
   font-weight: 700;
   line-height: 1.4;
@@ -84,12 +84,12 @@
   width: 0.75rem;
   height: 0.75rem;
   margin-top: 0.45rem;
-  background: var(--c-cobalt);
+  background: var(--c-lime);
 }
 
 .pillarTitle {
   font-size: var(--fs-h4);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.3;
 }
 

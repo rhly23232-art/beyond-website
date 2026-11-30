@@ -22,33 +22,41 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
 const b64 = (p) => fs.readFileSync(path.join(root, p)).toString('base64');
 const fonts = `
-@font-face{font-family:Heebo;src:url(data:font/woff2;base64,${b64('src/app/fonts/heebo-hebrew-wght-normal.woff2')}) format('woff2');font-weight:100 900;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F}
-@font-face{font-family:Heebo;src:url(data:font/woff2;base64,${b64('src/app/fonts/heebo-latin-wght-normal.woff2')}) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Grotesk;src:url(data:font/woff2;base64,${b64('src/app/fonts/space-grotesk-latin-wght-normal.woff2')}) format('woff2');font-weight:300 700}
+@font-face{font-family:GSans;src:url(data:font/woff2;base64,${b64('src/app/fonts/google-sans-hebrew-wght-normal.woff2')}) format('woff2');font-weight:400 700;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:GSans;src:url(data:font/woff2;base64,${b64('src/app/fonts/google-sans-latin-wght-normal.woff2')}) format('woff2');font-weight:400 700;unicode-range:U+0000-00FF,U+2000-206F}
 `;
 
-const lockup = read('public/brand/beyond-logo-on-dark.svg');
+const stacked = read('public/brand/beyond-logo-stacked-on-dark.svg');
+const wordmark = read('public/brand/beyond-wordmark-on-dark.svg');
 const favicon = read('src/app/icon.svg');
 
+/* Open Graph card — the brand card language: charcoal surface with a soft glow,
+   graph-paper grid, Signal Lime → mint frame, white diagonal slash. */
 const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}
 *{margin:0;box-sizing:border-box}
-html,body{width:1200px;height:630px;overflow:hidden}
-body{background:#10131A;color:#F5F6F8;font-family:Grotesk,Heebo,sans-serif;position:relative}
-.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);padding:0 60px;column-gap:20px}
-.grid i{border-inline:1px solid rgba(245,246,248,.05)}
-.glow{position:absolute;width:900px;height:900px;left:-260px;top:-380px;background:radial-gradient(closest-side,rgba(53,92,255,.45),rgba(53,92,255,.08) 55%,transparent 72%)}
-.logo{position:absolute;top:72px;right:72px;width:300px}
-.logo svg{width:100%;height:auto;display:block}
-.he{position:absolute;right:72px;bottom:150px;direction:rtl;text-align:right;font-family:Heebo;font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-.02em}
-.he span{color:rgba(245,246,248,.55);display:block;font-weight:700;-webkit-text-stroke:0}
-.en{position:absolute;right:72px;bottom:72px;font-size:20px;font-weight:500;letter-spacing:.22em;color:rgba(245,246,248,.6)}
-.mark{position:absolute;left:72px;bottom:72px;width:26px;height:26px;background:#C7F34A;box-shadow:0 0 40px rgba(199,243,74,.5)}
+html,body{width:1200px;height:630px;overflow:hidden;background:#1A1A1A}
+.card{position:absolute;inset:0;border-radius:34px;padding:7px;background:linear-gradient(90deg,#C7F34A,#B0ED88)}
+.in{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:radial-gradient(90% 120% at 46% 42%,#383838 0%,#242424 45%,#1A1A1A 100%);font-family:GSans,sans-serif;color:#F5F6F8}
+.grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(245,246,248,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(245,246,248,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 92%)}
+.slash{position:absolute;left:286px;top:-20px;width:15px;height:670px;background:#F5F6F8;transform:skewX(-19deg);transform-origin:0 100%}
+.divider{position:absolute;left:246px;top:120px;width:2px;height:390px;background:#444445}
+.stack{position:absolute;left:58px;top:50%;width:150px;transform:translateY(-50%)}
+.stack svg,.wm svg{width:100%;height:auto;display:block}
+.right{position:absolute;right:76px;top:0;bottom:0;width:720px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;direction:rtl;text-align:right}
+.wm{width:330px;margin-bottom:46px}
+.he{font-weight:700;font-size:64px;line-height:1.08;letter-spacing:-.01em}
+.he span{display:block;color:#CACACC;font-weight:500}
+.link{margin-top:40px;display:inline-flex;align-items:center;gap:14px;font-size:22px;font-weight:700;letter-spacing:.14em;padding-bottom:10px;background:linear-gradient(90deg,#C7F34A,#B0ED88) no-repeat 0 100%/100% 3px;direction:ltr}
+.link i{width:16px;height:16px;border-top:3px solid #C7F34A;border-right:3px solid #C7F34A;position:relative}
+.link i::after{content:'';position:absolute;right:-3px;top:-3px;width:20px;height:3px;background:#C7F34A;transform-origin:100% 0;transform:rotate(-45deg)}
 </style></head><body>
-<div class="glow"></div><div class="grid">${'<i></i>'.repeat(12)}</div>
-<div class="logo">${lockup}</div>
+<div class="card"><div class="in">
+<div class="grid"></div><div class="divider"></div><div class="slash"></div>
+<div class="stack">${stacked}</div>
+<div class="right"><div class="wm">${wordmark}</div>
 <p class="he"><span>לא עוד אתר.</span>נוכחות דיגיטלית שעובדת.</p>
-<p class="en">THINK WIDER. BUILD BEYOND.</p>
-<div class="mark"></div>
+<p class="link">THINK WIDER. BUILD BEYOND. <i></i></p></div>
+</div></div>
 </body></html>`;
 
 const iconHtml = (size) =>

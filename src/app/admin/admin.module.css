@@ -28,7 +28,7 @@
   margin: 0 auto 1.5rem;
   padding: 1rem 1.25rem;
   border-radius: var(--r-m);
-  background: var(--c-cobalt-mist);
+  background: var(--surface-strong);
 }
 
 .tableWrap {
@@ -61,11 +61,11 @@
 }
 
 .table tr[data-status='new'] td:first-child {
-  box-shadow: inset -3px 0 0 var(--c-cobalt);
+  box-shadow: inset -3px 0 0 var(--c-ink);
 }
 
 .table a {
-  color: var(--c-cobalt-deep);
+  color: var(--c-ink);
 }
 
 .msg {

@@ -101,7 +101,7 @@
 
 .title {
   font-size: var(--fs-h4);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   color: var(--fg-strong);
 }
@@ -187,9 +187,9 @@
 }
 
 .step[data-state='active'] .deliverables li {
-  background: rgb(53 92 255 / 0.2);
+  background: rgb(199 243 74 / 0.14);
   color: var(--c-soft-white);
-  box-shadow: inset 0 0 0 1px rgb(53 92 255 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(199 243 74 / 0.385);
 }
 
 .stepHead:hover .node {

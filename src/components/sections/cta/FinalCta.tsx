@@ -10,15 +10,23 @@ import styles from './FinalCta.module.css';
 
 /* Symbol pieces in the 72-unit grid: [left, top, width, height, rotate°] */
 const U = (n: number) => `${(n / 72) * 100}%`;
-const PIECES: { id: string; box: [number, number, number, number]; rot?: number; lime?: boolean }[] = [
-  { id: 'top', box: [0, 10, 38, 6] },
-  { id: 'left', box: [0, 10, 6, 62] },
-  { id: 'bottom', box: [0, 66, 62, 6] },
-  { id: 'right', box: [56, 42, 6, 30] },
-  { id: 'shaft', box: [23.55, 20, 50.9, 6], rot: -45 },
-  { id: 'headTop', box: [46, 0, 26, 6] },
-  { id: 'headRight', box: [66, 0, 6, 26] },
-  { id: 'lime', box: [13, 45, 14, 14], lime: true },
+const PIECES: {
+  id: string;
+  box: [number, number, number, number];
+  rot?: number;
+  lime?: boolean;
+  limeBar?: boolean;
+}[] = [
+  { id: 'echoV', box: [0, 44.37, 3.35, 26.8], limeBar: true },
+  { id: 'echoH', box: [0, 67.82, 29.02, 3.35], limeBar: true },
+  { id: 'shaft', box: [25.95, 18.14, 45.78, 7.26], rot: -45, limeBar: true },
+  { id: 'top', box: [6.7, 8.65, 34.6, 7.26] },
+  { id: 'left', box: [6.7, 8.65, 7.26, 55.82] },
+  { id: 'bottom', box: [6.7, 57.21, 55.81, 7.26] },
+  { id: 'right', box: [55.25, 37.67, 7.26, 26.8] },
+  { id: 'headTop', box: [45.2, 0.84, 26.8, 7.26] },
+  { id: 'headRight', box: [64.74, 0.84, 7.26, 25.67] },
+  { id: 'lime', box: [16.74, 42.7, 11.72, 11.72], lime: true },
 ];
 
 /* Deterministic scatter (vw / vh / deg) so server and client render the same. */
@@ -31,6 +39,8 @@ const SCATTER: Record<string, [number, number, number]> = {
   headTop: [26, -38, -110],
   headRight: [44, 6, 60],
   lime: [-10, 40, 225],
+  echoV: [-44, 26, -60],
+  echoH: [-18, 44, 80],
 };
 
 const DEBRIS = [
@@ -114,7 +124,7 @@ export function FinalCta() {
   );
 
   return (
-    <section id="start" ref={root} className={`section ${styles.cta}`} data-theme="dark" aria-labelledby="cta-title">
+    <section id="start" ref={root} className={`section ${styles.cta}`} data-theme="dark" data-grid="off" aria-labelledby="cta-title">
       <div className={styles.pin}>
         <GridLines className={styles.grid} />
         <div className={styles.inner}>
@@ -125,7 +135,7 @@ export function FinalCta() {
                 <span
                   key={p.id}
                   data-piece={p.id}
-                  className={p.lime ? styles.lime : styles.bar}
+                  className={p.lime ? styles.lime : p.limeBar ? styles.limeBar : styles.bar}
                   style={{
                     left: U(p.box[0]),
                     top: U(p.box[1]),
