@@ -11,8 +11,11 @@ import styles from './Work.module.css';
 
 const ACCENT_BG: Record<string, string> = {
   cobalt: '#1A1A1A',
-  lime: '#141a17',
+  lime: '#1b1c19',
   mist: '#242424',
+  brass: '#1f1e1c',
+  indigo: '#1d1d20',
+  tangerine: '#201d1c',
 };
 
 /**
@@ -175,7 +178,7 @@ export function Work() {
 
       <div className={styles.head}>
         <p className={styles.band} aria-hidden="true">
-          עבודות נבחרות — עבודות נבחרות — עבודות נבחרות —
+          תיק עבודות — תיק עבודות — תיק עבודות —
         </p>
         <div className="container">
           <SectionHeading

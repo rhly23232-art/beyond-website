@@ -12,7 +12,7 @@ export const hero = {
   },
   subtitle: 'אני מחברת אסטרטגיה, עיצוב וטכנולוגיה — למוצרים חכמים ומדויקים.',
   primary: { label: 'בואו נבנה משהו אחר', href: '#contact' },
-  secondary: { label: 'לצפייה בעבודות', href: '#work' },
+  secondary: { label: 'לתיק העבודות', href: '#work' },
   /** Used while the portfolio has no published projects yet. */
   secondaryFallback: { label: 'איך אני עובדת', href: '#approach' },
   disciplines: ['אסטרטגיה', 'UX', 'UI', 'פיתוח'],
