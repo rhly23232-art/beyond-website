@@ -1,7 +1,7 @@
 /**
  * Selected Work — project data model.
  *
- * The three published projects are self-initiated CONCEPT projects (marked
+ * The published projects are self-initiated CONCEPT projects (marked
  * `concept: true` and labelled on the site). No clients, results or
  * testimonials are invented: `result` is left empty on purpose.
  *
@@ -74,7 +74,7 @@ export type Project = {
 export const workIntro = {
   kicker: 'תיק עבודות',
   title: 'תיק עבודות',
-  lead: 'שלושה פרויקטים, שלושה עולמות: אתר תדמית, מערכת AI ומוצר סטארטאפ. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
+  lead: 'ארבעה פרויקטים, ארבעה עולמות: אתר תדמית, מערכת AI, מוצר סטארטאפ ואתר לצלמת. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
   dragHint: 'גללו כדי לנוע בין הפרויקטים',
   next: {
     kicker: 'הפרויקט הבא',
@@ -169,6 +169,29 @@ export const projects: Project[] = [
         { embed: '/prototypes/gemachy/index.html?bare=1&screen=home', title: 'גמ״חי: בית' },
         { embed: '/prototypes/gemachy/index.html?bare=1&screen=item', title: 'גמ״חי: עמוד פריט' },
       ],
+    },
+  },
+  {
+    slug: 'ayala',
+    status: 'published',
+    concept: true,
+    name: 'אילה ויינשטיין',
+    sector: 'אתר תדמית · צלמת ניו בורן, ילדים ומשפחה',
+    summary:
+      'אתר תדמית יוקרתי לצלמת ניו בורן, ילדים ומשפחה. מצגת בתוך עינית מצלמה, שישה עולמות צילום בלשוניות, גלריית דפדוף ותהליך עבודה בקלפים, עד טופס קצר לקביעת צילום.',
+    url: '/prototypes/ayala/index.html',
+    disciplines: ['Brand Experience', 'UX', 'UI', 'Web Design'],
+    challenge:
+      'משפחות שמחפשות צלמת לרגעים הכי אישיים שלהן צריכות להרגיש כבר באתר רוגע, אמון ואיכות. רוב אתרי הצילום בתחום צבעוניים ועמוסים, והתמונות נבלעות בתוך העיצוב.',
+    solution:
+      'אתר בגלילה אחת: פתיחה כהה עם מצגת בתוך עינית, היכרות אישית, שישה עולמות צילום בלשוניות, גלריית דפדוף, אזור סטודיו, תהליך עבודה בשישה קלפים, המלצות, בלוג, שאלות נפוצות וטופס קצר.',
+    thinking:
+      'התמונות הן הכוכבות, ולכן העיצוב נסוג לאחור: פחם, שנהב וטאופ, קווים דקים ומשקלי טיפוגרפיה מנוגדים. פינות העינית חוזרות לאורך האתר ומזכירות שכל פריים נבחר בכוונה.',
+    layout: 'wide',
+    accent: 'mist',
+    media: {
+      desktop: { embed: '/prototypes/ayala/index.html?embed=1', title: 'אילה ויינשטיין: אתר התדמית' },
+      mobile: { embed: '/prototypes/ayala/index.html?embed=1', title: 'אילה ויינשטיין במובייל' },
     },
   },
   {
