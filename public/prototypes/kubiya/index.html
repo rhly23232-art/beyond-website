@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קוביה · חנות משחקים — פרויקט קונספט</title>
+<meta name="description" content="קוביה — אתר תדמית לחנות משחקים: קוביות אותיות תלת־ממדיות שנבנות לכותרת, צעצועים שבורחים מהעכבר, מדפים לפי גיל ובונה עטיפת מתנה מסתובב. אב טיפוס (פרויקט קונספט) מאת BEYOND.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23ffd23f' stroke='%2313163a' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%232b59ff'/%3E%3C/svg%3E">
+<style>
+/* VOICE: loud in the best way — a kid's grin with a parent's common sense
+   IDEA: letter blocks: the whole site is built from wooden ABC cubes that stack, tumble and dodge your hand
+   PICTURE: 3D cubes spelling the headline, toys floating in the air that run from the cursor
+   COLOUR/TYPE: sunshine yellow, toy blue, coral, cream, navy ink; Rubik black and bold, stamped stickers and a ticker
+   LAYOUT: ticker → block hero → shop by age → category boxes → gift-wrap builder → store */
+@font-face{font-family:"Rubik";src:url(../fonts/rubik-hebrew-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Rubik";src:url(../fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AA}
+:root{--y:#ffd23f;--y2:#ffe68a;--b:#2b59ff;--b2:#cfdaff;--c:#ff6b57;--c2:#ffd4cc;--g:#22c38e;--cream:#fffaf0;--ink:#13163a;--ink2:#3b3f6b;--line:rgba(19,22,58,.12);
+--sans:"Rubik",Arial,sans-serif;--ease:cubic-bezier(.34,1.56,.64,1);--ease2:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,5vw,72px);--max:1320px}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;box-shadow:0 6px 0 #000;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #000}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+.btn.y{background:var(--y);color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.stk{position:absolute;display:grid;place-items:center;font-weight:900;border-radius:14px;padding:8px 14px;box-shadow:0 4px 0 var(--ink);border:3px solid var(--ink);transform:rotate(-8deg);white-space:nowrap}
+.concept-tag{position:fixed;bottom:14px;left:14px;z-index:90;font-size:.72rem;color:#fff;background:rgba(19,22,58,.85);padding:5px 11px;border-radius:99px}
+.embed .concept-tag{display:none}.embed .cube{animation:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.ticker{background:var(--ink);color:var(--y);font-weight:800;font-size:.9rem;overflow:hidden;white-space:nowrap;height:38px;display:flex;align-items:center}
+.ticker div{display:inline-flex;gap:40px;padding-inline-end:40px;animation:tk 26s linear infinite}
+@keyframes tk{to{transform:translateX(50%)}}
+.nav{position:sticky;top:0;z-index:60;background:var(--cream);border-bottom:3px solid var(--ink)}
+.nav-in{display:flex;align-items:center;gap:24px;height:72px;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.8rem}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--y);border:3px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:1rem;transform:rotate(-8deg)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;margin-inline-start:auto;font-weight:700}
+.cart{position:relative;width:52px;height:52px;border-radius:14px;background:var(--y);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink)}
+.cart svg{width:24px;height:24px}
+.cart b{position:absolute;top:-10px;left:-10px;min-width:26px;height:26px;border-radius:99px;background:var(--c);color:#fff;border:3px solid var(--ink);font-size:.8rem;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.cart b.pop{transform:scale(1.5)}
+@media(max-width:880px){.nav ul{display:none}.cart{margin-inline-start:auto}}
+</style>
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+<header class="nav"><div class="nav-in"><a class="logo" href="#top"><i>ק</i>קוביה</a><ul><li><a href="#ages">לפי גיל</a></li><li><a href="#cats">קטגוריות</a></li><li><a href="#gift">עטיפת מתנה</a></li><li><a href="#store">החנות</a></li></ul><a class="cart" href="#gift" aria-label="סל קניות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 11h11l2-8H7" fill="none" stroke="#13163a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.8" fill="#13163a"/><circle cx="17" cy="19.5" r="1.8" fill="#13163a"/></svg><b id="cartN">0</b></a></div></header>
+
+<main id="top">
+<style>
+.hero{position:relative;height:calc(100vh - 110px);min-height:620px;overflow:hidden;background:radial-gradient(60% 60% at 50% 45%,#fff4c7,var(--y) 70%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(19,22,58,.12) 1.5px,transparent 2px) 0 0/26px 26px}
+.toys{position:absolute;inset:0;pointer-events:none}
+.toy{position:absolute;left:0;top:0;will-change:transform}
+.toy svg{width:100%;height:100%;filter:drop-shadow(0 14px 10px rgba(19,22,58,.25))}
+.words{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,18px);perspective:900px;z-index:2;pointer-events:none}
+.row{display:flex;gap:clamp(6px,1vw,14px);direction:rtl}
+.cube{--s:clamp(44px,8.6vw,132px);width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:drop 1s var(--ease) both;animation-delay:calc(var(--i)*.09s + .2s)}
+@keyframes drop{from{transform:translateY(-120vh) rotateX(260deg) rotateZ(40deg)}}
+.cube .fx{position:absolute;inset:0;border-radius:16%;display:grid;place-items:center;font-weight:900;font-size:calc(var(--s)*.62);line-height:1;color:var(--ink);border:calc(var(--s)*.04) solid var(--ink);backface-visibility:hidden}
+.cube .f1{background:var(--cc);transform:translateZ(calc(var(--s)/2))}
+.cube .f2{background:color-mix(in srgb,var(--cc) 80%,#000);transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube .f3{background:color-mix(in srgb,var(--cc) 75%,#fff);transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube .f4{background:color-mix(in srgb,var(--cc) 80%,#000);transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.lead{position:relative;z-index:3;text-align:center;margin-top:clamp(14px,2vw,26px);font-size:clamp(16px,1.5vw,20px);font-weight:700;color:var(--ink2);max-width:40ch;pointer-events:auto}
+.lead .acts{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.hero .stk.s1{top:16%;right:8%;background:var(--c);color:#fff;font-size:1.2rem;transform:rotate(10deg);z-index:3}
+.hero .stk.s2{bottom:12%;left:7%;background:#fff;font-size:1.05rem;transform:rotate(-7deg);z-index:3}
+@media(max-width:700px){.hero{min-height:560px}.hero .stk.s1{top:4%;right:4%}.hero .stk.s2{bottom:3%;left:3%}}
+</style>
+<section class="hero" id="hero" aria-labelledby="h-t">
+  <div class="toys" id="toys" aria-hidden="true"></div>
+  <div class="words">
+    <h1 class="sr" id="h-t" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">משחקים לכל גיל</h1>
+    <div class="row" id="r1" aria-hidden="true"></div><div class="row" id="r2" aria-hidden="true"></div>
+    <div class="lead"><div>צעצועים שנבחרו ביד, לכל גיל. הזיזו את העכבר והצעצועים יברחו. הקוביות? נסו לגעת בהן.</div><div class="acts"><a class="btn" href="#ages">לחנות לפי גיל</a><a class="btn y" href="#gift">לעטוף מתנה</a></div></div>
+  </div>
+  <span class="stk s1">חדש בחנות!</span><span class="stk s2">עטיפה במתנה 🎀</span>
+</section>
+
+<style>
+.sec{padding:clamp(70px,9vw,130px) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(26px,4vw,48px);flex-wrap:wrap}
+.sh h2{margin:0;font-size:clamp(46px,6.4vw,104px)}
+.sh h2 .hl{display:inline-block;background:var(--y);padding:0 .12em;border-radius:.12em;transform:rotate(-2deg);box-shadow:0 .07em 0 var(--ink)}
+.sh p{margin:0;max-width:40ch;color:var(--ink2);font-weight:500}
+.ages{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.age{min-height:56px;padding:0 22px;border-radius:18px;background:#fff;border:3px solid var(--ink);font-weight:900;font-size:1.1rem;box-shadow:0 5px 0 var(--ink);transition:transform .2s,background .2s}
+.age small{font-weight:600;font-size:.8rem;margin-inline-start:6px;color:var(--ink2)}
+.age[aria-selected=true]{background:var(--b);color:#fff;transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}.age[aria-selected=true] small{color:#dfe6ff}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;perspective:1000px}
+.pc{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:14px;box-shadow:0 8px 0 var(--ink);transform-style:preserve-3d;transition:transform .35s var(--ease2);animation:pin .6s var(--ease) both;animation-delay:calc(var(--i)*.07s)}
+@keyframes pin{from{opacity:0;transform:translateY(40px) rotate(4deg)}}
+.pc .art{position:relative;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;overflow:hidden;transform:translateZ(30px)}
+.pc .art svg{width:78%;height:78%}
+.pc h3{margin:12px 0 4px;font-size:1.15rem;line-height:1.2}
+.pc .m{font-size:.85rem;color:var(--ink2);font-weight:500}
+.pc .row2{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.pc .pr{font-weight:900;font-size:1.4rem}
+.pc .pr s{font-size:.85rem;color:var(--ink2);font-weight:600;margin-inline-start:6px}
+.add{width:48px;height:48px;border-radius:14px;background:var(--y);border:3px solid var(--ink);font-size:1.6rem;font-weight:900;line-height:1;box-shadow:0 4px 0 var(--ink);transition:transform .2s}
+.add:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pc .stk{top:8px;inset-inline-start:8px;font-size:.8rem;padding:4px 10px;border-radius:10px;z-index:2;box-shadow:0 3px 0 var(--ink);border-width:2px}
+.fly{position:fixed;z-index:99;width:26px;height:26px;border-radius:50%;background:var(--c);border:3px solid var(--ink);pointer-events:none}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec" id="ages" aria-labelledby="a-t">
+  <div class="wrap">
+    <div class="sh"><h2 id="a-t">מה מתאים <span class="hl">לגיל שלהם?</span></h2><p>בחרו גיל, וקבלו את המדף שהצוות שלנו היה ממליץ עליו. כל צעצוע עבר אצלנו בדיקה של בטיחות, עמידות וכיף.</p></div>
+    <div class="ages" role="tablist" aria-label="בחירת גיל" id="ageTabs"></div>
+    <div class="pgrid" id="pgrid" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.cats{background:var(--b);color:#fff;position:relative;overflow:hidden}
+.cats .sh p{color:#dfe6ff}.cats .sh h2 .hl{background:var(--c);color:#fff}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;perspective:1100px;padding-bottom:20px}
+.bx3{position:relative;height:220px;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-24deg);transition:transform .7s var(--ease)}
+.bx3:hover,.bx3:focus-visible{transform:rotateX(-14deg) rotateY(66deg) translateY(-12px)}
+.bx3>span{position:absolute;inset:0;border:3px solid var(--ink);border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;font-weight:900;color:var(--ink);backface-visibility:hidden}
+.bx3 .fr{background:var(--bc);transform:translateZ(60px)}
+.bx3 .sd{background:color-mix(in srgb,var(--bc) 70%,#fff);transform:rotateY(90deg) translateZ(calc(var(--w,140px)/2));width:120px;left:calc(50% - 60px);font-size:.85rem;font-weight:700;justify-content:center;text-align:center}
+.bx3 .tp{background:color-mix(in srgb,var(--bc) 82%,#000);transform:rotateX(90deg) translateZ(60px);height:120px;top:-60px}
+.bx3 .fr svg{position:absolute;top:16px;left:50%;width:70%;translate:-50% 0}
+.bx3 .fr b{font-size:1.25rem;line-height:1.1}
+.bx3 .fr em{font-style:normal;font-size:.8rem;font-weight:700}
+@media(max-width:1000px){.boxes{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:50px}}
+@media(max-width:560px){.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.bx3{height:190px}}
+</style>
+<section class="sec cats" id="cats" aria-labelledby="c-t">
+  <div class="wrap">
+    <div class="sh"><h2 id="c-t">שש קופסאות, <span class="hl">אינסוף משחק</span></h2><p>העבירו את העכבר על קופסה כדי לסובב אותה ולקרוא מה יש בפנים.</p></div>
+    <div class="boxes" id="boxes"></div>
+  </div>
+</section>
+
+<style>
+.gift{background:var(--c2)}
+.ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.gstage{position:relative;aspect-ratio:1;perspective:900px;display:grid;place-items:center;background:radial-gradient(closest-side,#fff8f0,transparent);border-radius:50%}
+.gbox{--S:clamp(160px,22vw,260px);width:var(--S);height:var(--S);position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(var(--ry,30deg))}
+.gbox i{position:absolute;inset:0;border:3px solid var(--ink);border-radius:6px;background:var(--pat);background-color:var(--pc)}
+.gbox i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 42%,var(--rb) 42%,var(--rb) 58%,transparent 58%)}
+.gbox .a{transform:translateZ(calc(var(--S)/2))}.gbox .b{transform:rotateY(180deg) translateZ(calc(var(--S)/2))}.gbox .c{transform:rotateY(90deg) translateZ(calc(var(--S)/2))}.gbox .d{transform:rotateY(-90deg) translateZ(calc(var(--S)/2))}
+.gbox .e{transform:rotateX(90deg) translateZ(calc(var(--S)/2))}.gbox .e::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,transparent 42%,var(--rb) 42%,var(--rb) 58%,transparent 58%)}
+.bow{position:absolute;left:50%;top:0;width:calc(var(--S)*.6);height:calc(var(--S)*.34);margin-left:calc(var(--S)*-.3);transform:translateY(calc(var(--S)*-.5)) translateZ(0) rotateX(0);transform-origin:bottom}
+.bow svg{width:100%;height:100%}
+.tag{position:absolute;bottom:10%;inset-inline-start:8%;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:800;transform:rotate(6deg);box-shadow:0 4px 0 var(--ink);max-width:60%}
+.gopt h3{margin:0 0 10px;font-size:1.1rem}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.sw button{width:58px;height:58px;border-radius:16px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.sw button[aria-pressed=true]{outline:4px solid var(--b);outline-offset:3px}
+.gopt input{width:100%;min-height:54px;border-radius:14px;border:3px solid var(--ink);padding:0 16px;font:inherit;font-size:16px;font-weight:600;background:#fff}
+.gopt .ok{font-weight:800;color:var(--ink);min-height:1.3em;margin:12px 0 0}
+@media(max-width:900px){.ggrid{grid-template-columns:1fr}.gstage{max-width:420px;margin-inline:auto;width:100%}}
+</style>
+<section class="sec gift" id="gift" aria-labelledby="g-t">
+  <div class="wrap">
+    <div class="sh"><h2 id="g-t">עוטפים מתנה <span class="hl">בשלושה קליקים</span></h2><p>בחרו נייר, סרט וברכה. הקופסה מסתובבת אחרי העכבר, והעטיפה במתנה על כל קנייה.</p></div>
+    <div class="ggrid">
+      <div class="gstage" id="gstage"><div class="gbox" id="gbox"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div><div class="tag" id="gtag">מזל טוב!</div></div>
+      <div class="gopt"><h3>נייר</h3><div class="sw" id="sp"></div><h3>סרט</h3><div class="sw" id="sr"></div><h3><label for="gm">ברכה על הכרטיס</label></h3><input id="gm" maxlength="40" value="מזל טוב!"><div style="margin-top:20px"><button class="btn" type="button" id="gadd">להוסיף לסל עם עטיפה</button></div><p class="ok" id="gok" aria-live="polite"></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.store{background:var(--ink);color:#fff}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sc{padding:26px;border-radius:24px;background:#1d2150;border:3px solid #2d3270}
+.sc h3{margin:0 0 8px;font-size:1.6rem;color:var(--y)}
+.sc p{margin:0;color:#c9cdf2;font-weight:500}
+.store h2{font-size:clamp(46px,6.4vw,104px);margin:0 0 30px}
+footer{background:#0b0d26;color:#9aa0d6;font-size:.85rem;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec store" id="store" aria-labelledby="st-t">
+  <div class="wrap"><h2 id="st-t">בואו לשחק אצלנו</h2>
+    <div class="sgrid"><div class="sc"><h3>החנות</h3><p>רחוב הנרקיס, ירושלים<br>כתובת לדוגמה · חניה חינם מאחור</p></div><div class="sc"><h3>שעות</h3><p>א׳–ה׳ 09:30–20:00<br>ו׳ וערבי חג 09:00–13:00</p></div><div class="sc"><h3>פינת משחק</h3><p>שולחן לגו ופינת קריאה פתוחים לילדים כל עוד ההורים בוחרים.</p></div></div></div>
+</section>
+</main>
+<footer><div class="wrap"><span>קוביה · חנות משחקים</span><span>אב טיפוס לאתר תדמית מאת BEYOND · פרויקט קונספט. המוצרים והמחירים לדוגמה.</span></div></footer>
+<span class="concept-tag">פרויקט קונספט · BEYOND</span>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),EMBED=Q.has('embed');
+if(EMBED)document.documentElement.classList.add('embed');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+$('tk').innerHTML=Array(2).fill(['🚚 משלוח חינם מעל ₪199','🎀 עטיפת מתנה בחינם','⭐ צעצועים שנבדקו בידי הצוות','🧩 פינת משחק בחנות','🔄 החלפה עד 30 יום']).flat().map(t=>`<span>${t}</span>`).join('');
+
+/* ---------- toy kit ---------- */
+const T={
+ duck:`<svg viewBox="0 0 100 100"><ellipse cx="52" cy="68" rx="38" ry="22" fill="#ffd23f" stroke="#13163a" stroke-width="4"/><circle cx="34" cy="38" r="20" fill="#ffd23f" stroke="#13163a" stroke-width="4"/><path d="M14 40l-12 4 12 6z" fill="#ff8a3d" stroke="#13163a" stroke-width="3"/><circle cx="30" cy="34" r="4" fill="#13163a"/><path d="M56 60q14-12 26 2" fill="none" stroke="#13163a" stroke-width="3"/></svg>`,
+ ball:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ff6b57" stroke="#13163a" stroke-width="4"/><path d="M10 50q40-30 80 0M10 50q40 30 80 0" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 8v84" stroke="#2b59ff" stroke-width="6"/><circle cx="35" cy="30" r="8" fill="#fff" opacity=".45"/></svg>`,
+ top:`<svg viewBox="0 0 100 100"><path d="M50 8v14" stroke="#13163a" stroke-width="5" stroke-linecap="round"/><path d="M14 40h72L50 92z" fill="#2b59ff" stroke="#13163a" stroke-width="4" stroke-linejoin="round"/><path d="M14 40q36-26 72 0" fill="#22c38e" stroke="#13163a" stroke-width="4"/><path d="M30 40l20 52M70 40L50 92" stroke="#ffd23f" stroke-width="5"/></svg>`,
+ car:`<svg viewBox="0 0 120 80"><path d="M10 50V36l18-18h46l20 18h14v14z" fill="#22c38e" stroke="#13163a" stroke-width="4" stroke-linejoin="round"/><path d="M34 22h16v14H22zM56 22h16l14 14H56z" fill="#cfdaff" stroke="#13163a" stroke-width="3"/><circle cx="32" cy="56" r="12" fill="#13163a"/><circle cx="32" cy="56" r="5" fill="#fff"/><circle cx="90" cy="56" r="12" fill="#13163a"/><circle cx="90" cy="56" r="5" fill="#fff"/></svg>`,
+ rocket:`<svg viewBox="0 0 80 120"><path d="M40 4c22 20 26 50 20 80H20C14 54 18 24 40 4z" fill="#fffaf0" stroke="#13163a" stroke-width="4"/><circle cx="40" cy="44" r="11" fill="#2b59ff" stroke="#13163a" stroke-width="4"/><path d="M20 70L4 96l18-6M60 70l16 26-18-6" fill="#ff6b57" stroke="#13163a" stroke-width="4" stroke-linejoin="round"/><path d="M28 86h24l-6 26h-12z" fill="#ffd23f" stroke="#13163a" stroke-width="3"/></svg>`,
+ bear:`<svg viewBox="0 0 100 100"><circle cx="24" cy="24" r="14" fill="#c98a4a" stroke="#13163a" stroke-width="4"/><circle cx="76" cy="24" r="14" fill="#c98a4a" stroke="#13163a" stroke-width="4"/><circle cx="50" cy="54" r="38" fill="#d99a5a" stroke="#13163a" stroke-width="4"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#f3d3a8" stroke="#13163a" stroke-width="3"/><circle cx="36" cy="46" r="4.5" fill="#13163a"/><circle cx="64" cy="46" r="4.5" fill="#13163a"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="#13163a"/></svg>`,
+ blocks:`<svg viewBox="0 0 100 100"><rect x="10" y="50" width="38" height="38" rx="6" fill="#2b59ff" stroke="#13163a" stroke-width="4"/><rect x="52" y="50" width="38" height="38" rx="6" fill="#ff6b57" stroke="#13163a" stroke-width="4"/><rect x="31" y="10" width="38" height="38" rx="6" fill="#ffd23f" stroke="#13163a" stroke-width="4"/><text x="50" y="40" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="24" fill="#13163a">א</text><text x="29" y="80" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="24" fill="#fff">ב</text><text x="71" y="80" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="24" fill="#fff">ג</text></svg>`,
+ puzzle:`<svg viewBox="0 0 100 100"><path d="M14 14h28a10 10 0 1 1 16 0h28v28a10 10 0 1 0 0 16v28H58a10 10 0 1 1-16 0H14V58a10 10 0 1 0 0-16z" fill="#22c38e" stroke="#13163a" stroke-width="4"/></svg>`,
+ xylo:`<svg viewBox="0 0 120 90"><path d="M10 70L110 50M10 30L110 20" stroke="#13163a" stroke-width="5"/>${['#ff6b57','#ffd23f','#22c38e','#2b59ff','#a46bff'].map((c,i)=>`<rect x="${18+i*19}" y="${20-i*2}" width="14" height="${54-i*4}" rx="4" fill="${c}" stroke="#13163a" stroke-width="3"/>`).join('')}</svg>`,
+ kite:`<svg viewBox="0 0 100 120"><path d="M50 6L88 46 50 96 12 46z" fill="#ff6b57" stroke="#13163a" stroke-width="4" stroke-linejoin="round"/><path d="M50 6v90M12 46h76" stroke="#13163a" stroke-width="3"/><path d="M50 96q-10 10 0 18" fill="none" stroke="#13163a" stroke-width="3"/></svg>`,
+ board:`<svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="10" fill="#fffaf0" stroke="#13163a" stroke-width="4"/>${Array.from({length:16},(_,i)=>`<rect x="${14+(i%4)*19}" y="${14+Math.floor(i/4)*19}" width="15" height="15" rx="3" fill="${['#ffd23f','#2b59ff','#ff6b57','#22c38e'][(i+Math.floor(i/4))%4]}"/>`).join('')}<circle cx="70" cy="70" r="8" fill="#13163a"/></svg>`,
+ dino:`<svg viewBox="0 0 120 90"><path d="M10 70q10-30 40-30h20q10-24 30-24 12 0 12 12 0 8-10 8h-8q0 30-24 40v10H60V76H40v10H30V76Q10 80 10 70z" fill="#22c38e" stroke="#13163a" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="26" r="3.5" fill="#13163a"/><path d="M46 40l6-10 6 10M60 40l6-10 6 10" fill="#ffd23f" stroke="#13163a" stroke-width="3"/></svg>`};
+
+/* ---------- hero blocks ---------- */
+const COL=['#ffd23f','#2b59ff','#ff6b57','#22c38e','#fffaf0','#a46bff'];
+const word=(el,txt,off)=>{el.innerHTML=[...txt].map((ch,i)=>ch===' '?'<div style="width:clamp(20px,3vw,48px)"></div>':`<div class="cube" style="--i:${i+off};--cc:${COL[(i+off)%COL.length]}"><div class="in"><span class="fx f1" style="color:${['#2b59ff','#ff6b57','#22c38e','#a46bff'].includes(COL[(i+off)%COL.length])?'#fff':'#13163a'}">${ch}</span><span class="fx f2"></span><span class="fx f3"></span><span class="fx f4"></span></div></div>`).join('')};
+word($('r1'),'משחקים',0);word($('r2'),'לכל גיל',6);
+const cubes=[...document.querySelectorAll('.cube .in')];
+/* toys with spring physics, repelled by cursor */
+const TOYS=['duck','ball','top','car','rocket','bear','dino','kite','puzzle','xylo'];
+const toyEl=$('toys');let toys=[];
+function layout(){const W=toyEl.clientWidth,H=toyEl.clientHeight,mob=W<700;toyEl.innerHTML='';
+  const spots=[[.08,.18],[.9,.62],[.14,.72],[.86,.16],[.05,.45],[.95,.38],[.3,.88],[.7,.9],[.22,.08],[.78,.06]];
+  toys=TOYS.map((k,i)=>{const s=(mob?54:92)+(i%3)*(mob?10:18),el=document.createElement('div');el.className='toy';el.style.width=s+'px';el.style.height=s+'px';el.innerHTML=T[k];toyEl.appendChild(el);const hx=spots[i][0]*W-s/2,hy=spots[i][1]*H-s/2;return{el,hx,hy,x:hx,y:hy,vx:0,vy:0,r:0,ph:i*1.3,s}})}
+layout();addEventListener('resize',layout);
+let px=-9999,py=-9999,mx=0,my=0;
+const hero=$('hero');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;mx=px/r.width-.5;my=py/r.height-.5});
+hero.addEventListener('pointerleave',()=>{px=py=-9999;mx=my=0});
+let cmx=0,cmy=0;
+function tick(t){cmx=lerp(cmx,mx,.08);cmy=lerp(cmy,my,.08);
+  toys.forEach(o=>{const cx=o.x+o.s/2,cy=o.y+o.s/2,dx=cx-px,dy=cy-py,d=Math.hypot(dx,dy),R=200;
+    if(d<R&&!RM){const f=(1-d/R)*2.4;o.vx+=dx/d*f;o.vy+=dy/d*f}
+    const bob=RM?0:Math.sin(t/900+o.ph)*10;o.vx+=(o.hx-o.x)*.02;o.vy+=(o.hy+bob-o.y)*.02;o.vx*=.88;o.vy*=.88;o.x+=o.vx;o.y+=o.vy;o.r=lerp(o.r,o.vx*3+(RM?0:Math.sin(t/1400+o.ph)*8),.1);
+    o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.r}deg)`});
+  cubes.forEach((c,i)=>{if(!c.dataset.hit)c.style.transform=`rotateX(${cmy*-28}deg) rotateY(${cmx*36+(RM?0:Math.sin(t/1200+i*.5)*4)}deg)`});
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+document.querySelectorAll('.cube').forEach(c=>{c.style.pointerEvents='auto';c.addEventListener('pointerenter',()=>{const i=c.querySelector('.in');i.dataset.hit=1;i.style.transform=`rotateX(-360deg) rotateY(${Math.random()>.5?90:-90}deg)`;setTimeout(()=>{delete i.dataset.hit},700)})});
+
+/* ---------- shop by age ---------- */
+const AGES=[['0–2','לגעת ולשמוע'],['3–5','לבנות ולדמיין'],['6–9','לחקור ולנצח'],['10+','לתכנן ולהרכיב']];
+const PR=[
+ [['xylo','קסילופון עץ צבעוני','צלילים רכים, ידית עגולה',89,null,'#ffe68a'],['bear','דובי חיבוק','בד אורגני, כביסה במכונה',119,null,'#ffd4cc'],['blocks','קוביות א״ב רכות','12 קוביות מבד, בלי פינות',79,99,'#cfdaff'],['ball','כדור חושים','מרקמים שונים, נעים לאחיזה',49,null,'#d4f5e8']],
+ [['blocks','קוביות עץ אותיות','36 קוביות מעץ מלא',149,null,'#ffe68a'],['car','מכונית משיכה','גלגלי גומי, עץ מוסמך',99,null,'#d4f5e8'],['puzzle','פאזל ענק לרצפה','24 חלקים, 1 מטר',89,119,'#cfdaff'],['duck','ברווז לאמבטיה','ללא BPA, צף ושט',35,null,'#ffd4cc']],
+ [['rocket','ערכת טיל מדעי','משגרים בעזרת מים ואוויר',159,null,'#cfdaff'],['dino','דינו להרכבה','42 חלקים, מסוע שזז',129,null,'#d4f5e8'],['board','משחק אסטרטגיה משפחתי','2–4 שחקנים, 30 דקות',139,169,'#ffe68a'],['kite','עפיפון משולש','לים ולפארק, קל להטסה',69,null,'#ffd4cc']],
+ [['board','שחמט עץ מגנטי','לוח מתקפל לטיולים',179,null,'#ffe68a'],['rocket','מודל חלל להרכבה','1:72, 180 חלקים',219,null,'#cfdaff'],['puzzle','פאזל 1000 חלקים','נוף ירושלים בלילה',99,null,'#d4f5e8'],['top','סביבון מתכת מקצועי','מסתובב יותר מ־2 דקות',59,79,'#ffd4cc']]];
+let ai=1,cart=0;
+$('ageTabs').innerHTML=AGES.map(([a,b],i)=>`<button class="age" role="tab" type="button" aria-selected="${i===ai}">${a}<small>${b}</small></button>`).join('');
+function shelf(){$('pgrid').innerHTML=PR[ai].map(([k,n,m,p,o,bg],i)=>`<article class="pc" style="--i:${i}">${o?'<span class="stk" style="background:#ff6b57;color:#fff">מבצע</span>':i===0?'<span class="stk" style="background:#ffd23f">הכי נמכר</span>':''}<div class="art" style="background:${bg}">${T[k]}</div><h3>${n}</h3><div class="m">${m}</div><div class="row2"><span class="pr">₪${p}${o?`<s>₪${o}</s>`:''}</span><button class="add" type="button" aria-label="להוסיף ${n} לסל">+</button></div></article>`).join('');
+  document.querySelectorAll('.pc').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')})}
+$('ageTabs').onclick=e=>{const b=e.target.closest('.age');if(!b)return;ai=[...$('ageTabs').children].indexOf(b);[...$('ageTabs').children].forEach((x,k)=>x.setAttribute('aria-selected',k===ai));shelf()};
+shelf();
+function addToCart(from){cart++;const n=$('cartN'),tr=n.getBoundingClientRect(),fr=from.getBoundingClientRect();if(!RM){const d=document.createElement('div');d.className='fly';d.style.left=fr.left+'px';d.style.top=fr.top+'px';document.body.appendChild(d);d.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${(tr.left-fr.left)/2}px,${tr.top-fr.top-120}px) scale(1.3)`},{transform:`translate(${tr.left-fr.left}px,${tr.top-fr.top}px) scale(.4)`}],{duration:700,easing:'cubic-bezier(.5,0,.5,1)'}).onfinish=()=>{d.remove();n.textContent=cart;n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),300)}}else n.textContent=cart}
+$('pgrid').addEventListener('click',e=>{const b=e.target.closest('.add');if(b)addToCart(b)});
+
+/* ---------- category boxes ---------- */
+const CAT=[['הרכבה','קוביות, לגו ומודלים','#ffd23f','blocks'],['יצירה','צבעים, פלסטלינה ודבק','#ff6b57','puzzle'],['משחקי קופסה','לכל המשפחה','#fffaf0','board'],['תינוקות','רך, בטוח וצבעוני','#d4f5e8','duck'],['בחוץ','עפיפונים, כדורים וחול','#cfdaff','kite'],['מדע','ניסויים וחקר','#e5d6ff','rocket']];
+$('boxes').innerHTML=CAT.map(([n,d,c,k])=>`<div class="bx3" tabindex="0" style="--bc:${c}"><span class="sd">${d}<br>עוד 40+ מוצרים</span><span class="fr">${T[k]}<b>${n}</b><em>${d}</em></span></div>`).join('');
+
+/* ---------- gift wrap ---------- */
+const PAT=[['נקודות','#ffd23f','radial-gradient(circle,#ff6b57 18%,transparent 20%) 0 0/34px 34px'],['פסים','#cfdaff','repeating-linear-gradient(45deg,#2b59ff 0 10px,transparent 10px 24px)'],['כוכבים','#13163a','radial-gradient(circle,#ffd23f 12%,transparent 14%) 0 0/28px 28px,radial-gradient(circle,#fff 8%,transparent 10%) 14px 14px/28px 28px'],['משבצות','#d4f5e8','linear-gradient(90deg,rgba(34,195,142,.5) 50%,transparent 50%) 0 0/40px 40px,linear-gradient(rgba(34,195,142,.5) 50%,transparent 50%) 0 0/40px 40px']];
+const RIB=['#ff6b57','#2b59ff','#ffd23f','#fffaf0','#22c38e'];
+let pi=0,ri=0;const gbox=$('gbox');
+$('sp').innerHTML=PAT.map(([n,c,p],i)=>`<button type="button" aria-label="נייר ${n}" aria-pressed="${i===0}" style="background:${p};background-color:${c}"></button>`).join('');
+$('sr').innerHTML=RIB.map((c,i)=>`<button type="button" aria-label="סרט" aria-pressed="${i===0}" style="background:${c}"></button>`).join('');
+const bow=document.createElement('div');bow.className='bow';gbox.appendChild(bow);
+function wrap(){gbox.style.setProperty('--pat',PAT[pi][2]);gbox.style.setProperty('--pc',PAT[pi][1]);gbox.style.setProperty('--rb',RIB[ri]);bow.innerHTML=`<svg viewBox="0 0 120 70"><path d="M60 50C30 70 0 50 10 24S50 20 60 50zM60 50C90 70 120 50 110 24S70 20 60 50z" fill="${RIB[ri]}" stroke="#13163a" stroke-width="4"/><circle cx="60" cy="50" r="10" fill="${RIB[ri]}" stroke="#13163a" stroke-width="4"/></svg>`;[...$('sp').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===pi));[...$('sr').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===ri))}
+$('sp').onclick=e=>{const b=e.target.closest('button');if(b){pi=[...$('sp').children].indexOf(b);wrap()}};
+$('sr').onclick=e=>{const b=e.target.closest('button');if(b){ri=[...$('sr').children].indexOf(b);wrap()}};
+$('gm').oninput=e=>{$('gtag').textContent=e.target.value||'…'};
+wrap();
+const gs=$('gstage');let gry=30,gt=30;gs.addEventListener('pointermove',e=>{const r=gs.getBoundingClientRect();gt=((e.clientX-r.left)/r.width-.5)*120});
+(function spin(){gry=lerp(gry,gt+(RM?0:0),.08);if(!RM&&Math.abs(gt-gry)<.5)gt+=.25;gbox.style.setProperty('--ry',gry+'deg');requestAnimationFrame(spin)})();
+$('gadd').onclick=e=>{addToCart(e.target);$('gok').textContent=`נוסף לסל עם עטיפת ${PAT[pi][0]} וכרטיס: "${$('gm').value||'בלי ברכה'}".`};
+
+const at=Q.get('at');if(at){const el=$(at);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+}
+</script>
+</body>
+</html>

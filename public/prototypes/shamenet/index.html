@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שמנת · קייטרינג חלבי בוטיק — פרויקט קונספט</title>
+<meta name="description" content="שמנת — אתר תדמית לקייטרינג חלבי בוטיק: שולחן במבט מלמעלה שמגשיו מתרוממים עם העכבר, תפריטים ובונה שולחן חי עם מחיר לסועד. אב טיפוס (פרויקט קונספט) מאת BEYOND.">
+<meta name="theme-color" content="#f6efe2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23f6efe2' stroke='%235d6b3a' stroke-width='5'/%3E%3Cpath d='M20 38l14-18 10 18z' fill='%23e8b54a'/%3E%3C/svg%3E">
+<style>
+/* VOICE: generous and fresh, a long Shavuot morning table
+   IDEA: the whole site is seen from above, like a host looking down at a set table
+   PICTURE: round wooden boards — cheeses, figs, quiche, pastries — that lift toward you as the hand moves
+   COLOUR/TYPE: cream linen, olive, honey; Bellefair titles, Heebo text
+   LAYOUT: table hero → menus → build your table → how it arrives → order */
+@font-face{font-family:"Bellefair";src:url(../fonts/bellefair-hebrew-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Bellefair";src:url(../fonts/bellefair-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Heebo";src:url(../fonts/heebo-hebrew-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";src:url(../fonts/heebo-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AA}
+:root{--cream:#f6efe2;--linen:#ece2cf;--olive:#5d6b3a;--olive2:#47532b;--honey:#d9a13b;--honey2:#f2c96b;--ink:#2a2418;--ink2:#54493a;--dim:#8a7d69;--line:rgba(42,36,24,.14);
+--disp:"Bellefair",serif;--sans:"Heebo",Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,5vw,80px);--max:1320px}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px;border-radius:4px}
+.disp{font-family:var(--disp);font-weight:400;line-height:1;letter-spacing:0}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.88rem;color:var(--olive)}
+.kick::before{content:"";width:22px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--olive);color:#fff;font-weight:600;transition:transform .4s var(--ease),background .3s}
+.btn:hover{background:var(--olive2);transform:translateY(-2px)}
+.btn.h{background:var(--honey);color:var(--ink)}
+.concept-tag{position:fixed;bottom:14px;left:14px;z-index:90;font-size:.72rem;color:var(--cream);background:rgba(42,36,24,.82);padding:5px 11px;border-radius:99px}
+.embed .concept-tag{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:fixed;inset-inline:0;top:0;z-index:60;transition:background .4s}
+.nav.on{background:rgba(246,239,226,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;height:76px;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.logo{font-family:var(--disp);font-size:2.1rem;line-height:1;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--olive)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;margin-inline-start:auto;font-weight:500}
+.nav .btn{min-height:44px;padding:0 20px;font-size:.92rem}
+@media(max-width:880px){.nav ul{display:none}.nav .btn{margin-inline-start:auto}.logo small{display:none}}
+</style>
+<header class="nav" id="nav"><div class="nav-in"><a class="logo" href="#top">שמנת <small>קייטרינג חלבי בוטיק</small></a>
+<ul><li><a href="#menus">תפריטים</a></li><li><a href="#build">בונים שולחן</a></li><li><a href="#how">איך זה מגיע</a></li></ul><a class="btn" href="#order">הזמנת אירוע</a></div></header>
+
+<main id="top">
+<style>
+.hero{position:relative;height:260vh}
+.hs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--linen)}
+.cloth{position:absolute;inset:-10%;background:
+ repeating-linear-gradient(0deg,rgba(93,107,58,.0) 0 38px,rgba(93,107,58,.09) 38px 40px),repeating-linear-gradient(90deg,rgba(93,107,58,.0) 0 38px,rgba(93,107,58,.09) 38px 40px),
+ radial-gradient(70% 60% at 50% 50%,#f3ead8,#e2d4b9)}
+.table{position:absolute;left:50%;top:50%;width:1500px;height:1500px;margin:-750px 0 0 -750px;will-change:transform}
+.pt{position:absolute;will-change:transform;filter:drop-shadow(var(--sx,0) var(--sy,18px) 16px rgba(60,40,15,.32))}
+.pt svg{width:100%;height:100%}
+.htext{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+.badge{display:grid;place-items:center;text-align:center;width:min(540px,84vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fbf6ec 60%,#f3e8d2);box-shadow:0 30px 70px -30px rgba(60,40,15,.45),inset 0 0 0 10px #fff,inset 0 0 0 11px rgba(93,107,58,.25);padding:40px;pointer-events:auto}
+.badge h1{margin:6px 0 10px;font-size:clamp(40px,4.6vw,70px)}
+.badge p{margin:0 auto 18px;max-width:24ch;color:var(--ink2);font-size:1rem}
+.badge .kick::before{display:none}
+.hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:3;font-weight:600;font-size:.82rem;color:var(--ink2);background:rgba(246,239,226,.8);padding:6px 14px;border-radius:99px}
+@media(max-width:600px){.badge{padding:26px}.badge p{font-size:.92rem}}
+</style>
+<section class="hero" id="hero" aria-label="פתיחה">
+  <div class="hs"><div class="cloth" id="cloth" aria-hidden="true"></div><div class="table" id="table" aria-hidden="true"></div>
+    <div class="htext"><div class="badge"><div><span class="kick">כשר חלבי · מהכפר לשולחן</span><h1 class="disp">שולחן שכולם נשארים סביבו.</h1><p>קייטרינג חלבי לאירועים קטנים ובינוניים: גבינות בוטיק, מאפים מהתנור ומגשים שמגיעים מוכנים להגשה.</p><a class="btn" href="#build">לבנות שולחן</a></div></div></div>
+    <span class="hint" id="hint">הזיזו את העכבר מעל השולחן · גללו</span>
+  </div>
+</section>
+
+<style>
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}
+.sh h2{margin:10px 0 0;font-size:clamp(46px,5.8vw,92px)}
+.sh p{margin:0;color:var(--ink2);max-width:44ch}
+@media(max-width:860px){.sh{grid-template-columns:1fr;gap:12px}}
+.menus{background:var(--olive);color:var(--cream)}
+.menus .kick{color:var(--honey2)}.menus .sh p{color:rgba(246,239,226,.78)}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.mtabs button{min-height:46px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(246,239,226,.35);font-weight:500}
+.mtabs button[aria-selected=true]{background:var(--cream);color:var(--olive2);box-shadow:none}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.mboard{position:relative;aspect-ratio:1;perspective:1000px}
+.mboard .spin{position:absolute;inset:0;transition:transform 1s var(--ease);transform-style:preserve-3d}
+.mboard svg{width:100%;height:100%;filter:drop-shadow(0 40px 30px rgba(0,0,0,.35))}
+.mlist{list-style:none;margin:0;padding:0}
+.mlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px dashed rgba(246,239,226,.3)}
+.mlist b{font-family:var(--disp);font-weight:400;font-size:1.7rem;line-height:1.1}
+.mlist span{grid-column:1;color:rgba(246,239,226,.75);font-size:.95rem}
+.mlist em{grid-row:1;grid-column:2;font-style:normal;color:var(--honey2);font-weight:500;font-size:.9rem;white-space:nowrap}
+.mnote{margin-top:20px;font-size:.9rem;color:rgba(246,239,226,.7)}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}.mboard{max-width:460px;margin-inline:auto;width:100%}}
+</style>
+<section class="sec menus" id="menus" aria-labelledby="mn-t">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">תפריטים</span><h2 class="disp" id="mn-t">שלושה שולחנות, שלוש שעות ביום</h2></div><p>כל תפריט מגיע על קרשי עץ ובכלים שלנו. לחצו על תפריט והקרש יסתובב אליכם.</p></div>
+    <div class="mtabs" role="tablist" aria-label="בחירת תפריט" id="mtabs"></div>
+    <div class="mgrid" id="mpanel" role="tabpanel"><div class="mboard"><div class="spin" id="mspin"></div></div><div><ul class="mlist" id="mlist"></ul><p class="mnote" id="mnote"></p></div></div>
+  </div>
+</section>
+
+<style>
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-align:start;width:100%;transition:box-shadow .3s,transform .3s}
+.op:hover{transform:translateY(-2px)}
+.op svg{width:64px;height:64px}
+.op b{display:block;font-weight:600;font-size:.95rem;line-height:1.25}
+.op span{font-size:.8rem;color:var(--dim)}
+.op[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--olive);background:#fbf8f1}
+.guests{margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.guests output{font-family:var(--disp);font-size:2.6rem;line-height:1}
+input[type=range]{width:100%;accent-color:var(--olive);height:32px}
+.tview{position:sticky;top:100px;border-radius:28px;background:var(--linen);overflow:hidden;aspect-ratio:1.2;box-shadow:inset 0 0 0 1px var(--line)}
+.tview .cloth{inset:0}
+#tsvg{position:absolute;inset:0;width:100%;height:100%}
+.tsum{position:absolute;inset-inline:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);flex-wrap:wrap}
+.tsum b{font-family:var(--disp);font-size:2rem;font-weight:400;line-height:1}
+.tsum span{font-size:.85rem;color:var(--ink2)}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}.tview{position:relative;top:0}}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="build" aria-labelledby="b-t">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">בונים שולחן</span><h2 class="disp" id="b-t">בחרו מגשים. השולחן מתמלא.</h2></div><p>סמנו מה תרצו להגיש וכמה אורחים יהיו. השולחן מסתדר מולכם, והמחיר לסועד מתעדכן מיד.</p></div>
+    <div class="bgrid">
+      <div><div class="opts" id="opts"></div><div class="guests"><label for="g">כמה אורחים?</label><output id="gout">40</output></div><input type="range" id="g" min="15" max="150" step="5" value="40"></div>
+      <div class="tview"><div class="cloth" aria-hidden="true"></div><svg id="tsvg" viewBox="0 0 1200 1000" role="img" aria-label="השולחן שנבנה"></svg><div class="tsum" aria-live="polite"><div><b id="ppg"></b> <span>לסועד</span></div><span id="tot"></span><a class="btn h" href="#order" style="min-height:44px">להזמנה</a></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--linen)}
+.hsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.hst{position:relative;padding:28px 22px;border-radius:200px 200px 22px 22px;background:var(--cream);text-align:center;box-shadow:0 26px 40px -34px rgba(60,40,15,.5)}
+.hst .ic{width:84px;height:84px;margin:6px auto 14px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
+.hst .ic svg{width:46px;height:46px}
+.hst h3{margin:0 0 6px;font-family:var(--disp);font-weight:400;font-size:1.7rem}
+.hst p{margin:0;font-size:.95rem;color:var(--ink2)}
+.hst em{display:inline-block;margin-top:12px;font-style:normal;font-weight:600;font-size:.8rem;color:var(--olive);background:rgba(93,107,58,.1);padding:3px 12px;border-radius:99px}
+@media(max-width:900px){.hsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.hsteps{grid-template-columns:1fr}}
+</style>
+<section class="sec how" id="how" aria-labelledby="h-t">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">איך זה מגיע</span><h2 class="disp" id="h-t">מהמטבח לשולחן, בלי לחץ</h2></div><p>אנחנו מביאים, מסדרים ומלבישים את השולחן. אתם רק מקבלים את האורחים.</p></div>
+    <div class="hsteps">
+      <article class="hst"><div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="8" y="10" width="30" height="28" rx="4" fill="none" stroke="#5d6b3a" stroke-width="2.5"/><path d="M8 18h30M16 6v8M30 6v8" stroke="#5d6b3a" stroke-width="2.5"/></svg></div><h3>שיחת תפריט</h3><p>מספרים לנו על האירוע, ובונים יחד שולחן שמתאים לשעה ולאורחים.</p><em>עד 10 ימים לפני</em></article>
+      <article class="hst"><div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="25" r="14" fill="none" stroke="#5d6b3a" stroke-width="2.5"/><path d="M23 4v7M15 7l3 5M31 7l-3 5" stroke="#d9a13b" stroke-width="2.5"/></svg></div><h3>הכנה בבוקר</h3><p>הכול נאפה ונחתך באותו בוקר. שום דבר לא מחכה במקרר מאתמול.</p><em>ביום האירוע</em></article>
+      <article class="hst"><div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 30V16h22v14M26 20h8l6 6v4H26" fill="none" stroke="#5d6b3a" stroke-width="2.5"/><circle cx="12" cy="32" r="4" fill="#d9a13b"/><circle cx="34" cy="32" r="4" fill="#d9a13b"/></svg></div><h3>משלוח בקירור</h3><p>רכב קירור עד הדלת, בחלון זמן של חצי שעה שקבענו מראש.</p><em>שעה לפני האירוע</em></article>
+      <article class="hst"><div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="23" cy="28" rx="17" ry="8" fill="none" stroke="#5d6b3a" stroke-width="2.5"/><path d="M15 26l5-8 6 8" fill="#d9a13b"/><circle cx="30" cy="25" r="3" fill="#5d6b3a"/></svg></div><h3>עריכת שולחן</h3><p>מסדרים את הקרשים, הפרחים והמפיות, ולוקחים את הכלים בסוף.</p><em>כלול בכל הזמנה</em></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.order{background:var(--ink);color:var(--cream)}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.order h2{margin:12px 0 16px;font-size:clamp(50px,6.4vw,104px)}
+.order p{color:rgba(246,239,226,.75);max-width:40ch}
+.order .kick{color:var(--honey2)}
+.of{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.of .full{grid-column:1/-1}
+.of label{display:block;font-size:.85rem;font-weight:500;margin-bottom:4px;color:rgba(246,239,226,.8)}
+.of input,.of select{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(246,239,226,.2);background:rgba(246,239,226,.06);color:#fff;padding:0 14px;font:inherit;font-size:16px}
+.of select option{color:var(--ink)}
+.of .ok{grid-column:1/-1;margin:0;color:var(--honey2);font-weight:500;min-height:1.3em}
+footer{background:#1c1810;color:rgba(246,239,226,.55);font-size:.85rem;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.ogrid,.of{grid-template-columns:1fr}}
+</style>
+<section class="sec order" id="order" aria-labelledby="o-t">
+  <div class="wrap ogrid">
+    <div><span class="kick">הזמנת אירוע</span><h2 class="disp" id="o-t">ספרו לנו מתי. אנחנו נדאג לשאר.</h2><p id="orderNote">נחזור אליכם עם הצעת תפריט ומחיר סופי בתוך יום עבודה.</p></div>
+    <form class="of" id="of" novalidate>
+      <div><label for="on">שם</label><input id="on" autocomplete="name"></div><div><label for="op">טלפון</label><input id="op" type="tel" dir="ltr" inputmode="tel" autocomplete="tel"></div>
+      <div><label for="od">תאריך</label><input id="od" type="date"></div><div><label for="ot">סוג האירוע</label><select id="ot"><option>ברית או בר מצווה</option><option>שבע ברכות</option><option>אירוע חברה</option><option>שבועות</option><option>אחר</option></select></div>
+      <button class="btn h full" type="submit">שליחה</button><p class="ok" id="ook" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>שמנת · קייטרינג חלבי בוטיק</span><span>אב טיפוס לאתר תדמית מאת BEYOND · פרויקט קונספט. המחירים לדוגמה.</span></div></footer>
+<span class="concept-tag">פרויקט קונספט · BEYOND</span>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),EMBED=Q.has('embed');
+if(EMBED)document.documentElement.classList.add('embed');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)%1e6/1e6));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+let UID=0;
+
+/* ---------- food drawing kit (all in a 200x200 box) ---------- */
+const F={
+ board(u,c='#b98a57'){return`<defs><radialGradient id="w${u}" cx=".4" cy=".35"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#8d6338"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#w${u})"/><circle cx="100" cy="100" r="96" fill="none" stroke="#6e4b28" stroke-width="3"/>${[70,52,34].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#7a5430" stroke-opacity=".18"/>`).join('')}`},
+ plate(u){return`<circle cx="100" cy="100" r="96" fill="#f8f4ec"/><circle cx="100" cy="100" r="80" fill="#fffdf8" stroke="#e6ddcd" stroke-width="2"/><circle cx="100" cy="100" r="96" fill="none" stroke="#d9cfbd" stroke-width="2"/>`},
+ wedge(x,y,r,a,c='#f2d27a'){return`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0L${r} ${-r*.35}A${r} ${r} 0 0 1 ${r} ${r*.35}Z" fill="${c}" stroke="#d9a13b" stroke-width="2"/><circle cx="${r*.55}" cy="-3" r="${r*.07}" fill="#e0b24f"/><circle cx="${r*.78}" cy="${r*.12}" r="${r*.05}" fill="#e0b24f"/></g>`},
+ brie(x,y,r){return`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#f3ece0" stroke="#e3d7c2" stroke-width="3"/><path d="M0 0L${r} 0A${r} ${r} 0 0 0 ${r*.5} ${-r*.87}Z" fill="#fff4cc"/><path d="M0 0L${r} 0" stroke="#e3d7c2" stroke-width="2"/></g>`},
+ grapes(x,y,s,c='#6b2c4a'){let g='';const pts=[[0,0],[1,0],[2,0],[.5,.85],[1.5,.85],[1,1.7],[1.5,-.85],[.5,-.85]];pts.forEach(([a,b])=>{g+=`<circle cx="${x+a*s}" cy="${y+b*s}" r="${s*.55}" fill="${c}"/><circle cx="${x+a*s-s*.18}" cy="${y+b*s-s*.18}" r="${s*.14}" fill="#fff" opacity=".45"/>`});return g+`<path d="M${x+s*1.5} ${y-s*1.3}q${s} ${-s*.6} ${s*1.6} 0" stroke="#5d6b3a" stroke-width="2" fill="none"/>`},
+ fig(x,y,r){return`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#6e2a43"/><circle r="${r*.8}" fill="#e7a0a3"/><circle r="${r*.5}" fill="#c9506a"/>${Array.from({length:9},(_,k)=>`<circle cx="${Math.cos(k*.7)*r*.35}" cy="${Math.sin(k*.7)*r*.35}" r="1.4" fill="#f7e2b6"/>`).join('')}</g>`},
+ olives(x,y,n,s=8){let g='';for(let k=0;k<n;k++){const a=k*2.4,d=k?s*1.5:0;g+=`<ellipse cx="${x+Math.cos(a)*d}" cy="${y+Math.sin(a)*d}" rx="${s}" ry="${s*.75}" fill="${k%2?'#556b2f':'#3c4a22'}"/><circle cx="${x+Math.cos(a)*d-2}" cy="${y+Math.sin(a)*d-2}" r="1.6" fill="#fff" opacity=".4"/>`}return g},
+ bread(x,y,n,a=0){let g=`<g transform="translate(${x} ${y}) rotate(${a})">`;for(let k=0;k<n;k++)g+=`<ellipse cx="${k*13}" cy="0" rx="9" ry="22" fill="#e9c995" stroke="#a8743a" stroke-width="3"/>`;return g+'</g>'},
+ honey(x,y,r){return`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#efe7da" stroke="#d6cab5" stroke-width="2"/><circle r="${r*.75}" fill="#e7a52c"/><circle cx="${-r*.25}" cy="${-r*.25}" r="${r*.2}" fill="#ffd77a"/><path d="M${r*.4} ${-r*.4}l${r*.9} ${-r*.9}" stroke="#8a6a3a" stroke-width="3"/></g>`},
+ herbs(x,y,n){let g='';const r=rnd(n*7+x);for(let k=0;k<n;k++){const a=r()*6.3,d=r()*14;g+=`<ellipse cx="${x+Math.cos(a)*d}" cy="${y+Math.sin(a)*d}" rx="5" ry="2.5" fill="#6f8a3a" transform="rotate(${a*57} ${x+Math.cos(a)*d} ${y+Math.sin(a)*d})"/>`}return g},
+ quiche(u){return`<circle cx="100" cy="100" r="92" fill="#c88a3c"/><circle cx="100" cy="100" r="78" fill="#f2cf6e"/>${Array.from({length:14},(_,k)=>{const a=k*.45,d=20+(k%4)*13;return`<ellipse cx="${100+Math.cos(a)*d}" cy="${100+Math.sin(a)*d}" rx="7" ry="4" fill="#4f6b2a" transform="rotate(${k*40} ${100+Math.cos(a)*d} ${100+Math.sin(a)*d})"/>`}).join('')}${[0,1,2,3,4,5].map(k=>`<path d="M100 100L${100+Math.cos(k*1.047)*92} ${100+Math.sin(k*1.047)*92}" stroke="#b87a30" stroke-width="2" opacity=".6"/>`).join('')}${Array.from({length:8},(_,k)=>`<circle cx="${100+Math.cos(k*.8+.3)*48}" cy="${100+Math.sin(k*.8+.3)*48}" r="5" fill="#e2463a"/>`).join('')}`},
+ croissant(x,y,s,a){return`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M-30 8C-30-20 30-20 30 8C22-2 12-6 0-6S-22-2-30 8Z" fill="#d7923f" stroke="#9c5f22" stroke-width="2"/><path d="M-14-12l4 10M0-14v10M14-12l-4 10" stroke="#9c5f22" stroke-width="2"/><path d="M-26 0C-16-14 16-14 26 0" fill="none" stroke="#f0c47a" stroke-width="2" opacity=".6"/></g>`},
+ salad(u){let g=`<circle cx="100" cy="100" r="94" fill="#f3efe6" stroke="#d6cdbb" stroke-width="3"/><circle cx="100" cy="100" r="80" fill="#e9e3d6"/>`;const r=rnd(u*3+1);for(let k=0;k<26;k++){const a=r()*6.3,d=r()*62;g+=`<ellipse cx="${100+Math.cos(a)*d}" cy="${100+Math.sin(a)*d}" rx="${12+r()*8}" ry="${7+r()*4}" fill="${['#6f9a3a','#8ab34a','#4f7a2a'][k%3]}" transform="rotate(${r()*180} ${100+Math.cos(a)*d} ${100+Math.sin(a)*d})"/>`}for(let k=0;k<9;k++){const a=r()*6.3,d=r()*55;g+=`<circle cx="${100+Math.cos(a)*d}" cy="${100+Math.sin(a)*d}" r="7" fill="#e2463a"/><circle cx="${100+Math.cos(a)*d-2}" cy="${100+Math.sin(a)*d-2}" r="2" fill="#fff" opacity=".5"/>`}for(let k=0;k<12;k++){const a=r()*6.3,d=r()*55;g+=`<rect x="${100+Math.cos(a)*d}" y="${100+Math.sin(a)*d}" width="10" height="10" rx="2" fill="#f6f1e6" stroke="#ddd3c0"/>`}return g},
+ cake(u){return`<circle cx="100" cy="100" r="92" fill="#f8f4ec" stroke="#e0d7c6" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="#f4e7d2"/><circle cx="100" cy="100" r="70" fill="none" stroke="#e8d6b8" stroke-width="10" stroke-dasharray="6 6"/>${Array.from({length:10},(_,k)=>`<circle cx="${100+Math.cos(k*.628)*46}" cy="${100+Math.sin(k*.628)*46}" r="9" fill="${k%2?'#c9304a':'#3b2a5a'}"/>`).join('')}<circle cx="100" cy="100" r="16" fill="#d9a13b"/><path d="M92 90l8 10 8-10" stroke="#5d6b3a" stroke-width="3" fill="none"/>`},
+ shakshuka(u){return`<circle cx="100" cy="100" r="96" fill="#2a2a2a"/><circle cx="100" cy="100" r="84" fill="#c9442e"/>${[[70,75],[130,80],[100,128],[70,125]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="20" ry="18" fill="#fffaf0"/><circle cx="${x+2}" cy="${y-2}" r="8" fill="#f2b632"/>`).join('')}${Array.from({length:14},(_,k)=>`<circle cx="${100+Math.cos(k)*60}" cy="${100+Math.sin(k*1.3)*60}" r="3" fill="#4f7a2a"/>`).join('')}<path d="M196 100h40" stroke="#2a2a2a" stroke-width="14" stroke-linecap="round"/>`}};
+const P={
+ cheese:{n:'קרש גבינות בוטיק',d:'שש גבינות ממחלבות קטנות, דבש וענבים',p:18,draw:u=>F.board(u)+F.wedge(100,100,62,-20)+F.wedge(100,100,58,120,'#f7e3a6')+F.brie(58,58,22)+F.grapes(120,130,9)+F.honey(150,60,17)+F.olives(52,140,5)+F.herbs(100,40,8)},
+ figs:{n:'תאנים, ריקוטה ודבש',d:'תאנים טריות, ריקוטה מהכפר וזעתר',p:14,draw:u=>F.plate(u)+[[70,70],[130,72],[100,125],[62,128],[140,128]].map(([x,y])=>F.fig(x,y,17)).join('')+`<circle cx="100" cy="95" r="18" fill="#fffdf6" stroke="#eee6d6"/>`+F.herbs(100,95,10)},
+ quiche:{n:'קיש תרד וגבינת עיזים',d:'פשטידה גבוהה, אפויה באותו בוקר',p:12,draw:u=>F.quiche(u)},
+ pastry:{n:'סל מאפי בוקר',d:'קרואסונים, בורקיטס ולחמניות חמות',p:11,draw:u=>F.board(u,'#c99a64')+F.croissant(80,80,1.2,-20)+F.croissant(125,110,1.2,30)+F.croissant(75,135,1.1,10)+F.bread(120,55,3,20)},
+ salad:{n:'סלט עלים גדול',d:'עלים מהחממה, עגבניות שרי ופטה',p:9,draw:u=>F.salad(u)},
+ shak:{n:'שקשוקה במחבת',d:'מוגשת חמה ישר מהמחבת, עם לחם',p:13,draw:u=>F.shakshuka(u)},
+ cake:{n:'עוגת גבינה פירורים',d:'אפויה, עם פירות יער מלמעלה',p:10,draw:u=>F.cake(u)},
+ bread:{n:'לחמי מחמצת',d:'שלושה לחמים עם חמאה ושמן זית',p:7,draw:u=>F.board(u,'#c49561')+F.bread(50,100,4,0)+F.bread(110,70,3,40)+F.honey(140,135,16)+F.olives(70,150,4)}};
+const svg=(k,cls='')=>{const u=++UID;return`<svg viewBox="-4 -4 208 208" class="${cls}">${P[k].draw(u)}</svg>`};
+
+/* ---------- hero table ---------- */
+const HT=[['cheese',750,700,520,1],['quiche',360,520,300,.6],['figs',1150,470,300,.7],['pastry',1120,980,340,.8],['salad',380,980,320,.5],['shak',760,1180,260,.9],['cake',1300,760,230,.4],['bread',230,760,240,.65]];
+const table=$('table');table.innerHTML=HT.map(([k,x,y,s,dz],i)=>`<div class="pt" data-dz="${dz}" style="left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px">${svg(k)}</div>`).join('')+
+ `<svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 1500 1500">${[[560,300],[960,300],[1300,1100],[200,1150],[560,1300]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*40})"><rect x="-70" y="-10" width="140" height="20" rx="10" fill="#fff" opacity=".7"/><rect x="-74" y="-3" width="8" height="6" fill="#d6cdbb"/></g>`).join('')}${[[600,980],[980,420],[560,420],[1000,1000]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="34" fill="rgba(255,255,255,.55)" stroke="#e3d9c6"/><circle r="26" fill="rgba(240,230,210,.5)"/></g>`).join('')}</svg>`;
+const pts=[...table.querySelectorAll('.pt')];
+let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+const hero=$('hero'),nav=$('nav');
+function loop(t){mx=lerp(mx,tx,.07);my=lerp(my,ty,.07);
+  const r=hero.getBoundingClientRect(),p=EMBED?0:clamp(-r.top/(hero.offsetHeight-innerHeight),0,1);
+  const sc=Math.max(innerWidth/1500,innerHeight/1500)*lerp(1.05,1.9,p*p),rot=lerp(-6,24,p)+(RM?0:Math.sin(t/5000)*1.5);
+  table.style.transform=`scale(${sc}) rotate(${rot}deg) translate(${mx*-30}px,${my*-30}px)`;
+  pts.forEach((el,i)=>{const dz=+el.dataset.dz,lift=dz*(1+p*.6);el.style.transform=`translate(${mx*-60*lift}px,${my*-60*lift}px) scale(${1+lift*.04+p*.05*dz}) rotate(${RM?0:Math.sin(t/3000+i)*2}deg)`;el.style.setProperty('--sx',(mx*30*lift).toFixed(1)+'px');el.style.setProperty('--sy',(14+lift*16+my*30*lift).toFixed(1)+'px')});
+  $('cloth').style.transform=`translate(${mx*-14}px,${my*-14}px)`;
+  document.querySelector('.badge').style.transform=`translateY(${-p*120}px) scale(${1-p*.25})`;document.querySelector('.badge').style.opacity=1-p*1.6;$('hint').style.opacity=1-p*4;
+  nav.classList.toggle('on',r.bottom<90);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---------- menus ---------- */
+const MENUS=[
+ {t:'ארוחת בוקר',k:'pastry',items:[['סל מאפי בוקר','קרואסון חמאה, בורקיטס גבינה, לחמניות מחמצת','08:00–11:00'],['שקשוקה במחבת','שתי מחבתות לכל 20 אורחים','חם'],['סלט עלים גדול','עם פטה ושמן זית כתית','טרי'],['מגש ירקות חתוכים','מלפפון, גזר, פלפלים וצנוניות','']],note:'מתאים לברית, לשבע ברכות של בוקר ולאירוע חברה.'},
+ {t:'ערב חלבי',k:'cheese',items:[['קרש גבינות בוטיק','שש גבינות, דבש, ענבים ואגוזים','הכוכב'],['קיש תרד וגבינת עיזים','פשטידה גבוהה, חתוכה למשולשים',''],['פסטה ברוטב שמנת ופטריות','מוגשת בתבנית חרס חמה','חם'],['לחמי מחמצת','עם חמאה מלוחה ושמן זית','']],note:'לאירוע ערב של 40–150 אורחים. אפשר להוסיף שולחן מתוקים.'},
+ {t:'שולחן מתוקים',k:'cake',items:[['עוגת גבינה פירורים','עם פירות יער טריים','קלאסי'],['תאנים, ריקוטה ודבש','מוגש על צלחות אבן',''],['טארטלטים קטנים','לימון, פיסטוק ושוקולד לבן','12 בקופסה'],['פירות העונה','חתוכים ומסודרים על קרש','']],note:'אפשר להזמין לבד או כתוספת לכל תפריט אחר.'}];
+let mi=1,spin=0;
+$('mtabs').innerHTML=MENUS.map((m,i)=>`<button type="button" role="tab" aria-selected="${i===mi}">${m.t}</button>`).join('');
+function showMenu(i){mi=i;spin+=200;const m=MENUS[i];$('mspin').style.transform=`rotate(${spin}deg)`;setTimeout(()=>{$('mspin').innerHTML=svg(m.k)},RM?0:260);
+  $('mlist').innerHTML=m.items.map(([a,b,c])=>`<li><b>${a}</b><em>${c}</em><span>${b}</span></li>`).join('');$('mnote').textContent=m.note;[...$('mtabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i))}
+$('mtabs').onclick=e=>{const b=e.target.closest('button');if(b)showMenu([...$('mtabs').children].indexOf(b))};
+$('mspin').innerHTML=svg(MENUS[mi].k);showMenu(mi);
+
+/* ---------- build a table ---------- */
+const sel=new Set(['cheese','quiche','salad','bread']);
+$('opts').innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" class="op" data-k="${k}" aria-pressed="${sel.has(k)}">${svg(k)}<span><b>${v.n}</b><span>${v.d} · ₪${v.p} לסועד</span></span></button>`).join('');
+$('opts').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));build()};
+$('g').oninput=build;
+const SLOTS=[[600,480,330],[300,330,230],[900,330,230],[300,690,230],[900,690,230],[600,150,180],[600,830,180],[120,500,160]];
+function build(){const g=+$('g').value,ks=[...sel];$('gout').textContent=g;
+  const cnt=Math.max(1,Math.ceil(g/40));
+  let s=`<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3c280f" flood-opacity=".3"/></filter></defs><rect x="40" y="60" width="1120" height="880" rx="40" fill="rgba(255,255,255,.35)" stroke="rgba(93,107,58,.25)" stroke-dasharray="10 10"/>`;
+  ks.slice(0,SLOTS.length).forEach((k,i)=>{const[x,y,r]=SLOTS[i];s+=`<g filter="url(#sh)" style="transform-origin:${x}px ${y}px;animation:pop .6s ${i*.06}s cubic-bezier(.16,1,.3,1) both"><svg x="${x-r/2}" y="${y-r/2}" width="${r}" height="${r}" viewBox="-4 -4 208 208">${P[k].draw(++UID)}</svg></g>`;if(cnt>1)s+=`<g transform="translate(${x+r*.36} ${y-r*.36})"><circle r="24" fill="#5d6b3a"/><text y="7" text-anchor="middle" fill="#fff" font-family="Heebo" font-weight="700" font-size="20">×${cnt}</text></g>`});
+  if(!ks.length)s+=`<text x="600" y="510" text-anchor="middle" font-family="Heebo" font-size="30" fill="#8a7d69">בחרו מגש כדי להתחיל</text>`;
+  $('tsvg').innerHTML=s+`<style>@keyframes pop{from{transform:scale(.4);opacity:0}}</style>`;
+  const pp=ks.reduce((a,k)=>a+P[k].p,0)+(ks.length?14:0);$('ppg').textContent='₪'+pp;$('tot').textContent=ks.length?`${g} אורחים · כ־₪${(pp*g).toLocaleString('en-US')} כולל משלוח ועריכה`:'';
+  $('orderNote').textContent=ks.length?`השולחן שבניתם: ${ks.map(k=>P[k].n).join(', ')}. ${g} אורחים.`:'נחזור אליכם עם הצעת תפריט ומחיר סופי בתוך יום עבודה.'}
+build();
+$('of').addEventListener('submit',e=>{e.preventDefault();const ok=$('on').value.trim()&&$('op').value.replace(/\D/g,'').length>=9;$('ook').textContent=ok?'קיבלנו. זה אב טיפוס, ולכן לא יחזרו אליכם באמת.':'צריך שם ומספר טלפון מלא.'});
+const at=Q.get('at');if(at){const el=$(at);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+}
+</script>
+</body>
+</html>
