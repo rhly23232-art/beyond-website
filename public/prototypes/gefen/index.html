@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>גפן · יקב משפחתי בהרי יהודה — פרויקט קונספט</title>
+<meta name="description" content="גפן — אתר תדמית ליקב בוטיק: הכרם עובר ארבע עונות בגלילה, יינות עם פרופיל טעם, מפת חלקות והזמנת טעימה. אב טיפוס (פרויקט קונספט) מאת BEYOND.">
+<meta name="theme-color" content="#1b1410">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%235a1726'%3E%3Ccircle cx='24' cy='26' r='8'/%3E%3Ccircle cx='40' cy='26' r='8'/%3E%3Ccircle cx='32' cy='39' r='8'/%3E%3Ccircle cx='32' cy='53' r='7'/%3E%3C/g%3E%3Cpath d='M32 18V6' stroke='%2355652d' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+/* VOICE: unhurried and generous, a family at its own table
+   IDEA: one hillside vineyard turning through the year as you scroll — winter, spring, summer, harvest
+   PICTURE: terraced Judean hills, vine rows in perspective, a stone winery at the crest
+   COLOUR/TYPE: limestone white, bordeaux, vine green, harvest gold; Bellefair titles, Assistant text
+   LAYOUT: seasons hero → wines with taste profiles → plot map → book a tasting → club */
+@font-face{font-family:"Bellefair";src:url(../fonts/bellefair-hebrew-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Bellefair";src:url(../fonts/bellefair-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Assistant";src:url(../fonts/assistant-hebrew-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(../fonts/assistant-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--lime:#f3efe7;--lime2:#e7e0d2;--ink:#1d1714;--ink2:#4a3f38;--dim:#7d7067;--wine:#5a1726;--wine2:#8a2a3e;--vine:#55652d;--gold:#c99a3c;--dusk:#1b1410;--line:rgba(29,23,20,.14);
+--disp:"Bellefair","Frank Ruhl Libre",serif;--sans:"Assistant",Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,5vw,72px);--max:1300px}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--lime);color:var(--ink);font:400 17.5px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+.disp{font-family:var(--disp);font-weight:400;line-height:1.02;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;transition:background .3s,transform .4s var(--ease)}
+.btn:hover{background:var(--wine2);transform:translateY(-1px)}
+.btn.lt{background:#f3efe7;color:var(--ink)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.concept-tag{position:fixed;bottom:14px;left:14px;z-index:90;font-size:.72rem;color:#f3efe7;background:rgba(29,23,20,.8);padding:5px 11px;border-radius:99px;backdrop-filter:blur(8px)}
+.embed .concept-tag{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:fixed;inset-inline:0;top:0;z-index:60;color:#f3efe7;transition:background .4s,color .4s}
+.nav.solid{background:rgba(243,239,231,.92);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;height:74px;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:2rem;line-height:1}
+.logo svg{width:26px;height:30px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;margin-inline-start:auto;font-weight:600;font-size:.95rem}
+.nav .btn{min-height:42px;padding:0 20px;font-size:.92rem}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-inline-start:auto}}
+</style>
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="logo" href="#top"><svg viewBox="0 0 26 30" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="12" r="4.4"/><circle cx="18" cy="12" r="4.4"/><circle cx="13" cy="19.5" r="4.4"/><circle cx="13" cy="27" r="3.4"/></g><path d="M13 7V1" stroke="currentColor" stroke-width="2"/></svg>גפן</a>
+  <ul><li><a href="#wines">היינות</a></li><li><a href="#plots">הכרם</a></li><li><a href="#visit">ביקור ביקב</a></li><li><a href="#club">מועדון</a></li></ul>
+  <a class="btn" href="#visit">הזמנת טעימה</a>
+</div></header>
+
+<main id="top">
+<style>
+.hero{position:relative;height:320vh;background:var(--dusk)}
+.hs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hs svg.sea{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s linear}
+.htext{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;padding:110px var(--pad) clamp(28px,5vh,56px);color:#fbf6ec;pointer-events:none;background:linear-gradient(0deg,rgba(20,12,8,.62),transparent 52%)}
+.htext h1{align-self:start;margin:0;font-size:clamp(54px,8vw,124px);max-width:11ch;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hbot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:auto}
+.season{max-width:40ch}
+.season b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1}
+.season span{display:block;opacity:.85;margin-top:6px}
+.dial{display:flex;gap:6px;padding:6px;border-radius:99px;background:rgba(20,12,8,.45);backdrop-filter:blur(10px)}
+.dial button{min-height:40px;padding:0 16px;border-radius:99px;font-weight:600;font-size:.92rem;color:#fbf6ec;transition:background .3s,color .3s}
+.dial button[aria-current=true]{background:#fbf6ec;color:var(--ink)}
+@media(max-width:600px){.htext{padding-top:96px}.dial button{padding:0 11px;font-size:.85rem}}
+</style>
+<section class="hero" id="hero" aria-label="הכרם לאורך השנה">
+  <div class="hs" id="hs">
+    <div id="scenes" aria-hidden="true"></div>
+    <div class="htext">
+      <h1 class="disp">ארבע עונות, ובקבוק אחד.</h1>
+      <div class="hbot">
+        <p class="season" aria-live="polite"><b id="sName">בציר</b><span id="sText"></span></p>
+        <div class="dial" id="dial" role="group" aria-label="מעבר בין עונות"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:clamp(72px,10vw,140px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(32px,5vw,60px)}
+.sh h2{margin:0;font-size:clamp(44px,5.6vw,84px)}
+.sh p{margin:0;color:var(--ink2);max-width:46ch}
+.kick{display:block;font-weight:700;color:var(--wine);font-size:.9rem;margin-bottom:10px}
+@media(max-width:820px){.sh{grid-template-columns:1fr;gap:12px}}
+.wines{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:8px;padding:30px 10px 0;border-bottom:10px solid #b79a73;background:radial-gradient(70% 60% at 50% 70%,rgba(201,154,60,.18),transparent 70%);min-height:440px}
+.bt{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:4px;transition:transform .6s var(--ease)}
+.bt svg{width:100%;max-width:110px;height:auto;filter:drop-shadow(0 18px 14px rgba(29,23,20,.28))}
+.bt span{font-weight:700;font-size:.9rem;text-align:center}
+.bt[aria-pressed=true]{transform:translateY(-22px)}
+.bt[aria-pressed=true] span{color:var(--wine)}
+.detail h3{margin:0;font-size:clamp(40px,4.4vw,64px)}
+.detail .sub{color:var(--dim);margin:4px 0 16px;font-weight:600}
+.detail p{color:var(--ink2);margin:0 0 18px}
+.prof{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:center}
+.prof svg{width:220px;height:220px}
+.pair{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.pair li{padding:6px 12px;border-radius:99px;background:var(--lime2);font-size:.88rem;font-weight:600}
+.buy{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+.buy .pr{font-family:var(--disp);font-size:2.4rem;line-height:1}
+.buy .pr small{font-family:var(--sans);font-size:.85rem;color:var(--dim)}
+.added{font-weight:700;color:var(--vine);min-height:1.4em;margin:8px 0 0}
+@media(max-width:960px){.wines{grid-template-columns:1fr}.shelf{min-height:340px}}
+@media(max-width:520px){.prof{grid-template-columns:1fr}.prof svg{margin-inline:auto}}
+</style>
+<section class="sec" id="wines" aria-labelledby="w-t">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">היינות</span><h2 class="disp" id="w-t">ארבעה יינות. כל אחד מחלקה אחרת.</h2></div><p>בחרו בקבוק מהמדף. הפרופיל מראה מה תרגישו בכוס, מפרי ועד טאנינים, ומה כדאי להגיש לידו.</p></div>
+    <div class="wines">
+      <div class="shelf" id="shelf" role="group" aria-label="בחירת יין"></div>
+      <div class="detail" aria-live="polite">
+        <h3 class="disp" id="wName"></h3><div class="sub" id="wSub"></div><p id="wText"></p>
+        <div class="prof"><svg id="radar" viewBox="0 0 220 220" role="img" aria-label="פרופיל טעם"></svg><div><strong style="display:block;margin-bottom:8px">מתאים לצד</strong><ul class="pair" id="wPair"></ul></div></div>
+        <div class="buy"><span class="pr" id="wPrice"></span><button class="btn" type="button" id="wAdd">הוספה לסל</button></div>
+        <p class="added" id="wAdded" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.plots{background:var(--dusk);color:#f3efe7}
+.plots .sh p{color:rgba(243,239,231,.75)}
+.plots .kick{color:var(--gold)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.map{position:relative;border-radius:18px;overflow:hidden;background:#241b15;box-shadow:inset 0 0 0 1px rgba(243,239,231,.1)}
+.map svg{width:100%;height:auto}
+.map .plot{cursor:pointer;transition:opacity .3s,filter .3s}
+.map .plot:hover,.map .plot.on{filter:brightness(1.25)}
+.map .plot.dim{opacity:.45}
+.pcard{padding:28px;border-radius:18px;background:rgba(243,239,231,.06);box-shadow:inset 0 0 0 1px rgba(243,239,231,.12)}
+.pcard h3{margin:0 0 4px;font-size:2.4rem}
+.pcard .v{color:var(--gold);font-weight:700}
+.pcard dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 0}
+.pcard dt{font-size:.8rem;color:rgba(243,239,231,.6)}
+.pcard dd{margin:2px 0 0;font-weight:700}
+.pcard p{color:rgba(243,239,231,.8);margin:14px 0 0}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec plots" id="plots" aria-labelledby="p-t">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">הכרם</span><h2 class="disp" id="p-t">שש חלקות על מדרון אחד</h2></div><p>כל חלקה בגובה אחר, באדמה אחרת ובכיוון אחר לשמש. לחצו על חלקה כדי לראות מה גדל בה ולאיזה יין היא נכנסת.</p></div>
+    <div class="pgrid">
+      <div class="map"><svg id="mapSvg" viewBox="0 0 800 520" role="group" aria-label="מפת חלקות הכרם"></svg></div>
+      <div class="pcard" aria-live="polite"><span class="v" id="pVar"></span><h3 class="disp" id="pName"></h3><dl id="pFacts"></dl><p id="pText"></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.exps{display:flex;flex-direction:column;gap:12px}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:20px 22px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-align:start;width:100%;transition:box-shadow .3s}
+.exp b{font-family:var(--disp);font-weight:400;font-size:1.7rem;line-height:1.1}
+.exp .p{font-weight:800;font-size:1.1rem;align-self:center}
+.exp span{grid-column:1/-1;color:var(--ink2);font-size:.95rem}
+.exp em{font-style:normal;font-weight:700;color:var(--vine);font-size:.85rem}
+.exp[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--wine)}
+.book{padding:26px;border-radius:20px;background:var(--lime2)}
+.book h3{margin:0 0 10px;font-size:1.05rem}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:20px}
+.day{min-height:62px;border-radius:12px;background:#fff;text-align:center;font-weight:700;line-height:1.2;box-shadow:inset 0 0 0 1px var(--line)}
+.day small{display:block;font-weight:500;font-size:.74rem;color:var(--dim)}
+.day[aria-pressed=true]{background:var(--wine);color:#fff}.day[aria-pressed=true] small{color:rgba(255,255,255,.75)}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.time{min-height:44px;padding:0 16px;border-radius:99px;background:#fff;font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
+.time[aria-pressed=true]{background:var(--ink);color:#fff}
+.time:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.guests{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.guests button{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:1.3rem}
+.guests output{font-family:var(--disp);font-size:2.4rem;line-height:1;min-width:2ch;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-bottom:16px}
+.total b{font-family:var(--disp);font-weight:400;font-size:2.4rem}
+.note{font-size:.88rem;color:var(--dim);margin:10px 0 0}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="sec" id="visit" aria-labelledby="v-t">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">ביקור ביקב</span><h2 class="disp" id="v-t">שבו איתנו לשולחן</h2></div><p>טעימה במרתף, סיור בין השורות, או שניהם. בוחרים חוויה, יום ושעה, ומקבלים אישור למייל.</p></div>
+    <div class="vgrid">
+      <div class="exps" id="exps" role="group" aria-label="בחירת חוויה"></div>
+      <div class="book">
+        <h3>יום</h3><div class="days" id="days"></div>
+        <h3>שעה</h3><div class="times" id="times"></div>
+        <h3>כמה תהיו?</h3><div class="guests"><button type="button" id="gm" aria-label="פחות אורחים">−</button><output id="gn" aria-live="polite">2</output><button type="button" id="gp" aria-label="יותר אורחים">+</button></div>
+        <div class="total"><span id="tSum">סה״כ</span><b id="tVal"></b></div>
+        <button class="btn" type="button" id="bk" style="width:100%">שריון מקום</button>
+        <p class="note" id="bkMsg" aria-live="polite">היקב סגור בשבת. בימי שישי פתוח עד הצהריים.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.club{position:relative;background:var(--wine);color:#fbf1ec;overflow:hidden}
+.club .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.club h2{margin:0 0 16px;font-size:clamp(48px,6vw,96px)}
+.club ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.club li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.08)}
+.club li b{font-family:var(--disp);font-weight:400;font-size:1.9rem;line-height:1;color:var(--gold)}
+.club form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.club input{flex:1 1 220px;min-height:52px;border-radius:99px;border:0;padding:0 20px;font:inherit;font-size:16px}
+.club .ok{width:100%;margin:0;min-height:1.3em;font-weight:700}
+.club .grapes{position:absolute;inset-inline-end:-60px;bottom:-80px;width:420px;opacity:.12}
+footer{background:var(--dusk);color:rgba(243,239,231,.7);font-size:.85rem;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .warn{width:100%;font-weight:700;color:#f3efe7}
+@media(max-width:860px){.club .wrap{grid-template-columns:1fr}}
+</style>
+<section class="sec club" id="club" aria-labelledby="c-t">
+
+  <div class="wrap">
+    <div><h2 class="disp" id="c-t">מועדון הכרם</h2><p>שלושה משלוחים בשנה, בדיוק כשהיין מוכן. בלי התחייבות, ואפשר לדלג על משלוח בלחיצה.</p>
+      <form id="clubF" novalidate><input type="email" id="ce" placeholder="name@example.com" dir="ltr" aria-label="כתובת מייל" autocomplete="email"><button class="btn lt" type="submit">הצטרפות</button><p class="ok" id="cok" aria-live="polite"></p></form></div>
+    <ul><li><b>אביב</b><span>הלבנים והרוזה של השנה, ממש אחרי הביקבוק.</span></li><li><b>ראש השנה</b><span>שני אדומים מהבציר הקודם, עם מכתב מהכרם.</span></li><li><b>חורף</b><span>בקבוק אחד מהמרתף שלא נמכר בחנות.</span></li></ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>גפן · יקב משפחתי בהרי יהודה</span><span>אב טיפוס לאתר תדמית מאת BEYOND · פרויקט קונספט</span><span class="warn">צריכה מופרזת של אלכוהול מסכנת חיים ומזיקה לבריאות.</span></div></footer>
+<span class="concept-tag">פרויקט קונספט · BEYOND</span>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),EMBED=Q.has('embed');
+if(EMBED)document.documentElement.classList.add('embed');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)%1e6/1e6));
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- seasons ---------- */
+const SEAS=[
+ {k:'winter',n:'חורף',t:'דצמבר–פברואר: הגפנים ישנות, וגוזמים אותן ביד, שורה אחר שורה.',sky:['#7d8ea3','#c9d0d4'],sun:'#f1efe6',sy:260,hill:['#6f7a6a','#5d6a58','#4d5a47'],ground:'#5f7046',leaf:null,grape:null,stem:'#4a3628',mist:.5,flower:null},
+ {k:'spring',n:'אביב',t:'מרץ–מאי: ניצנים ראשונים, ופרחי בר בין השורות.',sky:['#79b2de','#dff0f6'],sun:'#fff8dc',sy:200,hill:['#8bb26a','#6f9a52','#5b8443'],ground:'#7fae4f',leaf:'#9cc95a',grape:null,stem:'#5a4030',mist:.15,flower:['#f2d34a','#e65a7a','#ffffff']},
+ {k:'summer',n:'קיץ',t:'יוני–יולי: העלים מלאים, והענבים מתחילים להחליף צבע.',sky:['#4f9ad6','#f3e3b8'],sun:'#fffbe8',sy:150,hill:['#b5a067','#9c8a55','#7f7444'],ground:'#c2a55a',leaf:'#4e7a2c',grape:'#6c8a3a',stem:'#5a4030',mist:0,flower:null},
+ {k:'harvest',n:'בציר',t:'אוגוסט–ספטמבר: קוטפים לפני הזריחה, כשהענבים עוד קרירים.',sky:['#3d2b4d','#f2a057'],sun:'#ffd27a',sy:330,hill:['#8a5a3a','#6e4630','#583826'],ground:'#a0753c',leaf:'#7c7a2a',grape:'#4b1631',stem:'#4a3020',mist:.12,flower:null,warm:1}];
+function ridge(seed,base,amp,col,f=1){const r=rnd(seed),p=[r()*9,r()*9,r()*9];let d=`M0 1000L0 ${base}`;for(let x=0;x<=1600;x+=20){const n=Math.sin(x*.003*f+p[0])*.6+Math.sin(x*.009*f+p[1])*.3+Math.sin(x*.025*f+p[2])*.1;d+=`L${x} ${(base-amp*(n*.5+.5)).toFixed(1)}`}return`<path d="${d}L1600 1000Z" fill="${col}"/>`}
+function sceneSvg(S){
+  let s=`<svg class="sea" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk${S.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S.sky[0]}"/><stop offset="1" stop-color="${S.sky[1]}"/></linearGradient><radialGradient id="sg${S.k}"><stop offset="0" stop-color="${S.sun}" stop-opacity=".9"/><stop offset="1" stop-color="${S.sun}" stop-opacity="0"/></radialGradient><linearGradient id="gr${S.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S.ground}"/><stop offset="1" stop-color="${S.hill[2]}"/></linearGradient></defs>`;
+  s+=`<rect width="1600" height="1000" fill="url(#sk${S.k})"/><circle cx="330" cy="${S.sy}" r="260" fill="url(#sg${S.k})"/><circle cx="330" cy="${S.sy}" r="${S.k==='winter'?40:52}" fill="${S.sun}" opacity="${S.k==='winter'?.6:1}"/>`;
+  s+=ridge(5,470,110,S.hill[0],.8)+ridge(8,540,90,S.hill[1],1.1);
+  s+=`<g transform="translate(520 418)"><path d="M0 64h170V20l-30-20h-110L0 20z" fill="#d9ccb2"/><path d="M-10 22 30-6h110l40 28z" fill="#9a5a3a"/><rect x="18" y="34" width="22" height="30" fill="#3a2a20"/><rect x="62" y="32" width="16" height="16" fill="#e9c77a" opacity="${S.warm?.95:.25}"/><rect x="96" y="32" width="16" height="16" fill="#e9c77a" opacity="${S.warm?.95:.25}"/><rect x="128" y="34" width="22" height="30" fill="#3a2a20"/></g>`;
+  const r=rnd(17);for(let k=0;k<7;k++){const x=380+k*48+r()*20,y=478+r()*6;s+=`<path d="M${x} ${y}v-16" stroke="#3a2a20" stroke-width="3"/><circle cx="${x}" cy="${y-24}" r="${13+r()*5}" fill="${S.k==='winter'?'#56664a':'#6f7d4a'}"/>`}
+  s+=`<path d="M0 1000L0 600Q400 520 800 540T1600 590L1600 1000Z" fill="url(#gr${S.k})"/>`;
+  const vx=820,vy=540,rows=19;
+  for(let i=0;i<rows;i++){const bx=lerp(-1400,3000,i/(rows-1));let posts='',leaves='',gr='',fl='';
+    for(let t=.04;t<=1.0001;t+=.035){const e=t*t,x=lerp(vx,bx,e),y=lerp(vy,1060,e),sz=lerp(2,46,e);
+      posts+=`L${x.toFixed(1)} ${y.toFixed(1)}`;
+      if(S.leaf){leaves+=`<ellipse cx="${x.toFixed(1)}" cy="${(y-sz*1.05).toFixed(1)}" rx="${(sz*1.05).toFixed(1)}" ry="${(sz*.72).toFixed(1)}" fill="${S.leaf}" opacity="${S.k==='spring'?.75:.95}"/>`;if(S.k!=='spring')leaves+=`<ellipse cx="${(x-sz*.4).toFixed(1)}" cy="${(y-sz*1.3).toFixed(1)}" rx="${(sz*.55).toFixed(1)}" ry="${(sz*.38).toFixed(1)}" fill="#fff" opacity=".08"/>`}
+      if(S.grape&&e>.12&&((i+Math.round(t*100))%3===0)){const gx=x+sz*.3,gy=y-sz*.45;gr+=`<g fill="${S.grape}"><circle cx="${gx}" cy="${gy}" r="${sz*.16}"/><circle cx="${gx+sz*.2}" cy="${gy}" r="${sz*.16}"/><circle cx="${gx+sz*.1}" cy="${gy+sz*.22}" r="${sz*.16}"/></g>`}
+      if(S.flower&&e>.05){const c=S.flower[(i+Math.round(t*30))%3];fl+=`<circle cx="${(x+sz*1.6).toFixed(1)}" cy="${(y+sz*.2).toFixed(1)}" r="${(sz*.09).toFixed(1)}" fill="${c}"/>`}}
+    s+=`<path d="M${vx} ${vy}${posts}" stroke="${S.stem}" stroke-width="${S.leaf?2:3}" fill="none" opacity=".9"/>`;
+    if(!S.leaf){for(let t=.08;t<=1;t+=.07){const e=t*t,x=lerp(vx,bx,e),y=lerp(vy,1060,e),sz=lerp(2,46,e);s+=`<path d="M${x} ${y}v${-sz*1.2}m0 ${sz*.3}l${-sz*.5} ${-sz*.5}m${sz*.5} ${sz*.2}l${sz*.45} ${-sz*.6}" stroke="${S.stem}" stroke-width="${Math.max(1,sz*.08)}" fill="none"/>`}}
+    s+=fl+leaves+gr}
+  if(S.mist)s+=`<linearGradient id="mi${S.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f2" stop-opacity="0"/><stop offset=".5" stop-color="#eef1f2" stop-opacity="${S.mist}"/><stop offset="1" stop-color="#eef1f2" stop-opacity="0"/></linearGradient><rect y="380" width="1600" height="300" fill="url(#mi${S.k})"/>`;
+  if(S.warm)s+=`<rect width="1600" height="1000" fill="#ff9a40" opacity=".1" style="mix-blend-mode:soft-light"/>`;
+  return s+'</svg>';
+}
+const scenes=$('scenes');scenes.innerHTML=SEAS.map(sceneSvg).join('');
+const layers=[...scenes.children];
+$('dial').innerHTML=SEAS.map((s,i)=>`<button type="button" data-i="${i}" aria-current="false">${s.n}</button>`).join('');
+let shown=-1;
+function showSeason(f){const idx=Math.min(3,Math.floor(f));layers.forEach((l,i)=>{l.style.opacity=i===idx?1:i===idx+1?Math.max(0,Math.min(1,(f-idx-.6)/.4)):0});
+  if(idx!==shown){shown=idx;$('sName').textContent=SEAS[idx].n;$('sText').textContent=SEAS[idx].t;[...$('dial').children].forEach((b,i)=>b.setAttribute('aria-current',i===idx))}}
+const hero=$('hero'),nav=$('nav');
+function onScroll(){const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/span));if(!EMBED)showSeason(p*3.999);nav.classList.toggle('solid',r.bottom<80)}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+$('dial').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,span=hero.offsetHeight-innerHeight;scrollTo({top:hero.offsetTop+span*(i+.15)/4,behavior:RM?'auto':'smooth'})});
+if(EMBED)showSeason(3);else{showSeason(0);onScroll()}
+
+/* ---------- wines ---------- */
+const W=[
+ {n:'טרסה עליונה',s:'קברנה סוביניון · 2023',t:'האדום הגדול שלנו. 18 חודשים בחביות אלון, מהחלקה הגבוהה ביותר בכרם.',p:[8,7,5,9,8],pair:['צלי בקר','גבינות קשות','תבשילי שורש'],price:168,shape:'bdx',label:'#5a1726',cap:'#1d1714',glass:'#2a0f17'},
+ {n:'שורת הזית',s:'מרלו · 2024',t:'רך ועגול, עם פרי אדום ותבלין עדין. יין לשולחן של שבת.',p:[8,4,5,6,5],pair:['עוף בתנור','פסטה ברוטב עגבניות','אורז אדום'],price:112,shape:'bdx',label:'#8a2a3e',cap:'#5a1726',glass:'#3a1018'},
+ {n:'אבן גיר',s:'שרדונה · 2025',t:'לבן מינרלי ורענן מאדמת הגיר. מעט עץ, הרבה חומציות.',p:[6,3,8,5,1],pair:['דגים על הגריל','סלט עשבים','גבינות רכות'],price:98,shape:'bur',label:'#c99a3c',cap:'#c99a3c',glass:'#c9c48a'},
+ {n:'שקיעה',s:'רוזה · 2025',t:'רוזה יבש מסירה ומרלו, נקטף מוקדם. מגישים קר מאוד.',p:[7,1,7,3,1],pair:['סלטים קיציים','דגים','פירות'],price:84,shape:'flute',label:'#e58a7a',cap:'#e58a7a',glass:'#f1a593'}];
+const AX=['פרי','עץ','חומציות','גוף','טאנינים'];
+function bottle(w){const shp={bdx:'M38 0h24v28c0 10 18 18 18 36v186a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V64c0-18 18-26 18-36Z',bur:'M40 0h20v40c0 14 30 34 30 64v146a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10V104c0-30 30-50 30-64Z',flute:'M41 0h18v50c0 22 22 40 22 70v130a10 10 0 0 1-10 10H29a10 10 0 0 1-10-10V120c0-30 22-48 22-70Z'}[w.shape];
+  return`<svg viewBox="0 0 100 262" aria-hidden="true"><defs><linearGradient id="bg${w.n.length}${w.price}" x1="0" x2="1"><stop offset="0" stop-color="${w.glass}"/><stop offset=".35" stop-color="${w.glass}" stop-opacity=".85"/><stop offset=".42" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="${w.glass}"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient></defs><path d="${shp}" fill="url(#bg${w.n.length}${w.price})"/><rect x="37" y="0" width="26" height="30" rx="3" fill="${w.cap}"/><rect x="22" y="132" width="56" height="78" rx="3" fill="#f3efe7"/><rect x="22" y="132" width="56" height="12" fill="${w.label}"/><text x="50" y="178" text-anchor="middle" font-family="Bellefair" font-size="15" fill="#1d1714">גפן</text><path d="M34 190h32" stroke="${w.label}" stroke-width="2"/><text x="50" y="203" text-anchor="middle" font-family="Assistant" font-size="8" fill="#7d7067">${w.s.split(' · ')[1]}</text></svg>`}
+$('shelf').innerHTML=W.map((w,i)=>`<button type="button" class="bt" aria-pressed="${i===0}" data-i="${i}">${bottle(w)}<span>${w.n}</span></button>`).join('');
+function radar(v){const c=110,R=82;let g='';for(let k=1;k<=5;k++){g+=`<polygon points="${AX.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return`${c+Math.cos(a)*R*k/5},${c+Math.sin(a)*R*k/5}`}).join(' ')}" fill="none" stroke="var(--line)"/>`}
+  AX.forEach((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;g+=`<line x1="${c}" y1="${c}" x2="${c+Math.cos(a)*R}" y2="${c+Math.sin(a)*R}" stroke="var(--line)"/><text x="${c+Math.cos(a)*(R+18)}" y="${c+Math.sin(a)*(R+18)+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink2)">${n}</text>`});
+  const pts=v.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return`${(c+Math.cos(a)*R*x/10).toFixed(1)},${(c+Math.sin(a)*R*x/10).toFixed(1)}`}).join(' ');
+  g+=`<polygon points="${pts}" fill="rgba(90,23,38,.22)" stroke="var(--wine)" stroke-width="2.5" stroke-linejoin="round" style="transform-origin:110px 110px;animation:grow .8s cubic-bezier(.16,1,.3,1)"/><style>@keyframes grow{from{transform:scale(.2);opacity:0}}</style>`;$('radar').innerHTML=g}
+function pickWine(i){const w=W[i];$('wName').textContent=w.n;$('wSub').textContent=w.s;$('wText').textContent=w.t;$('wPair').innerHTML=w.pair.map(p=>`<li>${p}</li>`).join('');$('wPrice').innerHTML=`₪${w.price} <small>לבקבוק</small>`;$('wAdded').textContent='';radar(w.p);[...$('shelf').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('.bt');if(b)pickWine(+b.dataset.i)});
+let cart=0;$('wAdd').onclick=()=>{cart++;$('wAdded').textContent=`נוסף לסל. בסל ${cart===1?'בקבוק אחד':cart+' בקבוקים'}.`};
+pickWine(0);
+
+/* ---------- plot map ---------- */
+const PL=[
+ {n:'הטרסה העליונה',v:'קברנה סוביניון',alt:'820 מ׳',soil:'טרה רוסה',dir:'דרום־מערב',w:'טרסה עליונה',t:'החלקה הגבוהה והחשופה ביותר. הענבים קטנים ומרוכזים, והבציר בה מאוחר.',pts:'120,90 330,60 420,120 380,190 160,200'},
+ {n:'שורת הזית',v:'מרלו',alt:'780 מ׳',soil:'טרה רוסה וגיר',dir:'מערב',w:'שורת הזית',t:'נקראת על שם עץ הזית העתיק שבקצה השורה. מדרון מתון ואדמה עמוקה.',pts:'430,110 640,90 700,170 610,230 420,210'},
+ {n:'אבן גיר',v:'שרדונה',alt:'760 מ׳',soil:'גיר לבן',dir:'צפון',w:'אבן גיר',t:'פונה צפונה, ולכן קרירה יותר. האדמה הלבנה שומרת על חומציות בענבים.',pts:'150,220 380,210 400,300 300,340 130,320'},
+ {n:'הוואדי',v:'סירה',alt:'720 מ׳',soil:'סחף',dir:'דרום',w:'שקיעה',t:'בתחתית המדרון, ליד הוואדי. חמה ביום וקרירה בלילה, טובה לסירה.',pts:'410,230 620,250 660,340 520,380 400,330'},
+ {n:'החורשה',v:'פטי ורדו',alt:'740 מ׳',soil:'טרה רוסה',dir:'מזרח',w:'טרסה עליונה',t:'חלקה קטנה שנשתלה לפני שש שנים. נכנסת בכמויות קטנות לבלנד האדום.',pts:'130,340 290,360 320,450 170,470 100,420'},
+ {n:'השער',v:'מרלו צעיר',alt:'700 מ׳',soil:'גיר',dir:'מערב',w:'שורת הזית',t:'החלקה ליד הכניסה ליקב. כאן מתחילים כל הסיורים.',pts:'340,380 520,400 560,470 380,490 330,450'}];
+const ms=$('mapSvg');
+let mg=`<defs><pattern id="rows" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="10" height="10" fill="transparent"/><path d="M0 5h10" stroke="#0004" stroke-width="2"/></pattern></defs>`;
+for(let k=0;k<9;k++)mg+=`<path d="M0 ${40+k*58}C200 ${20+k*58} 500 ${70+k*58} 800 ${30+k*58}" stroke="rgba(243,239,231,.08)" fill="none" stroke-width="1.5"/>`;
+mg+=`<path d="M690 0C640 160 720 300 640 520" stroke="#3b6a7a" stroke-width="10" fill="none" opacity=".6"/><g transform="translate(700 420)"><rect x="-40" y="-20" width="80" height="40" rx="4" fill="#d9ccb2"/><path d="M-46-18l46-24 46 24z" fill="#9a5a3a"/><text x="0" y="40" text-anchor="middle" font-size="14" fill="#f3efe7" font-weight="700">היקב</text></g>`;
+const pc=['#6e7f3a','#7d8a44','#a59a5c','#8a6a3a','#5f7a3a','#94874a'];
+mg+=PL.map((p,i)=>{const xy=p.pts.split(' ').map(q=>q.split(',').map(Number)),cx=xy.reduce((a,q)=>a+q[0],0)/xy.length,cy=xy.reduce((a,q)=>a+q[1],0)/xy.length;return`<g class="plot" tabindex="0" role="button" aria-label="${p.n}" data-i="${i}"><polygon points="${p.pts}" fill="${pc[i]}" stroke="#1b1410" stroke-width="3"/><polygon points="${p.pts}" fill="url(#rows)"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fbf6ec">${p.n}</text></g>`}).join('');
+ms.innerHTML=mg+`<g transform="translate(40 470)" fill="#f3efe7" font-size="13"><path d="M0 0v-30l8 10" stroke="#f3efe7" stroke-width="2" fill="none"/><text x="14" y="-12">צפון</text></g>`;
+function pickPlot(i){const p=PL[i];$('pVar').textContent=p.v;$('pName').textContent=p.n;$('pText').textContent=p.t;$('pFacts').innerHTML=[['גובה',p.alt],['אדמה',p.soil],['פונה ל',p.dir],['נכנס ליין',p.w]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');ms.querySelectorAll('.plot').forEach((g,k)=>{g.classList.toggle('on',k===i);g.classList.toggle('dim',k!==i)})}
+ms.addEventListener('click',e=>{const g=e.target.closest('.plot');if(g)pickPlot(+g.dataset.i)});
+ms.addEventListener('keydown',e=>{const g=e.target.closest('.plot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickPlot(+g.dataset.i)}});
+pickPlot(0);
+
+/* ---------- booking ---------- */
+const EX=[['טעימה במרתף','45 דקות · חמישה יינות עם גבינות ולחם',95],['סיור בכרם וטעימה','90 דקות · הליכה בין השורות ואז למרתף',165],['ארוחת בוקר בכרם','שעתיים · ארוחה כפרית מתחת לעצי הזית, בתיאום מראש',210]];
+let ex=1,day=0,time=1,g=2;
+$('exps').innerHTML=EX.map(([b,s,p],i)=>`<button type="button" class="exp" aria-pressed="${i===ex}"><b>${b}</b><span class="p">₪${p} <em>לאדם</em></span><span>${s}</span></button>`).join('');
+$('exps').onclick=e=>{const b=e.target.closest('.exp');if(!b)return;ex=[...$('exps').children].indexOf(b);[...$('exps').children].forEach((c,k)=>c.setAttribute('aria-pressed',k===ex));sum()};
+const D=[];const d0=new Date();for(let k=1;D.length<7;k++){D.push(new Date(d0.getTime()+k*864e5))}
+$('days').innerHTML=D.map((d,i)=>`<button type="button" class="day" ${d.getDay()===6?'disabled':''} aria-pressed="false">${d.toLocaleDateString('he-IL',{weekday:'short'})}<small>${d.getDate()}.${d.getMonth()+1}</small></button>`).join('');
+day=D.findIndex(d=>d.getDay()!==6);
+function times(){const fri=D[day].getDay()===5,T=fri?['09:30','11:00']:['10:00','12:30','15:00','17:30'];if(time>=T.length)time=0;$('times').innerHTML=T.map((t,i)=>`<button type="button" class="time" aria-pressed="${i===time}" ${(day+i)%5===3?'disabled':''}>${t}</button>`).join('');[...$('days').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===day))}
+$('days').onclick=e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;day=[...$('days').children].indexOf(b);times();sum()};
+$('times').onclick=e=>{const b=e.target.closest('.time');if(!b||b.disabled)return;time=[...$('times').children].indexOf(b);[...$('times').children].forEach((c,k)=>c.setAttribute('aria-pressed',k===time))};
+$('gm').onclick=()=>{g=Math.max(1,g-1);sum()};$('gp').onclick=()=>{g=Math.min(12,g+1);sum()};
+function sum(){$('gn').textContent=g;$('tSum').textContent=`${EX[ex][0]} · ${g===1?'אורח אחד':g+' אורחים'}`;$('tVal').textContent='₪'+(EX[ex][2]*g).toLocaleString('en-US')}
+times();sum();
+$('bk').onclick=()=>{const t=$('times').querySelector('[aria-pressed=true]');$('bkMsg').textContent=`נשמר מקום ל${g===1?'אורח אחד':g+' אורחים'}, ${D[day].toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}${t?' בשעה '+t.textContent:''}. זה אב טיפוס, ולכן לא נשלח אישור.`};
+$('clubF').addEventListener('submit',e=>{e.preventDefault();$('cok').textContent=/^\S+@\S+\.\S+$/.test($('ce').value)?'ברוכים הבאים למועדון. זה אב טיפוס, ולכן לא נשלח מייל.':'בדקו את כתובת המייל ונסו שוב.'});
+
+const at=Q.get('at');if(at){const el=$(at);if(el){document.documentElement.style.scrollBehavior='auto';requestAnimationFrame(()=>{el.scrollIntoView();onScroll()})}}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>נתיב · ניהול חלוקה חכם — פרויקט קונספט</title>
+<meta name="description" content="נתיב — מערכת AI לניהול צי חלוקה: מפה חיה, הצעות לשינוי מסלול שאדם מאשר, לוח שיבוץ בגרירה ואפליקציית נהג. אב טיפוס (פרויקט קונספט) מאת BEYOND.">
+<meta name="theme-color" content="#0e1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e1115'/%3E%3Cpath d='M14 50V30h18V14h18' stroke='%23ffd21f' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='50' r='6' fill='%232bd4a4'/%3E%3C/svg%3E">
+<style>
+/* VOICE: an operations room at 07:40 — calm, fast, nothing decorative
+   IDEA: the city as a live board; the AI may only suggest, painted in road-marking yellow, and a person approves
+   PICTURE: a dark street map with vans moving along their routes, one jam, one better route
+   COLOUR/TYPE: asphalt, road-marking yellow for AI, green/amber/red for on time/at risk/late; Heebo + Plex Mono
+   LAYOUT: app shell; map + fleet panel, day plan (Gantt), and a light driver app built for sunlight */
+@font-face{font-family:"Heebo";src:url(../fonts/heebo-hebrew-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";src:url(../fonts/heebo-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Plex Mono";src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--bg:#0e1115;--panel:#141820;--card:#1a1f29;--line:#262c38;--line2:#323a49;--ink:#eef1f5;--ink2:#b9c0cc;--dim:#7d8796;--ai:#ffd21f;--ai2:rgba(255,210,31,.14);--ok:#2bd4a4;--risk:#ffb020;--late:#ff5a4f;
+--sans:"Heebo",Arial,sans-serif;--mono:"Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-ok{color:var(--ok);background:rgba(43,212,164,.12)}.c-risk{color:var(--risk);background:rgba(255,176,32,.13)}.c-late{color:var(--late);background:rgba(255,90,79,.13)}
+.concept-tag{position:fixed;bottom:12px;left:12px;z-index:90;font-size:.72rem;color:#fff;background:rgba(0,0,0,.7);padding:5px 11px;border-radius:99px}
+.embed .concept-tag{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-rows:56px minmax(0,1fr);height:100vh;height:100dvh}
+.top{display:flex;align-items:center;gap:20px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}
+.brand svg{width:28px;height:28px}
+.tabs{display:flex;gap:4px;margin-inline-start:18px}
+.tabs button{min-height:36px;padding:0 14px;border-radius:8px;color:var(--ink2);font-weight:600}
+.tabs button[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.clock{margin-inline-start:auto;display:flex;align-items:center;gap:14px;color:var(--dim);font-size:.85rem}
+.clock b{color:var(--ink);font-family:var(--mono);font-weight:500;font-size:1rem}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;font-size:.78rem}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,212,164,.6)}100%{box-shadow:0 0 0 10px rgba(43,212,164,0)}}
+.view{min-height:0}
+.tabs .s{display:none}
+.grow:not(:nth-child(2)) .now::before{display:none}
+.view[hidden]{display:none}
+@media(max-width:760px){.tabs .l{display:none}.tabs .s{display:inline}.tabs{margin-inline-start:4px}.tabs button{padding:0 10px;font-size:.88rem}.clock span{display:none}.brand span{display:none}}
+</style>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1a1f29"/><path d="M14 50V30h18V14h18" stroke="#ffd21f" stroke-width="7" fill="none" stroke-linejoin="round"/><circle cx="14" cy="50" r="6" fill="#2bd4a4"/></svg><span>נתיב</span></div>
+    <nav class="tabs" aria-label="מסכים"><button type="button" data-v="map"><span class="l">מפה חיה</span><span class="s">מפה</span></button><button type="button" data-v="plan"><span class="l">תכנון היום</span><span class="s">תכנון</span></button><button type="button" data-v="driver"><span class="l">אפליקציית נהג</span><span class="s">נהג</span></button></nav>
+    <div class="clock"><span class="live">חי</span><span>מרכז הפצה מודיעין</span><b id="clk" title="שעת הדגמה">09:42</b></div>
+  </header>
+
+<style>
+.mapv{display:grid;grid-template-columns:380px minmax(0,1fr);height:100%}
+.side{border-inline-end:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.kp div{background:var(--panel);padding:12px 14px}
+.kp span{font-size:.74rem;color:var(--dim)}
+.kp b{display:block;font-size:1.35rem;font-weight:800}
+.alert{margin:12px;padding:14px;border-radius:12px;background:var(--ai2);box-shadow:inset 0 0 0 1px rgba(255,210,31,.35)}
+.alert .h{display:flex;gap:8px;align-items:center;font-weight:800;color:var(--ai);font-size:.85rem}
+.alert .h i{width:8px;height:8px;border-radius:2px;background:var(--ai)}
+.alert p{margin:6px 0 10px;color:var(--ink);font-size:.92rem}
+.alert .why{font-size:.8rem;color:var(--ink2);border-top:1px solid rgba(255,210,31,.2);padding-top:8px;margin-top:8px}
+.alert .acts{display:flex;gap:8px}
+.b1{min-height:36px;padding:0 14px;border-radius:8px;font-weight:800;background:var(--ai);color:#1a1400}
+.b2{min-height:36px;padding:0 14px;border-radius:8px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line2)}
+.alert.done{background:rgba(43,212,164,.1);box-shadow:inset 0 0 0 1px rgba(43,212,164,.35)}
+.alert.done .h{color:var(--ok)}.alert.done .h i{background:var(--ok)}
+.drivers{overflow:auto;padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+.drv{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:10px;text-align:start;width:100%}
+.drv:hover,.drv[aria-pressed=true]{background:var(--card)}
+.av{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#0e1115;font-size:.85rem}
+.drv b{display:block;font-weight:700}
+.drv small{color:var(--dim);font-size:.78rem}
+.pb{height:4px;border-radius:2px;background:var(--line2);margin-top:6px;overflow:hidden}.pb i{display:block;height:100%;border-radius:2px}
+.drv .eta{text-align:end;font-size:.78rem;color:var(--dim)}
+.drv .eta .num{display:block;color:var(--ink);font-size:.9rem}
+.mapbox{position:relative;overflow:hidden;background:#0b0e12}
+#map{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;bottom:14px;inset-inline-end:14px;display:flex;gap:14px;padding:8px 12px;border-radius:10px;background:rgba(14,17,21,.85);font-size:.75rem;color:var(--ink2);backdrop-filter:blur(8px)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+.toast{position:absolute;top:14px;left:50%;translate:-50% -80px;padding:10px 16px;border-radius:10px;background:var(--ok);color:#06231a;font-weight:800;transition:translate .5s var(--ease);white-space:nowrap}
+.toast.on{translate:-50% 0}
+.zoom{position:absolute;top:14px;inset-inline-end:14px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:rgba(14,17,21,.85)}
+.zoom button{width:38px;height:38px;font-size:1.2rem;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.mapv{grid-template-columns:1fr;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}.side{order:2;border:0;border-top:1px solid var(--line)}.legend{display:none}}
+</style>
+  <section class="view" id="v-map" aria-label="מפה חיה">
+    <div class="mapv">
+      <aside class="side">
+        <div class="kp"><div><span>נמסרו</span><b class="num" id="kDone">21/46</b></div><div><span>בזמן</span><b class="num">94%</b></div><div><span>בדרכים</span><b class="num">6</b></div></div>
+        <div class="alert" id="alert" aria-live="polite"></div>
+        <div class="drivers" id="drivers"></div>
+      </aside>
+      <div class="mapbox"><svg id="map" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="מפת העיר עם מסלולי הנהגים"></svg>
+        <div class="zoom" aria-hidden="true"><button type="button" tabindex="-1">+</button><button type="button" tabindex="-1">−</button></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>בזמן</span><span><i style="background:var(--late)"></i>עומס</span><span><i style="background:var(--ai)"></i>הצעת AI</span></div>
+        <div class="toast" id="toast">המסלול עודכן ונשלח לנהג</div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.planv{height:100%;overflow:auto;padding:18px}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ph h2{margin:0;font-size:1.15rem}
+.ph .sp{margin-inline-start:auto}
+.queue{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:14px}
+.queue .lbl{font-size:.82rem;color:var(--dim);margin-inline-end:4px}
+.order{padding:6px 10px;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);font-size:.82rem;transition:opacity .4s,transform .5s var(--ease)}
+.order b{font-weight:700}
+.order.gone{opacity:0;transform:translateY(20px)}
+.gantt{position:relative;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;min-width:880px}
+.ghead{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.hours{position:relative;height:34px}
+.hours span{position:absolute;top:8px;font-family:var(--mono);font-size:.72rem;color:var(--dim);translate:50% 0}
+.grow{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid var(--line);min-height:58px}
+.grow:last-child{border-bottom:0}
+.gname{display:flex;align-items:center;gap:10px;padding:0 12px;border-inline-end:1px solid var(--line)}
+.gname .av{width:30px;height:30px;border-radius:8px;font-size:.75rem}
+.gname small{display:block;color:var(--dim);font-size:.72rem}
+.lane{position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%)}
+.lane.drop{background-color:rgba(255,210,31,.06)}
+.blk{position:absolute;top:10px;bottom:10px;border-radius:7px;padding:0 6px;font-size:.7rem;font-weight:700;display:flex;align-items:center;overflow:hidden;white-space:nowrap;cursor:grab;touch-action:none;color:#0e1115;transition:box-shadow .3s}
+.blk.ok{background:var(--ok)}.blk.risk{background:var(--risk)}.blk.late{background:var(--late)}
+.blk.new{background:var(--ai);box-shadow:0 0 0 3px rgba(255,210,31,.35)}
+.blk.drag{cursor:grabbing;z-index:10;box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:.92}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--ai);pointer-events:none}
+.now::before{content:"עכשיו";position:absolute;top:2px;translate:50% 0;right:0;font-size:.65rem;font-weight:800;color:#1a1400;background:var(--ai);padding:0 5px;border-radius:4px}
+.explain{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ai2);box-shadow:inset 0 0 0 1px rgba(255,210,31,.3);font-size:.9rem;display:none}
+.explain.on{display:block}
+.explain b{color:var(--ai)}
+</style>
+  <section class="view" id="v-plan" aria-label="תכנון היום" hidden>
+    <div class="planv">
+      <div class="ph"><h2>תכנון היום</h2><span class="chip c-ok">34 בזמן</span><span class="chip c-risk">9 בסיכון</span><span class="chip c-late">3 באיחור</span><button class="b1 sp" type="button" id="auto">שיבוץ אוטומטי של 4 הזמנות</button></div>
+      <div class="queue" id="queue"><span class="lbl">ממתינות לשיבוץ:</span></div>
+      <div style="overflow-x:auto"><div class="gantt" id="gantt"></div></div>
+      <div class="explain" id="explain" aria-live="polite"></div>
+      <p style="color:var(--dim);font-size:.82rem;margin-top:10px">גררו עצירה משורה לשורה כדי להעביר אותה לנהג אחר.</p>
+    </div>
+  </section>
+
+<style>
+.drvv{height:100%;overflow:auto;background:#e9ecef;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;min-height:100%;background:#f6f7f9;color:#101418;display:flex;flex-direction:column}
+.dh{padding:18px 18px 12px;background:#101418;color:#fff}
+.dh small{color:#9aa3af;font-size:.8rem}
+.dh h2{margin:2px 0 10px;font-size:1.35rem}
+.prog{display:flex;gap:4px}
+.prog i{flex:1;height:5px;border-radius:3px;background:#2a313c}
+.prog i.d{background:var(--ok)}.prog i.n{background:var(--ai)}
+.next{margin:14px;border-radius:18px;background:#fff;box-shadow:0 10px 30px -18px rgba(0,0,0,.4);overflow:hidden}
+.next .mini{height:150px;background:#dfe5ea;position:relative}
+.next .mini svg{position:absolute;inset:0;width:100%;height:100%}
+.next .body{padding:16px}
+.next .tw{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.next h3{margin:0;font-size:1.5rem;line-height:1.2}
+.next .addr{color:#4b5563;margin:2px 0 12px;font-size:1.02rem}
+.next .facts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.next .facts span{background:#f0f2f5;border-radius:8px;padding:5px 10px;font-weight:700;font-size:.85rem}
+.next .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bigb{min-height:54px;border-radius:14px;font-weight:800;font-size:1.05rem;background:#101418;color:#fff}
+.bigb.l{background:#f0f2f5;color:#101418}
+.swipe{position:relative;margin:0 14px 14px;height:64px;border-radius:18px;background:var(--ok);overflow:hidden;user-select:none;touch-action:none}
+.swipe span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#06231a;font-size:1.05rem}
+.knob{position:absolute;top:6px;right:6px;width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.2);cursor:grab;transition:transform .3s var(--ease)}
+.knob svg{width:24px;height:24px}
+.ulist{margin:0 14px 30px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ulist li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#fff}
+.ulist .n{width:30px;height:30px;border-radius:50%;background:#f0f2f5;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.ulist b{display:block;font-size:.98rem}
+.ulist small{color:#6b7280}
+.ulist .t{font-family:var(--mono);font-size:.85rem;color:#374151}
+.dmsg{margin:0 14px 10px;font-weight:700;color:#0f7a5c;min-height:1.3em}
+</style>
+  <section class="view" id="v-driver" aria-label="אפליקציית נהג" hidden>
+    <div class="drvv"><div class="phone" id="phone"></div></div>
+  </section>
+</div>
+<span class="concept-tag">פרויקט קונספט · BEYOND · נתונים לדוגמה</span>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),EMBED=Q.has('embed');
+if(EMBED)document.documentElement.classList.add('embed');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const D=[
+ {n:'משה לוי',v:'משאית 7 טון · 41-882-30',c:'#2bd4a4',stops:12,done:7,st:'ok',eta:'10:05'},
+ {n:'יוסי כהן',v:'טנדר קירור · 66-120-71',c:'#5aa9ff',stops:9,done:4,st:'ok',eta:'09:58'},
+ {n:'אבי מזרחי',v:'משאית 4 טון · 38-551-12',c:'#ff8f5a',stops:8,done:3,st:'late',eta:'10:31'},
+ {n:'דוד פרץ',v:'טנדר · 72-904-18',c:'#c38bff',stops:7,done:4,st:'risk',eta:'10:12'},
+ {n:'יעקב בן דוד',v:'משאית 7 טון · 44-210-55',c:'#ffd21f',stops:6,done:2,st:'ok',eta:'10:20'},
+ {n:'נתן שפירא',v:'טנדר קירור · 61-337-09',c:'#4fd1e8',stops:4,done:1,st:'ok',eta:'10:44'}];
+const ST={ok:['c-ok','בזמן'],risk:['c-risk','בסיכון'],late:['c-late','עיכוב']};
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const T0=Date.now(),now=new Date();now.setHours(9,42,0,0);
+const tick=()=>{const d=new Date(now.getTime()+(Date.now()-T0));$('clk').textContent=pad(d.getHours())+':'+pad(d.getMinutes())};tick();setInterval(tick,30000);
+
+/* ---------- routing ---------- */
+let view='';
+function go(v){if(view===v)return;view=v;['map','plan','driver'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='plan')gantt();if(v==='driver')driverApp()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
+
+/* ---------- map ---------- */
+const G=60,cols=17,rows=12,ox=10,oy=20;
+const P=(i,j)=>[ox+i*G,oy+j*G];
+const depot=[9,6];
+const R=[
+ [[9,6],[12,6],[12,3],[14,3],[14,1],[16,1],[16,4],[15,4],[15,7],[13,7],[13,6]],
+ [[9,6],[9,9],[11,9],[11,11],[14,11],[14,9],[16,9],[16,11]],
+ [[9,6],[6,6],[6,8],[3,8],[3,10],[1,10],[1,7],[4,7]],
+ [[9,6],[9,3],[7,3],[7,1],[4,1],[4,3],[2,3],[2,5]],
+ [[9,6],[10,6],[10,1],[12,1],[12,0],[15,0]],
+ [[9,6],[8,6],[8,11],[5,11],[5,10]]];
+const JAM=[[3,8],[3,10]];
+const ALT=[[6,6],[6,8],[5,8],[5,11],[1,11],[1,10],[1,7],[4,7]];
+function pathPts(r){return r.map(([i,j])=>P(i,j))}
+function plen(pts){let L=0;for(let k=1;k<pts.length;k++)L+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);return L}
+function at(pts,d){for(let k=1;k<pts.length;k++){const s=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);if(d<=s){const t=d/s;return[pts[k-1][0]+(pts[k][0]-pts[k-1][0])*t,pts[k-1][1]+(pts[k][1]-pts[k-1][1])*t]}d-=s}return pts.at(-1)}
+const map=$('map');let routes=R.map(r=>r.slice()),accepted=false;
+function drawMap(){
+  let g=`<defs><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter><pattern id="park" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#11231b"/><circle cx="6" cy="6" r="2" fill="#173426"/></pattern></defs><rect width="1000" height="720" fill="#0b0e12"/>`;
+  for(let i=0;i<cols-1;i++)for(let j=0;j<rows-1;j++){const[x,y]=P(i,j);g+=`<rect x="${x+7}" y="${y+7}" width="${G-14}" height="${G-14}" rx="4" fill="${(i*7+j*3)%11===0?'url(#park)':'#141922'}"/>`}
+  g+=`<path d="M-20 640C200 600 260 700 480 660S800 560 1020 600" stroke="#0f2533" stroke-width="44" fill="none"/><path d="M-20 640C200 600 260 700 480 660S800 560 1020 600" stroke="#123047" stroke-width="30" fill="none"/>`;
+  for(let i=0;i<cols;i++){const[x]=P(i,0);g+=`<line x1="${x}" y1="0" x2="${x}" y2="720" stroke="${i%4===1?'#2a3240':'#1c222c'}" stroke-width="${i%4===1?8:5}"/>`}
+  for(let j=0;j<rows;j++){const[,y]=P(0,j);g+=`<line x1="0" y1="${y}" x2="1000" y2="${y}" stroke="${j%3===0?'#2a3240':'#1c222c'}" stroke-width="${j%3===0?8:5}"/>`}
+  g+=`<path d="M0 120L1000 520" stroke="#2e3646" stroke-width="12"/><path d="M0 120L1000 520" stroke="#3a4456" stroke-width="1.5" stroke-dasharray="14 12"/>`;
+  g+=`<g font-family="Heebo" font-size="12" fill="#5f6b7d" font-weight="600"><text x="${P(4,0)[0]+6}" y="${P(4,2)[1]-8}">רח׳ הנביאים</text><text x="${P(10,0)[0]+6}" y="${P(0,4)[1]-8}">שד׳ הרצל</text><text x="${P(1,9)[0]+6}" y="${P(0,9)[1]-8}">רח׳ הגפן</text><text x="430" y="300" transform="rotate(21.8 430 300)">כביש 431</text></g>`;
+  if(!accepted){const jp=pathPts(JAM);g+=`<path d="M${jp.join('L')}" stroke="var(--late)" stroke-width="10" stroke-linecap="round" opacity=".9"/><path d="M${jp.join('L')}" stroke="var(--late)" stroke-width="22" stroke-linecap="round" opacity=".25" filter="url(#gl)"/>`}
+  routes.forEach((r,k)=>{const pts=pathPts(r);g+=`<path d="M${pts.join('L')}" stroke="${D[k].c}" stroke-width="3.5" fill="none" stroke-linejoin="round" opacity=".85"/>`;
+    r.slice(1).forEach(([i,j],s)=>{const[x,y]=P(i,j),done=s<Math.round((r.length-1)*D[k].done/D[k].stops);g+=`<circle cx="${x}" cy="${y}" r="5.5" fill="${done?D[k].c:'#0b0e12'}" stroke="${D[k].c}" stroke-width="2.5"/>`})});
+  if(!accepted){const ap=pathPts(ALT);g+=`<path d="M${ap.join('L')}" stroke="var(--ai)" stroke-width="5" fill="none" stroke-dasharray="10 8" stroke-linejoin="round"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="1s" repeatCount="indefinite"/></path>`}
+  const[dx,dy]=P(...depot);g+=`<g transform="translate(${dx} ${dy})"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#eef1f5"/><path d="M-8 6V-4l8-6 8 6V6Z" fill="#0e1115"/></g>`;
+  g+=`<g id="vans"></g>`;map.innerHTML=g;
+}
+drawMap();
+const prog=D.map((d,k)=>.18+((d.done/d.stops)*.7)+k*.01);
+function vans(){const g=map.querySelector('#vans');if(!g)return;g.innerHTML=routes.map((r,k)=>{const pts=pathPts(r),L=plen(pts),[x,y]=at(pts,L*(prog[k]%1));return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="16" fill="${D[k].c}" opacity=".22"/><circle r="10" fill="${D[k].c}" stroke="#0b0e12" stroke-width="3"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#0b0e12" font-family="Heebo">${ini(D[k].n)}</text></g>`}).join('')}
+vans();
+if(!RM&&!EMBED){let last=performance.now();const loop=t=>{const dt=(t-last)/1000;last=t;prog.forEach((p,k)=>prog[k]=p+dt*.006*(D[k].st==='late'&&!accepted&&k===2?.25:1));if(view==='map')vans();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+function sideList(){$('drivers').innerHTML=D.map((d,k)=>`<button type="button" class="drv" aria-pressed="false"><span class="av" style="background:${d.c}">${ini(d.n)}</span><span><b>${d.n}</b><small>${d.v}</small><div class="pb"><i style="width:${d.done/d.stops*100}%;background:${d.c}"></i></div></span><span class="eta"><span class="chip ${ST[d.st][0]}">${ST[d.st][1]}</span><span class="num">${d.done}/${d.stops} · ${d.eta}</span></span></button>`).join('')}
+sideList();
+function alertBox(){const a=$('alert');if(accepted){a.className='alert done';a.innerHTML=`<div class="h"><i></i>המסלול של אבי עודכן</div><p>הנהג קיבל את המסלול החדש באפליקציה. העיכוב הצפוי ירד מ־18 דקות ל־4.</p>`;return}
+  a.className='alert';a.innerHTML=`<div class="h"><i></i>הצעה לשינוי מסלול · אבי מזרחי</div><p>עומס חריג ברח׳ הגפן. מסלול חלופי דרך רח׳ הנביאים חוסך כ־<b class="num">14</b> דקות, ושלוש העצירות הבאות נשארות בחלון הזמן.</p><div class="acts"><button class="b1" type="button" id="acc">אישור ושליחה לנהג</button><button class="b2" type="button" id="rej">להשאיר כמו שזה</button></div><div class="why">למה: מהירות ממוצעת בקטע <span class="num">7</span> קמ״ש במקום <span class="num">28</span>, לפי נתוני התנועה של 10 הדקות האחרונות. המסלול החלופי ארוך ב־<span class="num">0.6</span> ק״מ.</div>`;
+  $('acc').onclick=()=>{accepted=true;routes[2]=R[2].slice(0,2).concat(ALT.slice(1));D[2].st='risk';D[2].eta='10:17';drawMap();vans();sideList();alertBox();const t=$('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+  $('rej').onclick=()=>{a.className='alert';a.innerHTML=`<div class="h"><i></i>ההצעה נדחתה</div><p>נמשיך לעקוב אחרי העומס ונציע שוב אם העיכוב יגדל.</p>`;const s=map.querySelector('path[stroke-dasharray="10 8"]');if(s)s.remove()}}
+alertBox();
+
+/* ---------- plan (gantt) ---------- */
+const H0=7,H1=17,span=H1-H0;
+const pct=h=>((h-H0)/span*100);
+let blocks=[];
+(function seed(){let id=0;D.forEach((d,k)=>{let t=7.2+k*.15;for(let s=0;s<d.stops;s++){const dur=.25+((s*7+k*3)%5)*.06;const st=s<d.done?'ok':(d.st==='late'&&s<d.done+3?'late':d.st==='risk'&&s===d.done?'risk':'ok');blocks.push({id:id++,k,t,dur,st,label:'עצירה '+(s+1)});t+=dur+.18+((s+k)%3)*.12;if(t>16)break}})})();
+const ORD=[['מכולת השכונה','חלון 13:00–14:00'],['בית קפה נחלה','חלון 12:00–13:00'],['מעון גני ילדים','חלון 14:30–15:30'],['סופר הדקל','חלון 11:30–12:30']];
+let autoDone=false;
+function gantt(){
+  const nowH=Math.min(16.5,Math.max(7.5,now.getHours()+now.getMinutes()/60));
+  let h=`<div class="ghead"><div></div><div class="hours">${Array.from({length:span+1},(_,i)=>`<span style="right:${i*100/span}%">${pad(H0+i)}:00</span>`).join('')}</div></div>`;
+  h+=D.map((d,k)=>`<div class="grow"><div class="gname"><span class="av" style="background:${d.c}">${ini(d.n)}</span><span><b>${d.n.split(' ')[0]}</b><small>${d.v.split(' · ')[0]}</small></span></div><div class="lane" data-k="${k}">${blocks.filter(b=>b.k===k).map(b=>`<div class="blk ${b.st}" data-id="${b.id}" style="right:${pct(b.t)}%;width:${b.dur/span*100}%" title="${b.label}">${b.label}</div>`).join('')}<div class="now" style="right:${pct(nowH)}%"></div></div></div>`).join('');
+  $('gantt').innerHTML=h;
+  if(!autoDone)$('queue').innerHTML='<span class="lbl">ממתינות לשיבוץ:</span>'+ORD.map(([a,b])=>`<span class="order"><b>${a}</b> · ${b}</span>`).join('');
+}
+$('auto').onclick=()=>{if(autoDone)return;autoDone=true;const os=[...$('queue').querySelectorAll('.order')];os.forEach((o,i)=>setTimeout(()=>o.classList.add('gone'),i*180));
+  const plan=[[1,13.1],[4,12.2],[5,14.6],[0,11.6]];
+  setTimeout(()=>{plan.forEach(([k,t],i)=>blocks.push({id:900+i,k,t,dur:.35,st:'new',label:ORD[i][0]}));gantt();$('queue').innerHTML='<span class="lbl">כל ההזמנות שובצו.</span>';
+    const ex=$('explain');ex.classList.add('on');ex.innerHTML=`<b>למה ככה:</b> מכולת השכונה ליוסי, כי הוא כבר עובר ברח׳ הרימון ויש לו חלון פנוי ב־13:05. סופר הדקל למשה, כי המשאית שלו עם מקום פנוי של 1.2 משטחים. ההזמנות מסומנות בצהוב עד שתאשרו. <button class="b1" type="button" id="okAll" style="margin-inline-start:8px">אישור השיבוץ</button>`;
+    $('okAll').onclick=()=>{blocks.forEach(b=>{if(b.st==='new')b.st='ok'});gantt();ex.innerHTML='<b>השיבוץ אושר</b> ונשלח לנהגים.'}},os.length*180+300)};
+let drag=null;
+$('gantt').addEventListener('pointerdown',e=>{const b=e.target.closest('.blk');if(!b)return;e.preventDefault();const r=b.getBoundingClientRect();drag={el:b,id:+b.dataset.id,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width,h:r.height};b.classList.add('drag');b.style.position='fixed';b.style.left=r.left+'px';b.style.top=r.top+'px';b.style.width=r.width+'px';b.style.height=r.height+'px';b.style.right='auto';b.setPointerCapture(e.pointerId)});
+addEventListener('pointermove',e=>{if(!drag)return;drag.el.style.left=(e.clientX-drag.dx)+'px';drag.el.style.top=(e.clientY-drag.dy)+'px';document.querySelectorAll('.lane').forEach(l=>{const r=l.getBoundingClientRect();l.classList.toggle('drop',e.clientY>r.top&&e.clientY<r.bottom)})});
+addEventListener('pointerup',e=>{if(!drag)return;const lane=[...document.querySelectorAll('.lane')].find(l=>{const r=l.getBoundingClientRect();return e.clientY>r.top&&e.clientY<r.bottom});const b=blocks.find(x=>x.id===drag.id);
+  if(lane&&b){const r=lane.getBoundingClientRect(),xr=r.right-(e.clientX-drag.dx+drag.w);b.k=+lane.dataset.k;b.t=Math.max(H0,Math.min(H1-b.dur,H0+xr/r.width*span));const ex=$('explain');ex.classList.add('on');ex.innerHTML=`<b>${b.label}</b> הועברה ל${D[b.k].n.split(' ')[0]}. החלון של הלקוח עדיין נשמר, והמסלול של הנהג יחושב מחדש.`}
+  drag=null;gantt()});
+
+/* ---------- driver app ---------- */
+const NEXT=[['מכולת השכונה','רח׳ הרימון 14, מודיעין','10:30–11:00','6 ארגזים · 2 בקירור','10:24'],['מאפיית הבוקר','רח׳ התאנה 3','11:00–11:30','4 ארגזים','10:48'],['סופר הדקל','שד׳ הרצל 120','11:30–12:30','1.2 משטחים','11:20'],['בית קפה נחלה','רח׳ הנביאים 8','12:00–13:00','3 ארגזים','11:52'],['מעון גני ילדים','רח׳ הגפן 22','14:30–15:30','2 ארגזים · קירור','14:40']];
+let ni=0;
+function driverApp(){const d=D[0],n=NEXT[ni%NEXT.length];
+  $('phone').innerHTML=`<div class="dh"><small>בוקר טוב, ${d.n.split(' ')[0]} · ${d.v.split(' · ')[0]}</small><h2>עצירה ${d.done+1+ni} מתוך ${d.stops}</h2><div class="prog">${Array.from({length:d.stops},(_,i)=>`<i class="${i<d.done+ni?'d':i===d.done+ni?'n':''}"></i>`).join('')}</div></div>
+  <div class="next"><div class="mini"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dfe5ea"/>${Array.from({length:9},(_,i)=>`<line x1="${i*50}" y1="0" x2="${i*50}" y2="150" stroke="#fff" stroke-width="6"/>`).join('')}${Array.from({length:4},(_,j)=>`<line x1="0" y1="${j*50}" x2="400" y2="${j*50}" stroke="#fff" stroke-width="6"/>`).join('')}<path d="M300 150V100H200V50H100" stroke="#101418" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="300" cy="140" r="9" fill="#2bd4a4" stroke="#fff" stroke-width="3"/><g transform="translate(100 50)"><circle r="14" fill="#ffd21f" stroke="#101418" stroke-width="3"/></g></svg></div>
+  <div class="body"><div class="tw"><span class="chip c-ok">בחלון הזמן</span><span class="num" style="color:#6b7280">הגעה ${n[4]}</span></div><h3>${n[0]}</h3><p class="addr">${n[1]}</p><div class="facts"><span>חלון ${n[2]}</span><span>${n[3]}</span></div><div class="row"><button class="bigb" type="button">ניווט</button><button class="bigb l" type="button">התקשרות ללקוח</button></div></div></div>
+  <div class="swipe" id="swipe"><span>החליקו לאישור מסירה</span><div class="knob" id="knob" role="button" tabindex="0" aria-label="אישור מסירה"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" stroke="#101418" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div></div>
+  <p class="dmsg" id="dmsg" aria-live="polite"></p>
+  <ul class="ulist">${NEXT.slice(ni+1).concat(NEXT.slice(0,ni)).slice(0,4).map((x,i)=>`<li><span class="n">${d.done+ni+2+i}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="t">${x[4]}</span></li>`).join('')}</ul>`;
+  const sw=$('swipe'),kn=$('knob');let sx=null,max=0;
+  const done=()=>{ni++;$('dmsg').textContent='המסירה נרשמה. נשלחה הודעה ללקוח.';setTimeout(driverApp,900)};
+  kn.addEventListener('pointerdown',e=>{sx=e.clientX;max=sw.clientWidth-64;kn.setPointerCapture(e.pointerId);kn.style.transition='none'});
+  kn.addEventListener('pointermove',e=>{if(sx===null)return;const dx=Math.min(max,Math.max(0,sx-e.clientX));kn.style.transform=`translateX(${-dx}px)`});
+  kn.addEventListener('pointerup',e=>{if(sx===null)return;const dx=sx-e.clientX;sx=null;kn.style.transition='';if(dx>max*.8){kn.style.transform=`translateX(${-max}px)`;done()}else kn.style.transform=''});
+  kn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();done()}});
+}
+
+const want=(Q.get('view')||location.hash.slice(1)||'').replace(/[^a-z]/g,'');
+go(['map','plan','driver'].includes(want)?want:'map');
+}
+</script>
+</body>
+</html>

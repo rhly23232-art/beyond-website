@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>דיו · בית כתיבה לסת״ם בירושלים — פרויקט קונספט</title>
+<meta name="description" content="דיו — אתר תדמית לבית כתיבה לסת״ם: האותיות נכתבות על המסך, הדף בנוי כצורת הדף, ומגדיר מזוזה חי. אב טיפוס (פרויקט קונספט) מאת BEYOND.">
+<meta name="theme-color" content="#efe6d2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23efe6d2'/%3E%3Cpath d='M14 18h36M44 18v30M20 30c0 10 4 18 12 18' stroke='%2315120e' stroke-width='7' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
+<style>
+/* VOICE: quiet, exact, reverent — the craft speaks, the page stays still
+   IDEA: the page is laid out as צורת הדף: one large text in the middle, notes in Rashi script in the margins
+   PICTURE: letters written live, stroke by stroke, on ruled parchment
+   COLOUR/TYPE: parchment, iron-gall ink, one tekhelet blue; Frank Ruhl Libre 900, Noto Rashi Hebrew notes, Assistant text
+   LAYOUT: page of a sefer → the path of a mezuzah → live configurator → home check → visit */
+@font-face{font-family:"Frank Ruhl Libre";src:url(../fonts/frank-ruhl-libre-hebrew-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";src:url(../fonts/frank-ruhl-libre-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Rashi";src:url(../fonts/noto-rashi-hebrew-hebrew-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(../fonts/assistant-hebrew-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(../fonts/assistant-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--parch:#efe6d2;--parch2:#e6dabf;--parch3:#f6f0e2;--ink:#15120e;--ink2:#3d362c;--dim:#776b58;--line:rgba(21,18,14,.16);--rule:rgba(120,96,60,.22);--blue:#22508f;--blue2:#dfe6f1;
+--disp:"Frank Ruhl Libre","David",serif;--rashi:"Rashi","Frank Ruhl Libre",serif;--sans:"Assistant",Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,5vw,64px);--max:1280px}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--parch);color:var(--ink);font:400 17.5px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background:radial-gradient(120% 80% at 50% 0%,transparent 55%,rgba(120,90,40,.18)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rashi{font-family:var(--rashi);font-size:.92rem;line-height:1.75;color:var(--ink2);text-align:justify}
+.dh{font-family:var(--disp);font-weight:900;letter-spacing:-.01em;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:2px;background:var(--ink);color:var(--parch);font-weight:700;transition:background .3s,transform .4s var(--ease)}
+.btn:hover{background:var(--blue);transform:translateY(-1px)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--parch)}
+.concept-tag{position:fixed;bottom:14px;left:14px;z-index:90;font-size:.72rem;color:var(--parch);background:rgba(21,18,14,.8);padding:5px 11px;border-radius:99px}
+.embed .concept-tag{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(239,230,210,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;height:68px;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.logo{font-family:var(--disp);font-weight:900;font-size:2rem;line-height:1;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:var(--rashi);font-weight:400;font-size:.8rem;color:var(--dim)}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;margin-inline-start:auto;font-weight:600;font-size:.95rem}
+.nav ul a:hover{color:var(--blue)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:.92rem}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-inline-start:auto}.logo small{display:none}}
+</style>
+<header class="nav"><div class="nav-in">
+  <a class="logo" href="#top">דיו <small>בית כתיבה לסת״ם · ירושלים</small></a>
+  <ul><li><a href="#process">מהקלף ועד הפתח</a></li><li><a href="#config">מזוזה בהזמנה</a></li><li><a href="#check">בדיקת מזוזות</a></li><li><a href="#visit">ביקור בבית הכתיבה</a></li></ul>
+  <a class="btn" href="#config">להזמנת מזוזה</a>
+</div></header>
+
+<main id="top">
+<style>
+.daf{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
+.daf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:0 clamp(18px,2.4vw,36px);align-items:start}
+.daf-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:22px;font-family:var(--rashi);font-size:.85rem;color:var(--dim)}
+.daf-head b{font-family:var(--disp);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.margin{padding-top:6px}
+.margin h2{font-family:var(--disp);font-weight:700;font-size:1.05rem;margin:0 0 4px;color:var(--ink)}
+.margin p{margin:0 0 18px}
+.margin .dib{font-family:var(--disp);font-weight:900;font-size:1.25rem;color:var(--ink);margin-inline-end:4px}
+.center{position:relative;text-align:center}
+.sheet{position:relative;background:var(--parch3);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -40px rgba(70,50,20,.55),0 0 0 1px rgba(120,96,60,.18);padding:clamp(22px,3vw,40px) clamp(18px,3vw,44px) clamp(26px,3vw,40px);overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 47px,var(--rule) 47px 48px);opacity:.9;pointer-events:none}
+.sheet::after{content:"";position:absolute;top:0;bottom:0;inset-inline:22px;border-inline:1px solid var(--rule);pointer-events:none}
+#word{position:relative;width:100%;height:auto;display:block}
+#word text{font-family:var(--disp);font-weight:900}
+.w-stroke{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.w-fill{fill:var(--ink);opacity:0}
+.writing .w-stroke{animation:wr 2.6s var(--ease) forwards}
+.writing .w-fill{animation:ink 1.4s 1.9s ease forwards}
+@keyframes wr{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}
+@keyframes ink{to{opacity:1}}
+.center h1{position:relative;font-family:var(--disp);font-weight:700;font-size:clamp(28px,3.1vw,44px);line-height:1.15;margin:10px 0 8px;text-wrap:balance}
+.center .lead{position:relative;margin:0 auto 22px;max-width:44ch;color:var(--ink2)}
+.center .acts{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nib{position:absolute;width:56px;height:56px;pointer-events:none;opacity:0;transition:opacity .3s}
+.writing .nib{opacity:1}
+@media(max-width:900px){.daf-grid{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;order:-1;margin-bottom:28px}.daf-head{order:-2}}
+@media(max-width:560px){.daf-grid{grid-template-columns:1fr}.margin.b{display:none}}
+</style>
+<section class="daf" aria-labelledby="hero-t">
+  <div class="wrap daf-grid">
+    <div class="daf-head"><span>בית כתיבה · ירושלים</span><b>דף א</b><span>מזוזות · תפילין · מגילות</span></div>
+    <aside class="margin rashi">
+      <h2>כתב יד</h2>
+      <p><span class="dib">כל</span> אות נכתבת ביד, בנוצה ובדיו, על קלף שעובד במיוחד. אין כאן הדפסה ואין העתקה. רק אדם, שולחן, וזמן.</p>
+      <h2>לאט</h2>
+      <p><span class="dib">סופר</span> כותב מזוזה אחת בשעות ארוכות. אנחנו לא ממהרים, ולכן אנחנו גם לא מבטיחים מה שלא נוכל לקיים.</p>
+    </aside>
+    <div class="center">
+      <div class="sheet">
+        <svg id="word" viewBox="40 0 520 300" role="img" aria-label="דיו"><defs><clipPath id="cl"><rect id="clr" x="700" y="0" width="0" height="300"/></clipPath></defs><text class="w-stroke" x="300" y="262" text-anchor="middle" font-size="330">דיו</text><text class="w-fill" x="300" y="262" text-anchor="middle" font-size="330">דיו</text></svg>
+        <svg class="nib" id="nib" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 50 30 26l6 6L12 56Z" fill="#22508f"/><path d="M30 26 50 4l2 2-16 26" fill="#efe6d2" stroke="#15120e" stroke-width="1.5"/></svg>
+        <h1 id="hero-t">מזוזות, תפילין ומגילות. נכתבות ביד, נבדקות פעמיים.</h1>
+        <p class="lead">בית כתיבה קטן בירושלים. כאן רואים את הדרך שהמזוזה עוברת, בוחרים מידה וכתב, ומזמינים בדיקה לבית.</p>
+        <div class="acts"><a class="btn" href="#config">להרכבת מזוזה</a><a class="btn line" href="#check">בדיקת מזוזות בבית</a></div>
+      </div>
+    </div>
+    <aside class="margin b rashi">
+      <h2>בדיקה כפולה</h2>
+      <p><span class="dib">כל</span> מה שיוצא מכאן עובר הגהה ממוחשבת שמשווה אות לאות, ואחריה הגהה בעין של מגיה נוסף.</p>
+      <h2>שקיפות</h2>
+      <p><span class="dib">המחיר</span> מוצג מראש, לפי מידה, כתב ורמת הידור. בלי הפתעות בקופה ובלי מחיר שנקבע בטלפון.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+.sec{padding:clamp(64px,9vw,120px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(32px,5vw,56px);border-bottom:1.5px solid var(--ink);padding-bottom:20px}
+.sh h2{margin:0;font-size:clamp(40px,5.4vw,76px)}
+.sh p{margin:0;color:var(--ink2);max-width:48ch}
+.sh .rashi{margin-top:8px}
+@media(max-width:800px){.sh{grid-template-columns:1fr;gap:12px}}
+.path{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.path::before{content:"";position:absolute;top:58px;inset-inline:6%;height:1.5px;background:linear-gradient(90deg,var(--ink) 50%,transparent 0) 0 0/12px 1.5px}
+.st{position:relative;padding:0 14px;text-align:center}
+.st .ic{position:relative;width:116px;height:116px;margin:0 auto 18px;border-radius:50%;background:var(--parch3);box-shadow:0 0 0 1px var(--rule),0 16px 30px -20px rgba(70,50,20,.6);display:grid;place-items:center}
+.st .ic svg{width:64px;height:64px}
+.st .n{position:absolute;top:-4px;inset-inline-start:-4px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--parch);font-family:var(--disp);font-weight:700;display:grid;place-items:center;font-size:1rem}
+.st h3{font-family:var(--disp);font-weight:700;font-size:1.35rem;margin:0 0 6px}
+.st p{margin:0;color:var(--ink2);font-size:.95rem}
+.st .t{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--blue);background:var(--blue2);border-radius:99px;padding:2px 10px}
+.draw path,.draw line,.draw rect,.draw circle{stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.6s var(--ease)}
+.on .draw path,.on .draw line,.on .draw rect,.on .draw circle{stroke-dashoffset:0}
+@media(max-width:900px){.path{grid-template-columns:1fr;gap:28px}.path::before{display:none}.st{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;text-align:start;align-items:center;padding:0}.st .ic{width:96px;height:96px;margin:0}}
+</style>
+<section class="sec" id="process" aria-labelledby="proc-t">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="dh" id="proc-t">מהקלף ועד הפתח</h2></div><div><p>חמש תחנות, ובכל אחת עוצרים לבדוק. כך נראית הדרך של מזוזה אחת, מהעור ועד שהיא נקבעת בבית שלכם.</p><p class="rashi">הזמנים משוערים ותלויים במידה ובכתב שנבחרו.</p></div></div>
+    <ol class="path" id="path" style="list-style:none;margin:0;padding:0"></ol>
+  </div>
+</section>
+
+<style>
+.cfg{background:var(--ink);color:var(--parch)}
+.cfg .sh{border-color:rgba(239,230,210,.4)}
+.cfg .sh p{color:rgba(239,230,210,.75)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:start}
+.stage{position:sticky;top:96px;background:radial-gradient(80% 70% at 50% 40%,#2a241b,#15120e);border-radius:4px;box-shadow:0 0 0 1px rgba(239,230,210,.12);padding:28px;min-height:520px;display:grid;grid-template-rows:1fr auto}
+#prev{width:100%;height:440px}
+.ruler{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:rgba(239,230,210,.6);border-top:1px solid rgba(239,230,210,.15);padding-top:12px}
+.opt{border-bottom:1px solid rgba(239,230,210,.14);padding:20px 0}
+.opt:first-child{padding-top:0}
+.opt h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;font-size:1.05rem;font-weight:700}
+.opt h3 span{font-family:var(--rashi);font-weight:400;font-size:.85rem;color:rgba(239,230,210,.6)}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.ch{min-height:46px;padding:0 16px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(239,230,210,.28);font-weight:600;transition:background .25s,color .25s,box-shadow .25s;text-align:start}
+.ch small{display:block;font-weight:400;font-size:.76rem;opacity:.7;line-height:1.2}
+.ch[aria-pressed=true]{background:var(--parch);color:var(--ink);box-shadow:none}
+.ch.big{padding:10px 16px;flex:1 1 160px}
+.sum{margin-top:24px;padding:22px;background:var(--parch);color:var(--ink);border-radius:2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.sum .price{font-family:var(--disp);font-weight:900;font-size:2.6rem;line-height:1}
+.sum .meta{font-size:.9rem;color:var(--ink2)}
+.sum .btn{grid-column:1/-1}
+.sum .rashi{grid-column:1/-1;margin:0;font-size:.82rem}
+.ok{grid-column:1/-1;margin:0;font-weight:600;color:var(--blue);min-height:1.2em}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}.stage{position:relative;top:0;min-height:0}#prev{height:320px}}
+</style>
+<section class="sec cfg" id="config" aria-labelledby="cfg-t">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="dh" id="cfg-t">מזוזה, בהזמנה אישית</h2></div><div><p>בוחרים מידה, כתב, רמת הידור ובית למזוזה. המחיר וזמן ההכנה מתעדכנים מיד, ואפשר לראות את המזוזה בגודל יחסי לסרגל.</p></div></div>
+    <div class="cgrid">
+      <div class="stage"><svg id="prev" viewBox="0 0 400 440" role="img" aria-label="תצוגה מקדימה של המזוזה ובית המזוזה"></svg><div class="ruler"><span id="rSize">12 ס״מ</span><span id="rCase">בית מזוזה: עץ זית</span></div></div>
+      <div>
+        <div class="opt"><h3>מידה <span>אורך הקלף</span></h3><div class="chs" id="oSize"></div></div>
+        <div class="opt"><h3>כתב <span>לפי המנהג שלכם</span></h3><div class="chs" id="oScript"></div></div>
+        <div class="opt"><h3>רמת הידור <span>יופי הכתב ודיוקו</span></h3><div class="chs" id="oLevel"></div></div>
+        <div class="opt"><h3>בית למזוזה</h3><div class="chs" id="oCase"></div></div>
+        <div class="opt"><h3>כמה מזוזות? <span>לבית שלם יש הנחת כמות</span></h3><div class="chs" id="oQty"></div></div>
+        <div class="sum" aria-live="polite"><div><div class="price" id="price"></div><div class="meta" id="meta"></div></div><div class="meta" id="lead" style="text-align:end"></div><button class="btn" type="button" id="order">הוספה להזמנה</button><p class="ok" id="ok"></p><p class="rashi">המחירים לדוגמה בלבד. אם אינכם בטוחים מה מתאים למנהג שלכם, שאלו את הרב שלכם.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.chk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.house{position:relative;background:var(--parch3);box-shadow:0 0 0 1px var(--rule);padding:22px;border-radius:2px}
+.house svg{width:100%;height:auto}
+.house .door{cursor:pointer}
+.house .door rect.d{transition:fill .3s}
+.house .door[aria-pressed=true] rect.d{fill:#22508f}
+.house .door .mz{transition:opacity .3s;opacity:0}
+.house .door[aria-pressed=true] .mz{opacity:1}
+.house p{margin:10px 0 0;font-size:.9rem;color:var(--dim);text-align:center}
+.form{display:flex;flex-direction:column;gap:18px}
+.count{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:14px}
+.count b{font-family:var(--disp);font-weight:900;font-size:4.4rem;line-height:1}
+.count span{color:var(--ink2)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{min-height:64px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--line);background:var(--parch3);text-align:center;font-weight:700;line-height:1.25}
+.slot small{display:block;font-weight:400;font-size:.8rem;color:var(--dim)}
+.slot[aria-pressed=true]{background:var(--ink);color:var(--parch)}.slot[aria-pressed=true] small{color:rgba(239,230,210,.7)}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input{width:100%;min-height:50px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font:inherit;font-size:17px;padding:0 4px}
+.field input:focus{outline:none;border-color:var(--blue)}
+.rem{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--blue2);border-radius:2px;font-size:.94rem}
+.rem input{width:22px;height:22px;accent-color:var(--blue);margin-top:2px;flex:none}
+@media(max-width:860px){.chk{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="check" aria-labelledby="chk-t">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="dh" id="chk-t">בדיקת מזוזות, בלי לצאת מהבית</h2></div><div><p>לחצו על הפתחים בבית שיש בהם מזוזה. שליח אוסף, הסופר בודק, והמזוזות חוזרות תוך יומיים עם דוח בדיקה לכל אחת.</p></div></div>
+    <div class="chk">
+      <div class="house"><svg id="houseSvg" viewBox="0 0 640 420" role="group" aria-label="תוכנית דירה: בחרו פתחים"></svg><p>תוכנית לדוגמה. לחצו על דלת כדי לסמן מזוזה.</p></div>
+      <form class="form" id="chkForm" novalidate>
+        <div class="count"><b id="mzN">5</b><span id="mzTxt">מזוזות לבדיקה · ₪45 למזוזה</span></div>
+        <div><div class="field"><label>מתי לאסוף?</label></div><div class="slots" id="slots"></div></div>
+        <div class="field"><label for="ph">טלפון לתיאום</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-0000000"></div>
+        <label class="rem"><input type="checkbox" checked id="remind"><span>שלחו לי תזכורת כשיגיע הזמן לבדיקה הבאה. נשמור את מיקום כל מזוזה בבית.</span></label>
+        <button class="btn" type="submit">הזמנת איסוף</button>
+        <p class="ok" id="chkOk" style="color:var(--blue);font-weight:700;margin:0" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit{background:var(--parch2)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.vgrid>div{padding:24px 22px 8px;border-inline-start:1px solid var(--line)}
+.vgrid>div:first-child{border:0;padding-inline-start:0}
+.vgrid h3{font-family:var(--disp);font-weight:700;font-size:1.3rem;margin:0 0 8px}
+.vgrid p{margin:0 0 6px;color:var(--ink2)}
+.hrs{display:grid;grid-template-columns:auto auto;gap:4px 18px;justify-content:start;color:var(--ink2)}
+.hrs b{font-weight:600;color:var(--ink)}
+.big-q{font-family:var(--disp);font-weight:900;font-size:clamp(44px,6vw,92px);line-height:1;margin:0 0 28px;text-wrap:balance}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}.vgrid>div{border:0;padding-inline-start:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec visit" id="visit" aria-labelledby="v-t">
+  <div class="wrap">
+    <h2 class="big-q" id="v-t">בואו לראות איך כותבים.</h2>
+    <div class="vgrid">
+      <div><h3>בית הכתיבה</h3><p>רחוב החבצלת, ירושלים</p><p class="rashi">כתובת לדוגמה. הכניסה מהחצר האחורית, קומה ראשונה.</p></div>
+      <div><h3>שעות</h3><div class="hrs"><b>א׳–ה׳</b><span>09:00–13:30, 16:00–19:00</span><b>ו׳</b><span>09:00–11:30</span></div></div>
+      <div><h3>להזמין ביקור</h3><p>ביקור של חצי שעה ליד שולחן הכתיבה. מתאים גם לבר מצווה ולקבוצות קטנות.</p><a class="btn line" href="#check" style="margin-top:10px">תיאום ביקור</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>דיו · בית כתיבה לסת״ם</span><span>אב טיפוס לאתר תדמית מאת BEYOND · פרויקט קונספט</span></div></footer>
+<span class="concept-tag">פרויקט קונספט · BEYOND</span>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),EMBED=Q.has('embed');
+if(EMBED)document.documentElement.classList.add('embed');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* ---------- the word is written ---------- */
+const word=$('word'),stroke=word.querySelector('.w-stroke'),fill=word.querySelector('.w-fill');
+stroke.style.setProperty('--L','2600');stroke.style.strokeDasharray='2600';
+if(RM||EMBED){stroke.style.strokeDashoffset='0';fill.style.opacity='1'}
+else{stroke.style.strokeDashoffset='2600';requestAnimationFrame(()=>{word.parentElement.classList.add('writing');
+  const nib=$('nib'),sheet=word.parentElement,t0=performance.now();
+  const mv=t=>{const p=Math.min(1,(t-t0)/2600),r=word.getBoundingClientRect(),s=sheet.getBoundingClientRect(),e=1-Math.pow(1-p,3);
+    nib.style.left=(r.right-s.left-e*r.width-8)+'px';nib.style.top=(r.top-s.top+r.height*(.35+.3*Math.sin(p*40)))+'px';if(p<1)requestAnimationFrame(mv);else setTimeout(()=>sheet.classList.remove('writing'),900)};requestAnimationFrame(mv)})}
+
+/* ---------- path ---------- */
+const P=[
+ ['הקלף','עור שעובד ונמתח במיוחד לכתיבה, נבחר ונחתך לפי המידה.','יום','<rect x="12" y="10" width="40" height="44" rx="3" fill="none" stroke="#15120e" stroke-width="2.5"/><path d="M12 20c8 3 32 3 40 0M12 44c8-3 32-3 40 0" fill="none" stroke="#15120e" stroke-width="2"/>'],
+ ['שרטוט','קווים דקים נחרטים בקלף, כדי שכל שורה תהיה ישרה.','שעה','<rect x="12" y="10" width="40" height="44" fill="none" stroke="#15120e" stroke-width="2.5"/><line x1="18" y1="22" x2="46" y2="22" stroke="#22508f" stroke-width="2"/><line x1="18" y1="32" x2="46" y2="32" stroke="#22508f" stroke-width="2"/><line x1="18" y1="42" x2="46" y2="42" stroke="#22508f" stroke-width="2"/>'],
+ ['כתיבה','בנוצה ובדיו, אות אחר אות, בכתב שבחרתם.','2–4 ימים','<path d="M14 50 40 24l4 4-26 26Z" fill="none" stroke="#15120e" stroke-width="2.5"/><path d="M40 24 54 8" stroke="#15120e" stroke-width="2.5"/><path d="M10 56h22" stroke="#22508f" stroke-width="3"/>'],
+ ['הגהה','השוואה ממוחשבת אות לאות, ואחריה עין של מגיה נוסף.','יום','<circle cx="28" cy="28" r="14" fill="none" stroke="#15120e" stroke-width="2.5"/><path d="M38 38 52 52" stroke="#15120e" stroke-width="3"/><path d="M22 28h12" stroke="#22508f" stroke-width="2.5"/>'],
+ ['מסירה','גלילה, עטיפה, ותעודה עם מספר המזוזה ותאריך הבדיקה.','במקום או בשליח','<rect x="16" y="14" width="32" height="40" rx="16" fill="none" stroke="#15120e" stroke-width="2.5"/><path d="M24 30h16M24 38h10" stroke="#22508f" stroke-width="2.5"/>']];
+$('path').innerHTML=P.map(([h,p,t,ic],i)=>`<li class="st"><div class="ic"><span class="n">${'אבגדה'[i]}</span><svg class="draw" viewBox="0 0 64 64" aria-hidden="true">${ic}</svg></div><div><h3>${h}</h3><p>${p}</p><span class="t">${t}</span></div></li>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.st').forEach((s,i)=>{s.querySelector('.draw').style.transitionDelay=i*.15+'s';if(EMBED||RM)s.classList.add('on');else io.observe(s)});
+
+/* ---------- configurator ---------- */
+const SIZE=[[10,'10 ס״מ',0],[12,'12 ס״מ',60],[15,'15 ס״מ',140],[20,'20 ס״מ',300]];
+const SCRIPT=[['בית יוסף','אשכנזי'],['אר״י','חסידי'],['ספרדי','וועליש']];
+const LEVEL=[['כשר',180,'כתב ברור ותקין',3],['מהודר',320,'כתב נאה ומדויק',6],['מהודר מאוד',520,'כתב מובחר, סופר ותיק',10]];
+const CASE=[['עץ זית',140,'#8a6a3e','#b48d58'],['נירוסטה',95,'#9ea3a8','#d5d9dc'],['זכוכית',160,'#a9c6d6','#e8f2f7'],['בלי בית',0,'','']];
+const QTY=[1,3,5,8];
+const st={size:1,script:0,level:1,case:0,qty:0};
+const chs=(el,list,key,fn)=>{el.innerHTML=list.map((x,i)=>`<button type="button" class="ch ${fn?'big':''}" aria-pressed="${st[key]===i}">${fn?fn(x):x}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=[...el.children].indexOf(b);[...el.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===st[key]));upd()}};
+chs($('oSize'),SIZE.map(s=>s[1]),'size');
+chs($('oScript'),SCRIPT,'script',x=>`${x[0]}<small>${x[1]}</small>`);
+chs($('oLevel'),LEVEL,'level',x=>`${x[0]}<small>${x[2]}</small>`);
+chs($('oCase'),CASE,'case',x=>`${x[0]}<small>${x[1]?'+₪'+x[1]:'קלף בלבד'}</small>`);
+chs($('oQty'),QTY.map(q=>q===1?'מזוזה אחת':q+' מזוזות'),'qty');
+function preview(){
+  const cm=SIZE[st.size][0],h=cm*16,w=h*.92,x=110,y=40+(320-h)/2,c=CASE[st.case];
+  let s=`<defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc0"/><stop offset=".5" stop-color="#f6eedc"/><stop offset="1" stop-color="#dccdaa"/></linearGradient><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="${c[2]||'#000'}"/><stop offset=".55" stop-color="${c[3]||'#000'}"/><stop offset="1" stop-color="${c[2]||'#000'}"/></linearGradient></defs>`;
+  s+=`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" fill="url(#pg)" rx="2"/>`;
+  const rows=22,lh=h/(rows+3);for(let r=0;r<rows;r++){const yy=lh*(r+2),len=r===rows-1?.45:r===5||r===13?.6:1;let lx=w-10;const seg=[];while(lx>w-10-(w-20)*len){const ww=6+((r*7+lx)%17);seg.push(`<rect x="${(lx-ww).toFixed(1)}" y="${(yy-lh*.55).toFixed(1)}" width="${ww.toFixed(1)}" height="${(lh*.55).toFixed(1)}" rx="1"/>`);lx-=ww+3+((r+lx)%5)}s+=`<g fill="#15120e" opacity="${.75+st.level*.08}">${seg.join('')}</g>`}
+  s+=`</g>`;
+  if(c[2]){const cx=300,ch=Math.max(h*.9,160),cy=40+(320-ch)/2;s+=`<g transform="translate(${cx} ${cy})"><rect x="0" y="0" width="58" height="${ch}" rx="10" fill="url(#cg)"/><rect x="8" y="10" width="42" height="${ch-20}" rx="6" fill="none" stroke="rgba(255,255,255,.35)"/><text x="29" y="${ch/2+12}" text-anchor="middle" font-family="Frank Ruhl Libre" font-weight="900" font-size="34" fill="${st.case===2?'#22508f':'rgba(21,18,14,.55)'}">ש</text></g>`}
+  s+=`<g transform="translate(40 40)" fill="rgba(239,230,210,.6)" font-size="10" font-family="Assistant">${Array.from({length:21},(_,i)=>`<rect x="${i%5?6:0}" y="${i*16}" width="${i%5?8:14}" height="1"/>${i%5===0?`<text x="18" y="${i*16+4}">${i}</text>`:''}`).join('')}</g>`;
+  $('prev').innerHTML=s;$('rSize').textContent=`קלף ${cm} ס״מ · כתב ${SCRIPT[st.script][0]}`;$('rCase').textContent=c[2]?'בית מזוזה: '+c[0]:'בלי בית מזוזה';
+}
+function upd(){
+  const q=QTY[st.qty],unit=LEVEL[st.level][1]+SIZE[st.size][2]+CASE[st.case][1],disc=q>=8?.12:q>=5?.08:q>=3?.04:0,tot=Math.round(unit*q*(1-disc)/5)*5;
+  $('price').textContent='₪'+tot.toLocaleString('en-US');
+  $('meta').textContent=`${q===1?'מזוזה אחת':q+' מזוזות'} · ${SIZE[st.size][1]} · ${LEVEL[st.level][0]}${disc?` · הנחת כמות ${Math.round(disc*100)}%`:''}`;
+  const days=LEVEL[st.level][3]+Math.ceil(q/3);$('lead').innerHTML=`מוכן בעוד<br><b style="font-size:1.4rem">${days} ימי עבודה</b>`;
+  $('ok').textContent='';preview();
+}
+upd();
+$('order').onclick=()=>{$('ok').textContent='נוסף להזמנה. זה אב טיפוס, ולכן ההזמנה לא נשלחת באמת.'};
+
+/* ---------- home check ---------- */
+const DOORS=[[40,190,'כניסה',1],[200,60,'סלון',1],[330,60,'מטבח',1],[470,60,'חדר הורים',1],[560,210,'חדר ילדים',1],[470,330,'חדר עבודה',0],[330,330,'מרפסת',0],[200,330,'מחסן',0]];
+const houseSvg=$('houseSvg');
+houseSvg.innerHTML=`<rect x="20" y="20" width="600" height="380" fill="#f6f0e2" stroke="#15120e" stroke-width="5"/><path d="M180 20v140M320 20v140M450 20v140M180 260v140M320 260v140M450 260v140M450 200h170M20 160h600M20 260h600" stroke="#15120e" stroke-width="3" fill="none"/><g font-family="Assistant" font-size="15" fill="#776b58" text-anchor="middle"><text x="100" y="95">מבואה</text><text x="250" y="110">סלון</text><text x="385" y="110">מטבח</text><text x="535" y="110">חדר הורים</text><text x="535" y="240">חדר ילדים</text><text x="385" y="215">מסדרון</text><text x="535" y="340">חדר עבודה</text><text x="385" y="350">מרפסת</text><text x="250" y="350">מחסן</text><text x="100" y="340">רחצה</text></g>`+DOORS.map(([x,y,n,on],i)=>`<g class="door" role="button" tabindex="0" aria-pressed="${!!on}" aria-label="פתח ${n}" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-18" width="52" height="36" fill="transparent"/><rect class="d" x="-18" y="-6" width="36" height="12" rx="2" fill="#d8ccb0" stroke="#15120e" stroke-width="2"/><rect class="mz" x="12" y="-16" width="6" height="18" rx="2" fill="#15120e"/></g>`).join('');
+const cnt=()=>{const n=houseSvg.querySelectorAll('.door[aria-pressed=true]').length;$('mzN').textContent=n;$('mzTxt').textContent=`${n===1?'מזוזה אחת':'מזוזות'} לבדיקה · ₪45 למזוזה · סה״כ ₪${n*45}`};
+const tog=g=>{g.setAttribute('aria-pressed',g.getAttribute('aria-pressed')!=='true');cnt()};
+houseSvg.addEventListener('click',e=>{const g=e.target.closest('.door');if(g)tog(g)});
+houseSvg.addEventListener('keydown',e=>{const g=e.target.closest('.door');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(g)}});
+cnt();
+const d0=new Date();const slots=[];for(let k=1;slots.length<6;k++){const d=new Date(d0.getTime()+k*864e5);if(d.getDay()===6)continue;slots.push([d,d.getDay()===5?'09:00–11:00':k%2?'16:00–19:00':'09:00–12:00',k===2])}
+$('slots').innerHTML=slots.map(([d,t,full],i)=>`<button type="button" class="slot" aria-pressed="${i===0}" ${full?'disabled':''}>${d.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'numeric'})}<small>${full?'מלא':t}</small></button>`).join('');
+$('slots').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;[...$('slots').children].forEach(c=>c.setAttribute('aria-pressed',c===b))};
+$('chkForm').addEventListener('submit',e=>{e.preventDefault();const ph=$('ph').value.replace(/\D/g,'');$('chkOk').textContent=ph.length<9?'כדי לתאם צריך מספר טלפון מלא.':'האיסוף נקבע. זה אב טיפוס, ולכן לא יישלח שליח באמת.'});
+
+const at=Q.get('at');if(at){const el=$(at);if(el){document.documentElement.style.scrollBehavior='auto';requestAnimationFrame(()=>el.scrollIntoView())}}
+}
+</script>
+</body>
+</html>

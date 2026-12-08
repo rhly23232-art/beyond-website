@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>האלה 12 · פרויקט מגורים בהרי יהודה — פרויקט קונספט</title>
+<meta name="description" content="האלה 12 — אתר תדמית לפרויקט מגורים: חזית הבניין היא בורר הדירות, עם תוכניות, סינון, שכונה ומחשבון החזר. אב טיפוס (פרויקט קונספט) מאת BEYOND.">
+<meta name="theme-color" content="#1f3a32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a32'/%3E%3Cpath d='M18 50V22h28v28M18 32h28M18 41h28M32 22v28' stroke='%23d8c49a' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+/* VOICE: assured and precise, like a good architect walking you through the drawings
+   IDEA: the building's own elevation drawing is the way in — every window is an apartment you can open
+   PICTURE: a seven-storey limestone façade at dusk, lit windows, terebinth tree at its foot
+   COLOUR/TYPE: pine green, limestone, brass; Noto Serif Hebrew titles, Assistant text
+   LAYOUT: façade hero → picker with plans → neighbourhood → specification → payment estimate → meeting */
+@font-face{font-family:"Noto Serif Hebrew";src:url(../fonts/noto-serif-hebrew-hebrew-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Noto Serif Hebrew";src:url(../fonts/noto-serif-hebrew-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Assistant";src:url(../fonts/assistant-hebrew-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(../fonts/assistant-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--pine:#1f3a32;--pine2:#2c5045;--deep:#132621;--lime:#ebe6dc;--lime2:#f5f2ec;--stone:#d8ccb4;--ink:#16201d;--ink2:#46524e;--dim:#7a8580;--brass:#b08a4e;--brass2:#d8c49a;--line:rgba(22,32,29,.14);--free:#3f8f5b;--hold:#c98a2b;--sold:#9aa39f;
+--disp:"Noto Serif Hebrew","Frank Ruhl Libre",serif;--sans:"Assistant",Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,5vw,72px);--max:1320px}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--lime2);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:3px}
+.disp{font-family:var(--disp);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:3px;background:var(--brass);color:#fff;font-weight:700;transition:background .3s,transform .4s var(--ease)}
+.btn:hover{background:#9a7640;transform:translateY(-1px)}
+.btn.dk{background:var(--pine)}.btn.dk:hover{background:var(--pine2)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.concept-tag{position:fixed;bottom:14px;left:14px;z-index:90;font-size:.72rem;color:#fff;background:rgba(19,38,33,.85);padding:5px 11px;border-radius:99px}
+.embed .concept-tag{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:absolute;inset-inline:0;top:0;z-index:40;color:#f5f2ec}
+.nav-in{display:flex;align-items:center;gap:28px;height:78px;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.logo{display:flex;align-items:baseline;gap:10px;font-family:var(--disp);font-size:1.7rem;font-weight:600}
+.logo small{font-family:var(--sans);font-size:.8rem;font-weight:500;opacity:.7}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;margin-inline-start:auto;font-weight:600;font-size:.95rem}
+.nav .btn{min-height:42px;padding:0 18px;font-size:.92rem}
+@media(max-width:900px){.nav ul{display:none}.nav .btn{margin-inline-start:auto}.logo small{display:none}}
+</style>
+<header class="nav"><div class="nav-in"><a class="logo" href="#top">האלה 12 <small>מגורים על קו הרכס</small></a>
+<ul><li><a href="#pick">בחירת דירה</a></li><li><a href="#hood">השכונה</a></li><li><a href="#spec">מפרט</a></li><li><a href="#calc">מחשבון</a></li></ul><a class="btn" href="#meet">תיאום פגישה</a></div></header>
+
+<main id="top">
+<style>
+.hero{position:relative;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#203b44 0%,#46606a 38%,#c79a74 74%,#e8c49a 100%);overflow:hidden;color:#f5f2ec;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:end;gap:24px;padding:110px var(--pad) 0}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:32%;background:linear-gradient(0deg,#132621,transparent)}
+.htx{position:relative;z-index:2;align-self:center;padding-bottom:80px}
+.htx h1{margin:0 0 18px;font-size:clamp(46px,6.2vw,96px);text-wrap:balance}
+.htx p{margin:0 0 26px;max-width:40ch;font-size:1.1rem;opacity:.9}
+.hfacts{display:flex;gap:28px;margin:0 0 30px;padding:0;list-style:none}
+.hfacts b{display:block;font-family:var(--disp);font-size:2.2rem;font-weight:500;line-height:1}
+.hfacts span{font-size:.85rem;opacity:.75}
+.hbld{position:relative;z-index:1;align-self:end}
+.hbld svg{width:100%;height:auto;max-height:78vh}
+.hills{position:absolute;inset:auto 0 0 0;width:100%;height:40%;z-index:0}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:96px}.htx{padding-bottom:10px}.hfacts{gap:18px}.hfacts b{font-size:1.7rem}}
+</style>
+<section class="hero" aria-labelledby="h-t">
+  <svg class="hills" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220C200 150 380 200 560 160S900 90 1100 140 1450 120 1600 150V400H0Z" fill="#5c6f63" opacity=".55"/><path d="M0 290C260 230 420 280 700 240S1200 210 1600 250V400H0Z" fill="#2f4a40"/></svg>
+  <div class="htx">
+    <h1 class="disp" id="h-t">28 דירות. נוף אחד, מכל חלון.</h1>
+    <p>בניין אבן של שבע קומות בקצה השכונה, מול הרי יהודה. לחצו על חלון כדי לראות את הדירה שמאחוריו.</p>
+    <ul class="hfacts"><li><b>28</b><span>דירות</span></li><li><b>3–6</b><span>חדרים</span></li><li><b>2028</b><span>מסירה משוערת</span></li></ul>
+    <a class="btn" href="#pick">לבחירת דירה</a>
+  </div>
+  <div class="hbld"><svg id="heroB" viewBox="0 0 700 720" role="img" aria-label="חזית הבניין"></svg></div>
+</section>
+
+<style>
+.sec{padding:clamp(72px,10vw,130px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.sh h2{margin:0;font-size:clamp(40px,4.8vw,72px)}
+.sh p{margin:0;color:var(--ink2);max-width:46ch}
+@media(max-width:820px){.sh{grid-template-columns:1fr;gap:12px}}
+.pick{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.facade{position:sticky;top:20px;background:var(--lime);border-radius:6px;padding:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.facade svg{width:100%;height:auto}
+.apt{cursor:pointer}
+.apt rect.z{fill:transparent;transition:fill .25s}
+.apt:hover rect.z,.apt:focus rect.z{fill:rgba(176,138,78,.28)}
+.apt.sel rect.z{fill:rgba(176,138,78,.5)}
+.apt.off{opacity:.25}
+.legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:.85rem;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.flt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.flt .f{display:flex;flex-direction:column;gap:6px}
+.flt label,.flt .lb{font-weight:700;font-size:.9rem}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 14px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line);background:#fff;font-weight:600;font-size:.9rem}
+.seg button[aria-pressed=true]{background:var(--pine);color:#fff;box-shadow:none}
+input[type=range]{width:100%;accent-color:var(--brass);height:32px}
+.count{font-size:.9rem;color:var(--ink2);margin-bottom:14px}
+.card{background:#fff;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line),0 24px 40px -34px rgba(19,38,33,.55);overflow:hidden}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 0}
+.ch h3{margin:0;font-size:1.9rem}
+.ch .sub{color:var(--dim);font-size:.92rem}
+.st{font-size:.78rem;font-weight:800;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.st.free{background:rgba(63,143,91,.14);color:var(--free)}.st.hold{background:rgba(201,138,43,.15);color:var(--hold)}.st.sold{background:rgba(154,163,159,.2);color:#6c7672}
+.plan{padding:6px 22px}
+.plan svg{width:100%;height:auto}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.specs div{padding:12px 16px;border-inline-start:1px solid var(--line)}
+.specs div:first-child{border:0}
+.specs span{font-size:.78rem;color:var(--dim)}
+.specs b{display:block;font-size:1.05rem}
+.cfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:var(--lime);flex-wrap:wrap}
+.cfoot .pr{font-family:var(--disp);font-size:1.8rem;font-weight:500}
+.cfoot .pr small{font-family:var(--sans);font-size:.8rem;color:var(--dim);display:block;line-height:1}
+@media(max-width:960px){.pick{grid-template-columns:1fr}.facade{position:relative;top:0}}
+@media(max-width:520px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div:nth-child(3){border:0}.flt{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="pick" aria-labelledby="p-t">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="disp" id="p-t">בחרו חלון</h2></div><p>סננו לפי חדרים, מחיר וכיוון. הדירות שמתאימות נשארות מוארות על החזית, ולחיצה פותחת את התוכנית.</p></div>
+    <div class="pick">
+      <div class="facade"><svg id="fac" viewBox="0 0 700 720" role="group" aria-label="חזית הבניין: בחירת דירה"></svg><div class="legend"><span><i style="background:var(--free)"></i>פנויה</span><span><i style="background:var(--hold)"></i>בתהליך</span><span><i style="background:var(--sold)"></i>נמכרה</span></div></div>
+      <div>
+        <div class="flt">
+          <div class="f"><span class="lb">חדרים</span><div class="seg" id="fRooms"></div></div>
+          <div class="f"><span class="lb">נוף</span><div class="seg" id="fView"></div></div>
+          <div class="f" style="grid-column:1/-1"><label for="fPrice">מחיר עד <span id="fPriceV"></span></label><input type="range" id="fPrice" min="2200000" max="5200000" step="100000" value="5200000"></div>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <article class="card" id="card" aria-live="polite"></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hood{background:var(--pine);color:#f5f2ec}
+.hood .sh p{color:rgba(245,242,236,.75)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hmap{border-radius:6px;overflow:hidden;background:var(--deep)}
+.hmap svg{width:100%;height:auto}
+.places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.places li button{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:6px;background:rgba(245,242,236,.06);text-align:start;transition:background .3s}
+.places li button:hover,.places li button[aria-pressed=true]{background:rgba(216,196,154,.18)}
+.places .ic{width:40px;height:40px;border-radius:50%;background:var(--brass2);color:var(--deep);display:grid;place-items:center;font-weight:800}
+.places b{display:block}
+.places small{opacity:.7}
+.places .m{font-family:var(--disp);font-size:1.4rem}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.places{grid-template-columns:1fr}}
+</style>
+<section class="sec hood" id="hood" aria-labelledby="hd-t">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="disp" id="hd-t">הכול בהליכה</h2></div><p>המעגלים במפה הם חמש ועשר דקות הליכה מהבניין. לחצו על מקום כדי לראות את הדרך אליו.</p></div>
+    <div class="hgrid"><div class="hmap"><svg id="hmap" viewBox="0 0 640 480" role="img" aria-label="מפת השכונה"></svg></div><ul class="places" id="places"></ul></div>
+  </div>
+</section>
+
+<style>
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.spec article{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.spec article:not(:nth-child(3n+1)){padding-inline-start:24px;border-inline-start:1px solid var(--line)}
+.spec svg{width:46px;height:46px;margin-bottom:12px}
+.spec h3{margin:0 0 6px;font-family:var(--disp);font-weight:600;font-size:1.25rem}
+.spec p{margin:0;color:var(--ink2);font-size:.96rem}
+@media(max-width:900px){.spec{grid-template-columns:1fr 1fr}.spec article:not(:nth-child(3n+1)){padding-inline-start:0;border:0;border-bottom:1px solid var(--line)}.spec article{padding-inline-end:16px}}
+@media(max-width:520px){.spec{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="spec" aria-labelledby="s-t">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="disp" id="s-t">מה יש בכל דירה</h2></div><p>המפרט נכתב לבית של משפחה גדולה: מקום לשולחן ארוך, למרפסת שפותחים אליה את הבית, ולשבת.</p></div>
+    <div class="spec" id="specList"></div>
+  </div>
+</section>
+
+<style>
+.calc{background:var(--lime)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cin{display:flex;flex-direction:column;gap:22px}
+.cin label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+.cin label span{font-family:var(--disp);font-weight:500}
+.res{background:var(--pine);color:#f5f2ec;border-radius:6px;padding:clamp(24px,3vw,40px)}
+.res .big{font-family:var(--disp);font-size:clamp(48px,6vw,84px);line-height:1;margin:6px 0 18px}
+.res dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;border-top:1px solid rgba(245,242,236,.2);padding-top:16px}
+.res dt{font-size:.8rem;opacity:.7}.res dd{margin:2px 0 0;font-weight:700}
+.res .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:18px 0 8px}
+.res .bar i{display:block;height:100%;transition:width .5s var(--ease)}
+.res .note{font-size:.82rem;opacity:.7;margin:14px 0 0}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec calc" id="calc" aria-labelledby="c-t">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="disp" id="c-t">כמה זה בחודש?</h2></div><p>הזיזו את הסליידרים וראו הערכה של ההחזר החודשי. זה חישוב משוער בלבד, לא ייעוץ פיננסי. כדאי לבדוק מול יועץ משכנתאות.</p></div>
+    <div class="cgrid">
+      <div class="cin">
+        <div><label for="cP">מחיר הדירה <span id="cPv"></span></label><input type="range" id="cP" min="2200000" max="5200000" step="50000" value="3150000"></div>
+        <div><label for="cE">הון עצמי <span id="cEv"></span></label><input type="range" id="cE" min="25" max="70" step="1" value="35"></div>
+        <div><label for="cY">תקופה <span id="cYv"></span></label><input type="range" id="cY" min="10" max="30" step="1" value="25"></div>
+        <div><label for="cR">ריבית שנתית משוערת <span id="cRv"></span></label><input type="range" id="cR" min="2.5" max="6.5" step="0.1" value="4.6"></div>
+      </div>
+      <div class="res" aria-live="polite"><span>החזר חודשי משוער</span><div class="big" id="cOut"></div><div class="bar"><i id="bE" style="background:#d8c49a"></i><i id="bL" style="background:#5f8c7c"></i></div><dl id="cDl"></dl><p class="note">לפי החזר שווה (שפיצר) וריבית קבועה לכל התקופה. ההערכה לא כוללת הצמדה, עמלות ומסלולים משולבים.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.meet{background:var(--deep);color:#f5f2ec}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.meet h2{margin:0 0 14px;font-size:clamp(42px,5vw,76px)}
+.meet p{opacity:.8;max-width:42ch}
+.mform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mform .full{grid-column:1/-1}
+.mform label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.mform input,.mform select{width:100%;min-height:50px;border-radius:3px;border:1px solid rgba(245,242,236,.25);background:rgba(245,242,236,.06);color:#f5f2ec;padding:0 14px;font:inherit;font-size:16px}
+.mform select option{color:#16201d}
+.mform .ok{grid-column:1/-1;margin:0;min-height:1.3em;font-weight:700;color:var(--brass2)}
+footer{background:#0d1a17;color:rgba(245,242,236,.6);font-size:.85rem;padding:24px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:860px){.mgrid,.mform{grid-template-columns:1fr}}
+</style>
+<section class="sec meet" id="meet" aria-labelledby="m-t">
+  <div class="wrap mgrid">
+    <div><h2 class="disp" id="m-t">נפגשים מול הדגם</h2><p>משרד המכירות פתוח בימים א׳–ה׳. אפשר להביא את כל המשפחה: יש דגם של הבניין, ומהמרפסת שלו רואים את אותו הנוף.</p><p id="selNote" style="color:var(--brass2);font-weight:700"></p></div>
+    <form class="mform" id="mform" novalidate>
+      <div><label for="mn">שם</label><input id="mn" autocomplete="name"></div>
+      <div><label for="mp">טלפון</label><input id="mp" type="tel" inputmode="tel" dir="ltr" autocomplete="tel"></div>
+      <div class="full"><label for="md">מתי נוח לכם?</label><select id="md"><option>בוקר, 09:00–12:00</option><option>צהריים, 12:00–15:00</option><option>ערב, 17:00–20:00</option></select></div>
+      <button class="btn full" type="submit">תיאום פגישה</button><p class="ok" id="mok" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>האלה 12 · פרויקט מגורים</span><span>אב טיפוס לאתר תדמית מאת BEYOND · פרויקט קונספט. המחירים והתוכניות לדוגמה.</span></div></footer>
+<span class="concept-tag">פרויקט קונספט · BEYOND</span>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),EMBED=Q.has('embed');
+if(EMBED)document.documentElement.classList.add('embed');
+const $=id=>document.getElementById(id);
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)%1e6/1e6));
+const M=v=>'₪'+(v/1e6).toFixed(2).replace(/0$/,'')+' מ׳';
+const N=v=>'₪'+Math.round(v).toLocaleString('en-US');
+
+/* ---------- apartments ---------- */
+const DIRS=[['מזרח','הרים'],['דרום־מזרח','הרים'],['דרום־מערב','עיר'],['מערב','עיר']];
+const APTS=[];
+(function(){const r=rnd(12);for(let f=1;f<=7;f++){const cnt=f===7?2:4;for(let p=0;p<cnt;p++){const rooms=f===7?6:[4,3,5,4][p]+(f>=5&&p===2?0:0);const area=f===7?[188,176][p]:{3:86,4:108,5:131}[rooms]+Math.round(r()*6);const view=f===7?(p?'עיר':'הרים'):DIRS[p][1];const dir=f===7?(p?'מערב':'מזרח'):DIRS[p][0];
+  const price=Math.round((area*(21500+f*650)+(view==='הרים'?160000:0)+(f===7?600000:0))/10000)*10000;
+  const s=r(),status=s<.42?'sold':s<.55?'hold':'free';
+  APTS.push({id:`${f}${'אבגד'[p]}`,f,p,cnt,rooms,area,balc:f===7?42:rooms>=5?16:12,view,dir,price,status})}}})();
+let sel=APTS.filter(a=>a.status==='free'&&a.rooms===4).sort((x,y)=>Math.abs(x.f-5)-Math.abs(y.f-5))[0]||APTS[0];
+const flt={rooms:0,view:0,max:5200000};
+
+function facade(svg,interactive){
+  const W=700,top=60,fh=78,bx=110,bw=480;let g=`<defs><linearGradient id="st${interactive?1:0}" x1="0" x2="1"><stop offset="0" stop-color="#cdbf9f"/><stop offset=".5" stop-color="#e3d8bf"/><stop offset="1" stop-color="#c6b796"/></linearGradient><pattern id="bl${interactive?1:0}" width="40" height="13" patternUnits="userSpaceOnUse"><rect width="40" height="13" fill="url(#st${interactive?1:0})"/><path d="M0 12.5h40M20 0v13" stroke="#b3a27f" stroke-width=".8" opacity=".55"/></pattern></defs>`;
+  g+=`<rect x="${bx}" y="${top}" width="${bw}" height="${fh*7+70}" fill="url(#bl${interactive?1:0})"/><rect x="${bx-14}" y="${top-14}" width="${bw+28}" height="14" fill="#a89878"/>`;
+  g+=`<rect x="${bx+60}" y="${top-60}" width="${bw-120}" height="46" fill="url(#bl${interactive?1:0})"/><rect x="${bx+50}" y="${top-66}" width="${bw-100}" height="8" fill="#a89878"/>`;
+  const r=rnd(5);
+  APTS.forEach(a=>{const fy=top+(7-a.f)*fh,cw=bw/a.cnt,cx=bx+a.p*cw;let w='';
+    const n=a.cnt===2?3:2;for(let k=0;k<n;k++){const ww=a.cnt===2?52:44,gap=(cw-n*ww)/(n+1),x=cx+gap+(ww+gap)*k,lit=interactive?(a.status!=='sold'||r()<.3):r()<.62;w+=`<rect x="${x}" y="${fy+12}" width="${ww}" height="${fh-30}" fill="${lit?'#f4c77a':'#2b3a3a'}" opacity="${lit?.95:.85}"/><rect x="${x}" y="${fy+12}" width="${ww}" height="${fh-30}" fill="none" stroke="#5b5140" stroke-width="2"/><path d="M${x+ww/2} ${fy+12}v${fh-30}" stroke="#5b5140" stroke-width="1.5"/>`}
+    w+=`<path d="M${cx+6} ${fy+fh-14}h${cw-12}" stroke="#3a3328" stroke-width="3"/>${Array.from({length:Math.floor((cw-12)/10)},(_,k)=>`<path d="M${cx+10+k*10} ${fy+fh-14}v-12" stroke="#3a3328" stroke-width="1.2"/>`).join('')}<path d="M${cx+6} ${fy+fh-26}h${cw-12}" stroke="#3a3328" stroke-width="2"/>`;
+    if(interactive){const c={free:'var(--free)',hold:'var(--hold)',sold:'var(--sold)'}[a.status];g+=`<g class="apt" tabindex="0" role="button" data-id="${a.id}" aria-label="דירה ${a.id}, ${a.rooms} חדרים, קומה ${a.f}"><rect class="z" x="${cx+2}" y="${fy+2}" width="${cw-4}" height="${fh-4}"/>${w}<circle cx="${cx+cw-14}" cy="${fy+14}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/></g>`}else g+=w;
+    if(a.p===0)g+=`<path d="M${bx} ${fy+fh}h${bw}" stroke="#a89878" stroke-width="3"/>`});
+  const gy=top+7*fh;g+=`<rect x="${bx}" y="${gy}" width="${bw}" height="70" fill="#9f9073"/><rect x="${bx+bw/2-50}" y="${gy+10}" width="100" height="60" fill="#2b3a3a"/><rect x="${bx+bw/2-50}" y="${gy+10}" width="100" height="60" fill="#f4c77a" opacity=".5"/><text x="${bx+bw/2}" y="${gy+5}" text-anchor="middle" font-family="Noto Serif Hebrew" font-size="14" fill="#3a3328" dy="-2">האלה 12</text>`;
+  g+=`<g transform="translate(${bx-70} ${gy+70})"><path d="M0 0c-4-40 2-80 6-110" stroke="#3a2a20" stroke-width="9" fill="none"/>${[[-30,-120,52],[18,-140,48],[-4,-170,44],[40,-110,36],[-50,-90,34]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3d5a3a"/><circle cx="${x-8}" cy="${y-10}" r="${r*.5}" fill="#5c7a4c" opacity=".6"/>`).join('')}</g>`;
+  g+=`<rect x="0" y="${gy+70}" width="${W}" height="10" fill="#2f4a40"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${gy+80}`);svg.innerHTML=g;
+}
+facade($('heroB'),false);facade($('fac'),true);
+
+/* ---------- plans ---------- */
+const PLANS={
+ 3:[['סלון ומטבח',0,0,60,58],['חדר שינה',60,0,40,40],['ממ״ד',60,40,40,30],['רחצה',60,70,40,30],['כניסה',0,58,30,42],['חדר',30,58,30,42]],
+ 4:[['סלון',0,0,55,55],['מטבח',0,55,30,45],['פינת אוכל',30,55,25,45],['חדר הורים',55,0,45,38],['ממ״ד',55,38,22,30],['רחצה',77,38,23,30],['חדר',55,68,45,32]],
+ 5:[['סלון',0,0,48,52],['מטבח',0,52,28,48],['פינת אוכל',28,52,22,48],['חדר הורים',48,0,32,40],['ממ״ד',80,0,20,40],['חדר',50,40,25,30],['חדר',75,40,25,30],['רחצה',50,70,22,30],['חדר',72,70,28,30]],
+ 6:[['סלון',0,0,44,50],['מטבח',0,50,26,30],['פינת אוכל',26,50,18,30],['חדר עבודה',0,80,24,20],['כניסה',24,80,20,20],['סוויטת הורים',44,0,30,42],['ממ״ד',74,0,26,30],['רחצה',74,30,26,20],['חדר',44,42,30,30],['חדר',44,72,30,28],['חדר',74,50,26,50]]};
+function plan(a){const P=PLANS[a.rooms],W=600,H=330,ml=30,mt=14,sx=(W-ml*2)/100,sy=(H-mt*2-46)/100;let g=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  g+=`<rect x="${ml}" y="${mt+(H-mt*2-46)}" width="${W-ml*2}" height="40" fill="#eef2ea" stroke="#16201d" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W/2}" y="${mt+(H-mt*2-46)+25}" text-anchor="middle" font-size="13" fill="#46524e" font-family="Assistant">מרפסת ${a.balc} מ״ר · פונה ל${a.dir}</text>`;
+  P.forEach(([n,x,y,w,h])=>{const X=ml+(100-x-w)*sx,Y=mt+y*sy;g+=`<rect x="${X}" y="${Y}" width="${w*sx}" height="${h*sy}" fill="${n==='ממ״ד'?'#e8ece9':n.includes('סלון')?'#f5f0e6':'#fbfaf7'}" stroke="#16201d" stroke-width="2.5"/><text x="${X+w*sx/2}" y="${Y+h*sy/2+5}" text-anchor="middle" font-size="${w*sx<70?11:13}" font-weight="700" fill="#16201d" font-family="Assistant">${n}</text>`});
+  g+=`<g transform="translate(${W-24} 26)"><circle r="14" fill="none" stroke="#b08a4e" stroke-width="1.5"/><path d="M0 -11 4 2h-8z" fill="#b08a4e"/><text y="-17" text-anchor="middle" font-size="10" fill="#b08a4e" font-family="Assistant">צ</text></g>`;
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="תוכנית דירה ${a.rooms} חדרים">${g}</svg>`}
+const STL={free:['free','פנויה'],hold:['hold','בתהליך רכישה'],sold:['sold','נמכרה']};
+function card(){const a=sel;$('card').innerHTML=`<div class="ch"><div><h3 class="disp">דירה ${a.id} · ${a.rooms===6?'פנטהאוז':a.rooms+' חדרים'}</h3><div class="sub">קומה ${a.f} מתוך 7 · נוף ל${a.view}</div></div><span class="st ${STL[a.status][0]}">${STL[a.status][1]}</span></div><div class="plan">${plan(a)}</div><div class="specs"><div><span>שטח</span><b>${a.area} מ״ר</b></div><div><span>מרפסת</span><b>${a.balc} מ״ר</b></div><div><span>כיוון</span><b>${a.dir}</b></div><div><span>חניה</span><b>${a.rooms>=5?'2 + מחסן':'1 + מחסן'}</b></div></div><div class="cfoot"><div class="pr"><small>${a.status==='sold'?'נמכרה':'מחיר'}</small>${a.status==='sold'?'—':M(a.price)}</div>${a.status==='sold'?'<a class="btn ghost" href="#pick" id="sim">הצג דירה דומה</a>':'<a class="btn" href="#meet" id="want">אני רוצה לשמוע עליה</a>'}</div>`;
+  document.querySelectorAll('#fac .apt').forEach(g=>g.classList.toggle('sel',g.dataset.id===a.id));
+  const s=$('sim');if(s)s.onclick=e=>{e.preventDefault();const m=APTS.filter(x=>x.status!=='sold'&&x.rooms===a.rooms).sort((x,y)=>Math.abs(x.f-a.f)-Math.abs(y.f-a.f))[0];if(m){sel=m;card()}};
+  const w=$('want');if(w)w.onclick=()=>{$('selNote').textContent=`נרשמה התעניינות בדירה ${a.id}. נראה לכם אותה בפגישה.`};$('cP').value=a.price;calc()}
+const RO=[['הכול',0],['3',3],['4',4],['5',5],['פנטהאוז',6]],VO=[['הכול',0],['הרים','הרים'],['עיר','עיר']];
+$('fRooms').innerHTML=RO.map(([t],i)=>`<button type="button" aria-pressed="${i===0}">${t}</button>`).join('');
+$('fView').innerHTML=VO.map(([t],i)=>`<button type="button" aria-pressed="${i===0}">${t}</button>`).join('');
+const segClick=(el,arr,key)=>el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...el.children].indexOf(b);flt[key]=arr[i][1];[...el.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));apply()};
+segClick($('fRooms'),RO,'rooms');segClick($('fView'),VO,'view');
+$('fPrice').oninput=e=>{flt.max=+e.target.value;apply()};
+function apply(){$('fPriceV').textContent=M(flt.max);let n=0;APTS.forEach(a=>{const ok=(!flt.rooms||a.rooms===flt.rooms)&&(!flt.view||a.view===flt.view)&&a.price<=flt.max;const g=document.querySelector(`#fac .apt[data-id="${a.id}"]`);g.classList.toggle('off',!ok);if(ok&&a.status!=='sold')n++});$('count').textContent=n?`${n} דירות פנויות מתאימות לחיפוש`:'אין דירה פנויה שמתאימה. נסו להרחיב את החיפוש.'}
+$('fac').addEventListener('click',e=>{const g=e.target.closest('.apt');if(g){sel=APTS.find(a=>a.id===g.dataset.id);card()}});
+$('fac').addEventListener('keydown',e=>{const g=e.target.closest('.apt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=APTS.find(a=>a.id===g.dataset.id);card()}});
+
+/* ---------- neighbourhood ---------- */
+const PLC=[['בית כנסת','2 דק׳',[360,180],'ב'],['גן ילדים','3 דק׳',[250,290],'ג'],['תלמוד תורה','6 דק׳',[150,150],'ת'],['מכולת','2 דק׳',[400,300],'מ'],['תחנת אוטובוס','1 דק׳',[300,200],'א'],['פארק השכונה','5 דק׳',[460,120],'פ'],['מרפאה','7 דק׳',[520,350],'ר'],['מרכז מסחרי','9 דק׳',[110,380],'ס']];
+const C=[320,240];let pi=0;
+function hmap(){let g=`<rect width="640" height="480" fill="#132621"/>`;for(let k=0;k<9;k++)g+=`<path d="M${-40+k*80} 0L${40+k*80} 480" stroke="#1d3730" stroke-width="10"/>`;for(let k=0;k<7;k++)g+=`<path d="M0 ${k*80+20}L640 ${k*80-20}" stroke="#1d3730" stroke-width="10"/>`;
+  g+=`<circle cx="${C[0]}" cy="${C[1]}" r="210" fill="none" stroke="#d8c49a" stroke-opacity=".35" stroke-dasharray="4 6"/><circle cx="${C[0]}" cy="${C[1]}" r="110" fill="rgba(216,196,154,.06)" stroke="#d8c49a" stroke-opacity=".6" stroke-dasharray="4 6"/><text x="${C[0]}" y="${C[1]-116}" text-anchor="middle" fill="#d8c49a" font-size="12" font-family="Assistant">5 דק׳</text><text x="${C[0]}" y="${C[1]-216}" text-anchor="middle" fill="#d8c49a" font-size="12" font-family="Assistant" opacity=".8">10 דק׳</text>`;
+  const t=PLC[pi][2];g+=`<path d="M${C[0]} ${C[1]}L${C[0]} ${t[1]}L${t[0]} ${t[1]}" stroke="#f4c77a" stroke-width="4" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+  PLC.forEach(([n,,[x,y],l],i)=>{g+=`<g transform="translate(${x} ${y})"><circle r="${i===pi?17:13}" fill="${i===pi?'#f4c77a':'#d8c49a'}"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#132621" font-family="Assistant">${l}</text></g>`});
+  g+=`<g transform="translate(${C[0]} ${C[1]})"><rect x="-16" y="-16" width="32" height="32" rx="4" fill="#b08a4e"/><path d="M-8 8V-6h16V8" stroke="#fff" stroke-width="2.5" fill="none"/></g>`;$('hmap').innerHTML=g;
+  $('places').innerHTML=PLC.map(([n,m,,l],i)=>`<li><button type="button" aria-pressed="${i===pi}"><span class="ic">${l}</span><span><b>${n}</b><small>הליכה</small></span><span class="m">${m}</span></button></li>`).join('')}
+$('places').onclick=e=>{const b=e.target.closest('button');if(!b)return;pi=[...$('places').querySelectorAll('button')].indexOf(b);hmap()};
+hmap();
+
+/* ---------- spec ---------- */
+const SP=[['מעלית שבת','שתי מעליות, אחת מהן עם מצב שבת קבוע.','<rect x="10" y="6" width="26" height="36" rx="3" fill="none" stroke="#1f3a32" stroke-width="2.5"/><path d="M23 6v36M17 18l-3 4h6zM29 26l3-4h-6z" stroke="#1f3a32" stroke-width="2" fill="#b08a4e"/>'],
+ ['מרפסת סוכה','מרפסת פתוחה לשמיים בכל דירה, בלי מרפסת מעליה.','<path d="M6 40h34M10 40V16M36 40V16M6 16h34" stroke="#1f3a32" stroke-width="2.5" fill="none"/><path d="M6 12h34" stroke="#b08a4e" stroke-width="3" stroke-dasharray="3 3"/>'],
+ ['מטבח לשני כיורים','הכנה לשני כיורים ושני משטחי עבודה נפרדים.','<rect x="6" y="18" width="34" height="20" fill="none" stroke="#1f3a32" stroke-width="2.5"/><path d="M12 24h8M26 24h8" stroke="#b08a4e" stroke-width="3"/><path d="M16 18v-8h4M30 18v-8h4" stroke="#1f3a32" stroke-width="2" fill="none"/>'],
+ ['ממ״ד בכל דירה','משמש גם כחדר שינה או חדר עבודה, עם חלון לנוף.','<rect x="8" y="8" width="30" height="30" fill="none" stroke="#1f3a32" stroke-width="4"/><rect x="16" y="16" width="14" height="10" fill="#b08a4e"/>'],
+ ['חניה ומחסן','לכל דירה חניה ומחסן. לדירות הגדולות שתי חניות.','<rect x="8" y="10" width="30" height="28" rx="3" fill="none" stroke="#1f3a32" stroke-width="2.5"/><path d="M18 32V18h7a5 5 0 0 1 0 10h-7" stroke="#b08a4e" stroke-width="3" fill="none"/>'],
+ ['חזית אבן','חיפוי אבן טבעית ובידוד תרמי, כדי שהבית יהיה נעים בחורף ובקיץ.','<path d="M6 12h34M6 22h34M6 32h34M16 12v10M30 12v10M22 22v10M12 32v8M34 32v8" stroke="#1f3a32" stroke-width="2.5" fill="none"/>']];
+$('specList').innerHTML=SP.map(([h,p,ic])=>`<article><svg viewBox="0 0 46 46" aria-hidden="true">${ic}</svg><h3>${h}</h3><p>${p}</p></article>`).join('');
+
+/* ---------- calc ---------- */
+function calc(){const P=+$('cP').value,e=+$('cE').value/100,y=+$('cY').value,r=+$('cR').value/100/12,L=P*(1-e),n=y*12,m=r?L*r/(1-Math.pow(1+r,-n)):L/n,tot=m*n;
+  $('cPv').textContent=M(P);$('cEv').textContent=Math.round(e*100)+'% · '+N(P*e);$('cYv').textContent=y+' שנים';$('cRv').textContent=(r*1200).toFixed(1)+'%';
+  $('cOut').textContent=N(m);$('bE').style.width=e*100+'%';$('bL').style.width=(1-e)*100+'%';
+  $('cDl').innerHTML=[['גובה המשכנתא',N(L)],['סך ההחזר לאורך התקופה',N(tot)],['מתוכו ריבית',N(tot-L)],['הכנסה מומלצת למשק הבית',N(m/0.33)+' לפחות']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+['cP','cE','cY','cR'].forEach(i=>$(i).oninput=calc);
+card();apply();calc();
+$('mform').addEventListener('submit',e=>{e.preventDefault();const ok=$('mn').value.trim()&&$('mp').value.replace(/\D/g,'').length>=9;$('mok').textContent=ok?'נקבעה פגישה. זה אב טיפוס, ולכן לא יחזרו אליכם באמת.':'כדי לתאם צריך שם ומספר טלפון מלא.'});
+
+const at=Q.get('at');if(at){const el=$(at);if(el){document.documentElement.style.scrollBehavior='auto';requestAnimationFrame(()=>el.scrollIntoView())}}
+}
+</script>
+</body>
+</html>

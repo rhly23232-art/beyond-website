@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תזרים · מנהל כספים חכם לעסק קטן — פרויקט קונספט</title>
+<meta name="description" content="תזרים — מערכת AI לעסקים קטנים: קריאת חשבוניות, תחזית תזרים עם תרחישים ועוזר שעונה עם מקור. אב טיפוס (פרויקט קונספט) מאת BEYOND.">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111418'/%3E%3Cpath d='M12 42c10 0 12-20 22-20s10 12 18 12' stroke='%23ffe14d' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* VOICE: calm, exact, a good accountant who explains — never a casino of numbers
+   IDEA: a ledger page and a highlighter: whatever the AI read or decided is marked in yellow, so a person can check it
+   PICTURE: the 90-day cash-flow line with its uncertainty band, and a real invoice being read field by field
+   COLOUR/TYPE: paper white, ink, deep teal for money in, coral for money out, highlighter yellow only for AI; IBM Plex Sans Hebrew + Plex Mono for figures
+   LAYOUT: app shell — side rail, top bar, one working view at a time */
+@font-face{font-family:"IBM Plex Sans Hebrew";src:url(../fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"IBM Plex Sans Hebrew";src:url(../fonts/ibm-plex-sans-hebrew-hebrew-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"IBM Plex Sans Hebrew";src:url(../fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"IBM Plex Sans Hebrew";src:url(../fonts/ibm-plex-sans-hebrew-hebrew-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"IBM Plex Sans Hebrew";src:url(../fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"IBM Plex Sans Hebrew";src:url(../fonts/ibm-plex-sans-hebrew-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Plex Mono";src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--bg:#f4f2ec;--paper:#fbfaf6;--card:#ffffff;--ink:#111418;--ink2:#3a3f47;--dim:#6b7079;--line:#e4e1d8;--line2:#d5d1c5;--teal:#0f6b62;--teal2:#d7ece8;--coral:#d8452f;--coral2:#fbe3dd;--hl:#ffe14d;--hl2:rgba(255,225,77,.42);--hlink:#7a5c00;
+--sans:"IBM Plex Sans Hebrew",Arial,sans-serif;--mono:"Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1);--r:14px}
+[data-theme=dark]{--bg:#0e1013;--paper:#14171b;--card:#1a1e23;--ink:#eef0f2;--ink2:#c3c8cf;--dim:#8a919b;--line:#262b32;--line2:#333a43;--teal:#4cc3b4;--teal2:rgba(76,195,180,.14);--coral:#ff7a63;--coral2:rgba(255,122,99,.14);--hl2:rgba(255,225,77,.22);--hlink:#ffe14d}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.pos{color:var(--teal)}.neg{color:var(--coral)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.mark{background:linear-gradient(transparent 12%,var(--hl2) 12%,var(--hl2) 88%,transparent 88%);padding:0 3px;border-radius:2px}
+.ai-dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--hl);box-shadow:0 0 0 2px var(--hl2);flex:none}
+.concept-tag{position:fixed;bottom:12px;left:12px;z-index:90;font-size:.72rem;color:#fff;background:rgba(17,20,24,.78);backdrop-filter:blur(8px);padding:5px 11px;border-radius:99px}
+.embed .concept-tag{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);height:100vh;height:100dvh}
+.rail{background:var(--paper);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:700;font-size:1.2rem}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font-weight:400;font-size:.72rem;color:var(--dim);line-height:1.2}
+.nav-b{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:10px;color:var(--ink2);font-weight:500;text-align:start;width:100%}
+.nav-b svg{width:19px;height:19px;flex:none}
+.nav-b:hover{background:var(--bg)}
+.nav-b[aria-current=page]{background:var(--ink);color:var(--paper)}
+.nav-b .cnt{margin-inline-start:auto;font-family:var(--mono);font-size:.75rem;background:var(--hl);color:#3a2d00;border-radius:99px;padding:0 7px}
+.rail .sep{height:1px;background:var(--line);margin:12px 6px}
+.bank{margin-top:auto;padding:12px;border-radius:12px;background:var(--bg);font-size:.8rem;color:var(--dim)}
+.bank b{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;font-size:.86rem}
+.bank b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px var(--teal2)}
+.main{display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;gap:16px;height:64px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--paper)}
+.top h1{margin:0;font-size:1.15rem;font-weight:600}
+.top .crumb{color:var(--dim);font-size:.85rem}
+.search{margin-inline-start:auto;display:flex;align-items:center;gap:8px;height:40px;width:min(340px,32vw);padding:0 12px;border-radius:10px;background:var(--bg);color:var(--dim);font-size:.88rem}
+.search svg{width:16px;height:16px}
+.search kbd{margin-inline-start:auto;font-family:var(--mono);font-size:.72rem;border:1px solid var(--line2);border-radius:5px;padding:0 5px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:600;font-size:.85rem}
+.view{flex:1;overflow:auto;padding:22px 24px 40px}
+.view[hidden]{display:none}
+.tabbar{display:none}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}.rail{display:none}
+  .top{padding:0 16px;height:56px}.top .crumb,.search{display:none}.top h1{flex:1}
+  .view{padding:14px 14px 88px}
+  .tabbar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:60;background:var(--paper);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;padding:6px 0;border-radius:10px;color:var(--dim)}
+  .tabbar button svg{width:20px;height:20px}
+  .tabbar button[aria-current=page]{color:var(--ink);background:var(--bg)}
+}
+</style>
+<div class="app">
+  <nav class="rail" aria-label="ניווט ראשי">
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="currentColor"/><path d="M12 42c10 0 12-20 22-20s10 12 18 12" stroke="#ffe14d" stroke-width="6" fill="none" stroke-linecap="round"/></svg><div>תזרים<small>סטודיו כרמל · רהיטים בהזמנה</small></div></div>
+    <div id="railNav"></div>
+    <div class="sep"></div>
+    <div class="bank"><b>בנק מסונכרן</b><span id="sync">עודכן לפני 4 דקות · 2 חשבונות</span></div>
+  </nav>
+  <div class="main">
+    <header class="top"><h1 id="vTitle">סקירה</h1><span class="crumb" id="today"></span>
+      <div class="search" role="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>חיפוש ספק, סכום או מסמך</span><kbd>⌘K</kbd></div>
+      <div class="av" aria-label="משתמש: דנה כרמל">דכ</div>
+    </header>
+
+<style>
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.kpi .lbl{font-size:.82rem;color:var(--dim);display:flex;align-items:center;gap:8px}
+.kpi .val{font-size:1.7rem;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}
+.kpi .sub{font-size:.8rem;color:var(--dim)}
+.kpi .sub .num{font-size:.78rem}
+.row2{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);margin-top:16px}
+.ch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:6px}
+.ch-head h2{margin:0;font-size:1.05rem;font-weight:600}
+.ch-head .legend{display:flex;gap:14px;font-size:.78rem;color:var(--dim);margin-inline-start:auto}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.callout{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--hl2);font-size:.9rem}
+.callout b{font-weight:600}
+.callout .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{min-height:34px;padding:0 12px;border-radius:99px;background:var(--card);border:1px solid var(--line2);font-size:.82rem;font-weight:500}
+.pill:hover{border-color:var(--ink)}
+.pill.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ins h2{margin:0 0 12px;font-size:1.05rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.ins ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ins li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px;border-radius:12px;background:var(--bg)}
+.ins li .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.85rem;font-weight:700}
+.ins li p{margin:0;font-size:.88rem;color:var(--ink2)}
+.ins li b{display:block;color:var(--ink);font-weight:600;font-size:.9rem;margin-bottom:2px}
+.ins li .why{font-size:.76rem;color:var(--hlink);margin-top:4px;display:flex;gap:6px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{font-weight:500;color:var(--dim);font-size:.78rem;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:end}
+tr:last-child td{border-bottom:0}
+.cat{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;background:var(--bg);font-size:.78rem}
+.cat.ai{background:var(--hl2)}
+.conf{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.tx-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.tx-head h2{margin:0;font-size:1.05rem;font-weight:600}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
+@media(max-width:600px){.kpi .val{font-size:1.35rem}.fig{height:230px}.hide-s{display:none}}
+</style>
+    <section class="view" id="v-overview" aria-label="סקירה">
+      <div class="grid kpis" id="kpis"></div>
+      <div class="grid row2">
+        <div class="card">
+          <div class="ch-head"><h2>תחזית תזרים ל־90 יום</h2><span class="legend"><span><i style="background:var(--ink)"></i>בפועל</span><span><i style="background:var(--teal)"></i>תחזית</span><span><i style="background:var(--hl);height:8px;opacity:.7"></i>טווח סביר</span></span></div>
+          <div class="fig" id="ovChart"></div>
+          <div class="callout" id="ovCallout"></div>
+        </div>
+        <div class="card ins"><h2><span class="ai-dot"></span>דורש תשומת לב</h2><ul id="insights"></ul></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="tx-head"><h2>תנועות אחרונות</h2><span class="conf">סיווג אוטומטי · מסומן בצהוב מה שה־AI קבע</span></div>
+        <div style="overflow-x:auto"><table id="txTable"></table></div>
+      </div>
+    </section>
+
+<style>
+.inbox{display:grid;grid-template-columns:300px minmax(0,1.15fr) minmax(0,1fr);gap:16px;height:100%;min-height:560px}
+.docs{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.drop{border:1.5px dashed var(--line2);border-radius:var(--r);padding:16px;text-align:center;color:var(--dim);font-size:.85rem;background:var(--paper)}
+.drop b{display:block;color:var(--ink);font-weight:600}
+.doc{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:start;width:100%}
+.doc[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.doc .fi{width:36px;height:44px;border-radius:5px;background:var(--bg);border:1px solid var(--line2);position:relative}
+.doc .fi::after{content:"";position:absolute;inset:8px 7px auto;height:2px;background:var(--line2);box-shadow:0 6px 0 var(--line2),0 12px 0 var(--line2),0 18px 0 var(--hl)}
+.doc b{display:block;font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc span{font-size:.75rem;color:var(--dim)}
+.st{font-size:.72rem;font-weight:600;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.st.new{background:var(--hl);color:#3a2d00}.st.ok{background:var(--teal2);color:var(--teal)}.st.chk{background:var(--coral2);color:var(--coral)}
+.paperwrap{position:relative;background:var(--bg);border-radius:var(--r);padding:22px;overflow:auto;display:flex;justify-content:center}
+.inv{position:relative;width:100%;max-width:460px;background:#fff;color:#1a1a1a;border-radius:4px;padding:28px 28px 34px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 20px 40px -24px rgba(0,0,0,.35);font-size:12.5px;line-height:1.5;align-self:flex-start}
+.inv h3{margin:0;font-size:17px}
+.inv .muted{color:#777}
+.inv .ihead{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #1a1a1a;padding-bottom:12px;margin-bottom:14px}
+.inv .logo{width:42px;height:42px;border-radius:8px;background:#5b3a1e;color:#f3e2c7;display:grid;place-items:center;font-weight:700}
+.inv table{font-size:12px}.inv th{color:#777;font-size:11px;border-color:#ddd;padding:6px}.inv td{border-color:#eee;padding:6px}
+.inv .tot{margin-top:10px;margin-inline-start:auto;width:60%}
+.inv .tot div{display:flex;justify-content:space-between;padding:3px 0}
+.inv .tot .g{border-top:2px solid #1a1a1a;margin-top:4px;padding-top:6px;font-weight:700;font-size:14px}
+.inv [data-f]{position:relative;transition:background .4s,box-shadow .4s;border-radius:3px}
+.inv [data-f].lit{background:rgba(255,225,77,.55);box-shadow:0 0 0 2px rgba(255,225,77,.55)}
+.inv [data-f].bad{background:rgba(216,69,47,.18);box-shadow:0 0 0 2px rgba(216,69,47,.5)}
+.scan{position:absolute;inset-inline:0;top:0;height:60px;background:linear-gradient(180deg,transparent,rgba(255,225,77,.35),transparent);pointer-events:none;opacity:0}
+.scan.go{animation:scan 1.8s var(--ease) forwards}
+@keyframes scan{0%{opacity:1;transform:translateY(-60px)}90%{opacity:1}100%{opacity:0;transform:translateY(720px)}}
+.extract{display:flex;flex-direction:column;gap:12px;overflow:auto}
+.ex-head{display:flex;align-items:center;gap:10px}
+.ex-head h2{margin:0;font-size:1.05rem;font-weight:600}
+.ex-head .st{margin-inline-start:auto}
+.fld{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,background .3s}
+.fld label{font-size:.8rem;color:var(--dim)}
+.fld .v{font-weight:500;min-height:1.4em}
+.fld .v.typing::after{content:"▍";color:var(--hlink);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fld .c{font-family:var(--mono);font-size:.72rem;text-align:end;color:var(--dim)}
+.fld.lit{border-color:var(--hl);background:var(--hl2)}
+.fld.bad{border-color:var(--coral);background:var(--coral2)}
+.flag{display:none;gap:10px;padding:12px 14px;border-radius:12px;background:var(--coral2);font-size:.88rem}
+.flag.on{display:flex}
+.flag b{color:var(--coral)}
+.ex-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{min-height:42px;padding:0 18px;border-radius:10px;font-weight:600;background:var(--ink);color:var(--paper)}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.done{font-size:.85rem;color:var(--teal);min-height:1.3em}
+@media(max-width:1180px){.inbox{grid-template-columns:240px minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.inbox{grid-template-columns:1fr;height:auto}.docs{flex-direction:row;overflow-x:auto}.docs .doc{min-width:230px}.drop{display:none}}
+</style>
+    <section class="view" id="v-inbox" aria-label="מסמכים" hidden>
+      <div class="inbox">
+        <div class="docs" id="docList"><div class="drop"><b>גררו לכאן קבלות וחשבוניות</b>או העבירו למייל docs@tazrim.example</div></div>
+        <div class="paperwrap"><div class="inv" id="invoice"></div><div class="scan" id="scan"></div></div>
+        <div class="extract">
+          <div class="ex-head"><span class="ai-dot"></span><h2>מה ה־AI קרא</h2><span class="st new" id="exState">קורא…</span></div>
+          <div id="fields" style="display:flex;flex-direction:column;gap:8px"></div>
+          <div class="flag" id="flag"><b>!</b><div><b>המע״מ לא תואם.</b> בחשבונית חושב מע״מ של 17%, והשיעור כיום הוא 18%. ההפרש: <span class="num" id="flagDiff"></span>. כדאי לבקש מהספק חשבונית מתוקנת לפני שמדווחים.</div></div>
+          <div class="ex-acts"><button class="btn" type="button" id="approve">אישור ותיוק</button><button class="btn sec" type="button" id="askFix">טיוטת פנייה לספק</button><button class="btn sec" type="button" id="replay">קריאה מחדש</button></div>
+          <p class="done" id="exDone" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+<style>
+.fc{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+.fc .fig{height:420px}
+.scen{display:flex;flex-direction:column;gap:10px}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:start;width:100%}
+.sw b{display:block;font-weight:600;font-size:.92rem}
+.sw span{font-size:.8rem;color:var(--dim)}
+.tg{width:44px;height:26px;border-radius:99px;background:var(--line2);position:relative;transition:background .3s;flex:none}
+.tg::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .35s var(--ease)}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.sw[aria-pressed=true] .tg{background:var(--ink)}
+.sw[aria-pressed=true] .tg::after{transform:translateX(-18px)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.res div{padding:12px 14px;border-radius:12px;background:var(--bg)}
+.res span{font-size:.78rem;color:var(--dim)}
+.res b{display:block;font-size:1.25rem;font-weight:600}
+.drivers{margin-top:14px}
+.drivers h3{margin:0 0 8px;font-size:.95rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:.84rem;padding:5px 0}
+.bar .t{height:10px;border-radius:5px;background:var(--bg);position:relative;overflow:hidden}
+.bar .t i{position:absolute;top:0;bottom:0;right:0;border-radius:5px;transition:width .6s var(--ease)}
+.bar .num{text-align:end;font-size:.8rem}
+@media(max-width:1000px){.fc{grid-template-columns:1fr}.res{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:600px){.fc .fig{height:260px}.bar{grid-template-columns:100px minmax(0,1fr) 80px}.res b{font-size:1rem}}
+</style>
+    <section class="view" id="v-forecast" aria-label="תזרים" hidden>
+      <div class="fc">
+        <div class="card">
+          <div class="ch-head"><h2>מה יקרה ליתרה אם…</h2><span class="legend"><span><i style="background:var(--line2)"></i>בסיס</span><span><i style="background:var(--teal)"></i>עם התרחישים</span></span></div>
+          <div class="fig" id="fcChart"></div>
+          <div class="res" id="fcRes"></div>
+        </div>
+        <div>
+          <div class="scen" id="scen" role="group" aria-label="תרחישים"></div>
+          <div class="card drivers"><h3><span class="ai-dot"></span>מה מזיז את התחזית</h3><div id="drivers"></div></div>
+        </div>
+      </div>
+    </section>
+
+<style>
+.chat{max-width:860px;margin-inline:auto;display:flex;flex-direction:column;gap:14px;min-height:100%}
+.msg{max-width:84%;padding:12px 16px;border-radius:16px;font-size:.95rem}
+.msg.me{align-self:flex-start;background:var(--ink);color:var(--paper);border-end-start-radius:4px}
+.msg.ai{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-end-end-radius:4px;width:84%}
+.msg.ai .big{font-size:1.6rem;font-weight:600;margin:4px 0}
+.mini{display:flex;align-items:flex-end;gap:8px;height:110px;margin:12px 0 6px;padding-bottom:20px;position:relative}
+.mini div{flex:1;background:var(--teal);border-radius:6px 6px 0 0;position:relative;min-height:4px;transition:height .8s var(--ease)}
+.mini div span{position:absolute;bottom:-20px;inset-inline:0;text-align:center;font-size:.72rem;color:var(--dim)}
+.mini div.hlb{background:var(--hl)}
+.src{margin-top:10px;font-size:.8rem;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.src summary{cursor:pointer;color:var(--hlink);font-weight:500}
+.src table{margin-top:6px;font-size:.8rem}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:auto}
+.ask{display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg);padding-top:10px}
+.ask input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card);padding:0 16px;font-size:16px}
+.typing-dots{display:inline-flex;gap:4px}.typing-dots i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:td 1s infinite}.typing-dots i:nth-child(2){animation-delay:.15s}.typing-dots i:nth-child(3){animation-delay:.3s}
+@keyframes td{0%,100%{opacity:.3}50%{opacity:1}}
+</style>
+    <section class="view" id="v-assistant" aria-label="עוזר" hidden>
+      <div class="chat" id="chat" aria-live="polite"></div>
+    </section>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="ניווט"></nav>
+<span class="concept-tag">פרויקט קונספט · BEYOND · נתונים לדוגמה</span>
+
+<script>
+{
+const Q=new URLSearchParams(location.search);
+if(Q.has('embed'))document.documentElement.classList.add('embed');
+if(Q.get('theme')==='dark')document.documentElement.dataset.theme='dark';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const nis=(v,sign)=>{const a=Math.round(Math.abs(v)).toLocaleString('en-US');return`<span class="num ${sign?(v<0?'neg':'pos'):''}">${v<0?'−':sign&&v>0?'+':''}₪${a}</span>`};
+const DAY=864e5,today=new Date();today.setHours(12,0,0,0);
+const dlab=(d,o={day:'numeric',month:'short'})=>d.toLocaleDateString('he-IL',o);
+$('today').textContent=dlab(today,{weekday:'long',day:'numeric',month:'long'});
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)%1e6/1e6));
+
+/* ---------- navigation ---------- */
+const ICON={overview:'<path d="M3 3h6v8H3zM11 3h6v5h-6zM11 10h6v7h-6zM3 13h6v4H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',inbox:'<path d="M3 11l2-7h10l2 7v5H3zM3 11h4l1 2h4l1-2h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',forecast:'<path d="M3 16c4 0 5-9 8-9s3 5 6 5M3 3v14h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',assistant:'<path d="M4 4h12v9H9l-4 3v-3H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 8.5h.01M10 8.5h.01M12 8.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'};
+const VIEWS=[['overview','סקירה'],['inbox','מסמכים'],['forecast','תזרים ותרחישים'],['assistant','שאלו את תזרים']];
+$('railNav').innerHTML=VIEWS.map(([k,t])=>`<button class="nav-b" type="button" data-v="${k}"><svg viewBox="0 0 20 20" aria-hidden="true">${ICON[k]}</svg>${t}${k==='inbox'?'<span class="cnt">3</span>':''}</button>`).join('')+`<button class="nav-b" type="button" disabled style="opacity:.55"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5zM8 7h4M8 10h4M8 13h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>דוח מע״מ</button>`;
+$('tabbar').innerHTML=VIEWS.map(([k,t])=>`<button type="button" data-v="${k}"><svg viewBox="0 0 20 20" aria-hidden="true">${ICON[k]}</svg>${t.split(' ')[0]}</button>`).join('');
+let view='';
+function go(v){if(view===v)return;view=v;VIEWS.forEach(([k])=>{$('v-'+k).hidden=k!==v});document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('vTitle').textContent=VIEWS.find(x=>x[0]===v)[1];
+  if(v==='inbox')readDoc(cur);if(v==='forecast')drawFc();if(v==='overview')drawOv();if(v==='assistant'&&!chatStarted)startChat();
+  try{history.replaceState(null,'','#'+v)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&!b.disabled)go(b.dataset.v)});
+
+/* ---------- money model ---------- */
+const START=44250;
+const flows=[];
+(function build(){
+  const r=rnd(11);
+  for(let d=-30;d<=90;d++){const dow=new Date(today.getTime()+d*DAY).getDay(),m=((d%30)+30)%30;
+    if(dow!==5&&dow!==6)flows.push({d,amt:Math.round(1100+r()*1500),kind:'in',cat:'מכירות'});
+    if(m===1)flows.push({d,amt:-31400,kind:'out',cat:'משכורות'});
+    if(m===23)flows.push({d,amt:-9800,kind:'out',cat:'שכירות סטודיו'});
+    if(m===12)flows.push({d,amt:-6200,kind:'out',cat:'ספקי עץ'});
+    if(m===4)flows.push({d,amt:-2300,kind:'out',cat:'פרסום'});
+    if(((d%14)+14)%14===7)flows.push({d,amt:-1150,kind:'out',cat:'רכב והובלה'});
+    if(d===-23||d===37)flows.push({d,amt:-14600,kind:'out',cat:'מע״מ דו־חודשי'});
+  }
+  flows.push({d:40,amt:38000,kind:'in',cat:'מקדמה — פרויקט מלון גליל',big:1});
+  flows.push({d:70,amt:27500,kind:'in',cat:'תשלום שני — מלון גליל',big:2});
+})();
+const SC=[
+  {id:'late',t:'הלקוח הגדול מאחר בחודש',s:'המקדמה של מלון גליל נכנסת 30 יום מאוחר',on:false},
+  {id:'cnc',t:'רכישת מכונת CNC',s:'₪24,000 במרץ, או ב־12 תשלומים',on:false,opt:'pay'},
+  {id:'grow',t:'גידול של 10% במכירות',s:'בעקבות התערוכה בחודש הבא',on:false},
+  {id:'vat',t:'פריסת המע״מ לשני תשלומים',s:'בהסדר עם רשויות המס',on:false}];
+function series(sc={}){
+  const out=[];let bal=START;
+  const f=flows.map(x=>({...x}));
+  if(sc.late)f.forEach(x=>{if(x.big)x.d+=30});
+  if(sc.grow)f.forEach(x=>{if(x.cat==='מכירות'&&x.d>14)x.amt*=1.1});
+  if(sc.cnc)for(let k=0;k<12;k++)f.push({d:28+k*30,amt:-2000,kind:'out',cat:'מכונת CNC'});
+  if(sc.vat)f.forEach(x=>{if(x.cat==='מע״מ דו־חודשי'&&x.d>0){x.amt/=2;f.push({d:x.d+30,amt:x.amt,kind:'out',cat:'מע״מ דו־חודשי'})}});
+  const by={};f.forEach(x=>{(by[x.d]=by[x.d]||[]).push(x)});
+  for(let d=-30;d<=90;d++){(by[d]||[]).forEach(x=>bal+=x.amt);out.push({d,bal})}
+  const off=out.find(p=>p.d===0).bal-START;return out.map(p=>({d:p.d,bal:p.bal-off}));
+}
+const minOf=s=>s.filter(p=>p.d>0).reduce((m,p)=>p.bal<m.bal?p:m,{bal:1e12});
+
+/* ---------- chart ---------- */
+function chart(el,lines,opt={}){
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const pl=W<520?8:58,pr=8,pt=10,pb=26;
+    const all=lines.flatMap(l=>l.pts.map(p=>p.bal)).concat(opt.band?opt.band.flatMap(b=>[b.lo,b.hi]):[]);
+    let lo=Math.min(0,...all),hi=Math.max(...all);const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+    const xs=d=>W-pr-((d+30)/120)*(W-pl-pr),ys=v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
+    let g='';const step=Math.pow(10,Math.floor(Math.log10((hi-lo)/4)));const st=[1,2,5,10].map(k=>k*step).find(k=>(hi-lo)/k<=5);
+    for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){g+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" ${v===0?'stroke-width="1.5" stroke="var(--line2)"':''}/>`;if(W>=520)g+=`<text x="${pl-8}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--dim)" font-family="Plex Mono" direction="ltr">${v===0?'0':(v<0?'−':'')+Math.abs(v/1000)+'K'}</text>`}
+    if(lo<0)g+=`<rect x="${pl}" y="${ys(0)}" width="${W-pl-pr}" height="${ys(lo)-ys(0)}" fill="var(--coral2)"/>`;
+    for(let d=-30;d<=90;d+=W<520?30:15){const dt=new Date(today.getTime()+d*DAY);g+=`<text x="${xs(d)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--dim)">${d===0?'היום':dlab(dt)}</text>`}
+    g+=`<line x1="${xs(0)}" x2="${xs(0)}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".5"/>`;
+    if(opt.band){const b=opt.band;g+=`<path d="M${b.map(p=>`${xs(p.d)},${ys(p.hi)}`).join('L')}L${b.slice().reverse().map(p=>`${xs(p.d)},${ys(p.lo)}`).join('L')}Z" fill="var(--hl)" opacity=".32"/>`}
+    lines.forEach(l=>{const pts=l.pts.map(p=>`${xs(p.d).toFixed(1)},${ys(p.bal).toFixed(1)}`).join('L');g+=`<path d="M${pts}" fill="none" stroke="${l.c}" stroke-width="${l.w||2.2}" ${l.dash?`stroke-dasharray="${l.dash}"`:''} stroke-linejoin="round" stroke-linecap="round" class="${l.anim?'ln':''}"/>`});
+    if(opt.mark){const m=opt.mark;g+=`<circle cx="${xs(m.d)}" cy="${ys(m.bal)}" r="6" fill="var(--coral)" stroke="var(--card)" stroke-width="3"/>`;const tx=xs(m.d),ty=ys(m.bal)+(ys(m.bal)>H*.6?-18:24);g+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--coral)" font-family="Plex Mono" direction="ltr">${m.bal<0?'−':''}₪${Math.abs(Math.round(m.bal)).toLocaleString('en-US')}</text>`}
+    el.innerHTML=`<svg role="img" aria-label="${opt.label||'תרשים תזרים'}">${g}</svg>`;
+    const ln=el.querySelectorAll('.ln');if(!RM)ln.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.6s cubic-bezier(.16,1,.3,1)';p.style.strokeDashoffset=0})};
+  if(!el._ro){el._ro=new ResizeObserver(()=>el._draw&&el._draw());el._ro.observe(el)}el._draw=draw;draw();
+}
+
+/* ---------- overview ---------- */
+function drawOv(){
+  const base=series(),past=base.filter(p=>p.d<=0),fut=base.filter(p=>p.d>=0);
+  const band=fut.map(p=>{const u=p.d*120+p.d*p.d*1.6;return{d:p.d,lo:p.bal-u,hi:p.bal+u}});
+  const m=minOf(base);
+  chart($('ovChart'),[{pts:past,c:'var(--ink)'},{pts:fut,c:'var(--teal)',anim:1,w:2.6}],{band,mark:m,label:'יתרה בפועל ותחזית ל־90 יום'});
+  const md=new Date(today.getTime()+m.d*DAY);
+  $('ovCallout').innerHTML=`<span class="ai-dot" style="margin-top:6px"></span><div><b>ב־${dlab(md,{day:'numeric',month:'long'})} היתרה צפויה לרדת ל־${nis(m.bal)}.</b> המשכורות והמע״מ יוצאים בהפרש של שבוע, והמקדמה של מלון גליל נכנסת רק כמה ימים אחריהם.<div class="acts"><button class="pill dark" type="button" data-v="forecast">לבדוק תרחישים</button><button class="pill" type="button">להקדים חשבונית ללקוח</button><button class="pill" type="button">להציע פריסת מע״מ</button></div></div>`;
+  const in30=flows.filter(x=>x.d>0&&x.d<=30&&x.amt>0).reduce((a,x)=>a+x.amt,0),out30=flows.filter(x=>x.d>0&&x.d<=30&&x.amt<0).reduce((a,x)=>a+x.amt,0);
+  const K=[['יתרה בבנק היום',nis(START),'שני חשבונות'],['צפי בעוד 30 יום',nis(base.find(p=>p.d===30).bal),`נכנס ${nis(in30)} · יוצא ${nis(out30)}`],['חשבוניות פתוחות',nis(52340),'7 לקוחות · 2 באיחור'],['הוצאות החודש',nis(-41820,1),'<span class="neg">8% מעל הממוצע</span>']];
+  $('kpis').innerHTML=K.map(([a,b,c],i)=>`<div class="card kpi"><div class="lbl">${i===1?'<span class="ai-dot"></span>':''}${a}</div><div class="val">${b}</div><div class="sub">${c}</div></div>`).join('');
+}
+const NEGD=series().filter(p=>p.d>0&&p.bal<0).length;
+$('insights').innerHTML=[
+  ['!','var(--coral2)','var(--coral)','שבוע צפוף באמצע החודש',`משכורות ומע״מ באותו שבוע. היתרה צפויה להיות במינוס ${NEGD} ימים.`,'מבוסס על 14 תנועות קבועות'],
+  ['₪','var(--teal2)','var(--teal)','לקוח שכדאי להזכיר לו','נגריית הגליל לא שילמה חשבונית של ₪6,780 כבר 41 יום. בדרך כלל היא משלמת תוך 30.','לפי 11 חשבוניות קודמות'],
+  ['%','var(--hl2)','var(--hlink)','מנוי שלא בשימוש','תוכנת העיצוב השנייה לא נפתחה מאז אוקטובר, והיא עולה ₪189 בחודש.','מבוסס על חיובי כרטיס האשראי']].map(([i,bg,c,t,p,w])=>`<li><span class="ic" style="background:${bg};color:${c}">${i}</span><div><b>${t}</b><p>${p}</p><div class="why"><span class="ai-dot"></span>${w}</div></div></li>`).join('');
+const TX=[[0,'העברה מלקוח · משפחת אורן',6400,'מכירות',98],[-1,'עץ וצבע בע״מ',-4113,'ספקי עץ',96],[-1,'פז · תחנת דלק',-312,'רכב והובלה',99],[-2,'גוגל · פרסום',-1180,'פרסום',94],[-3,'העברה מלקוח · בית קפה שקד',11200,'מכירות',97],[-4,'חברת החשמל',-866,'חשמל ומים',99],[-5,'א.ב. ברזל ופרזול',-2240,'ספקי פרזול',71]];
+$('txTable').innerHTML=`<thead><tr><th>תאריך</th><th>תיאור</th><th>קטגוריה</th><th class="hide-s">ודאות</th><th class="r">סכום</th></tr></thead><tbody>${TX.map(([d,t,a,c,p])=>`<tr><td>${dlab(new Date(today.getTime()+d*DAY))}</td><td>${t}</td><td><span class="cat ai">${p<80?'⚑ ':''}${c}</span></td><td class="hide-s conf">${p}%</td><td class="r">${nis(a,1)}</td></tr>`).join('')}</tbody>`;
+
+/* ---------- inbox ---------- */
+const DOCS=[
+  {sup:'עץ וצבע בע״מ',no:'1187',src:'מייל · לפני 12 דקות',st:['new','חדש'],items:[['לוחות אלון מלא 20 מ״מ',6,412],['שמן הגנה לעץ, 5 ליטר',2,268],['הובלה',1,180]],vat:17},
+  {sup:'א.ב. ברזל ופרזול',no:'5530',src:'וואטסאפ · אתמול',st:['chk','לבדיקה'],items:[['צירים נסתרים',40,22],['ידיות פליז',24,38]],vat:18},
+  {sup:'דפוס הכרמל',no:'0912',src:'סריקה · לפני 3 ימים',st:['ok','תויק'],items:[['קטלוג מודפס, 200 עותקים',1,1650]],vat:18}];
+let cur=0;
+$('docList').insertAdjacentHTML('beforeend',DOCS.map((d,i)=>`<button class="doc" type="button" data-doc="${i}" aria-current="${i===0}"><span class="fi" aria-hidden="true"></span><span><b>${d.sup}</b><span>${d.src}</span></span><span class="st ${d.st[0]}">${d.st[1]}</span></button>`).join(''));
+$('docList').addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;cur=+b.dataset.doc;document.querySelectorAll('[data-doc]').forEach(x=>x.setAttribute('aria-current',x===b));readDoc(cur)});
+let runId=0;
+function readDoc(i){
+  const d=DOCS[i],sub=d.items.reduce((a,[,q,p])=>a+q*p,0),vat=Math.round(sub*d.vat)/100,tot=sub+vat,dt=new Date(today.getTime()-DAY*(i+1));
+  $('invoice').innerHTML=`<div class="ihead"><div><h3 data-f="sup">${d.sup}</h3><div class="muted">ח.פ. <span data-f="id">51-48${i}2${i}7-3</span> · אזור התעשייה, עפולה</div></div><div class="logo">${d.sup[0]}</div></div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:12px"><div><b>חשבונית מס</b> <span data-f="no">מס׳ ${d.no}</span></div><div data-f="date">${dt.toLocaleDateString('he-IL')}</div></div>
+  <div class="muted" style="margin-bottom:10px">לכבוד: סטודיו כרמל · רהיטים בהזמנה</div>
+  <table><thead><tr><th>פריט</th><th class="r">כמות</th><th class="r">מחיר</th><th class="r">סה״כ</th></tr></thead><tbody>${d.items.map(([n,q,p])=>`<tr><td>${n}</td><td class="r">${q}</td><td class="r num">${p.toLocaleString('en-US')}</td><td class="r num">${(q*p).toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>
+  <div class="tot"><div><span>סכום לפני מע״מ</span><span class="num" data-f="sub">₪${sub.toLocaleString('en-US')}</span></div><div><span>מע״מ ${d.vat}%</span><span class="num" data-f="vat">₪${vat.toLocaleString('en-US',{maximumFractionDigits:2})}</span></div><div class="g"><span>לתשלום</span><span class="num" data-f="tot">₪${tot.toLocaleString('en-US',{maximumFractionDigits:2})}</span></div></div>
+  <p class="muted" style="margin-top:16px">תנאי תשלום: <span data-f="terms">שוטף + 30</span></p>`;
+  const F=[['sup','ספק',d.sup,99],['id','ח.פ.',`51-48${i}2${i}7-3`,97],['no','מספר',d.no,99],['date','תאריך',dt.toLocaleDateString('he-IL'),98],['sub','לפני מע״מ',nis(sub),96],['vat','מע״מ',nis(vat),d.vat===17?62:95],['tot','לתשלום',nis(tot),97],['terms','תנאי תשלום','שוטף + 30, יעד '+dlab(new Date(dt.getTime()+30*DAY)),88],['cat','קטגוריה','ספקי עץ · מוכר לצורכי מס',91]];
+  $('fields').innerHTML=F.map(([k,l,,c])=>`<div class="fld" id="f-${k}"><label>${l}</label><div class="v"></div><div class="c"></div></div>`).join('');
+  $('flag').classList.remove('on');$('exDone').textContent='';const stt=$('exState');stt.className='st new';stt.textContent='קורא…';
+  const fast=RM||Q.has('embed');const id=++runId,scan=$('scan');scan.classList.remove('go');void scan.offsetWidth;if(!fast)scan.classList.add('go');let k=0;
+  const nextField=()=>{if(id!==runId)return;if(k>=F.length){
+      const bad=d.vat!==18;stt.className='st '+(bad?'chk':'ok');stt.textContent=bad?'נדרשת בדיקה':'מוכן לתיוק';
+      if(bad){$('flag').classList.add('on');$('flagDiff').textContent='₪'+(Math.round(sub*.01*100)/100).toLocaleString('en-US');$('f-vat').classList.add('bad');const iv=$('invoice').querySelector('[data-f=vat]');iv&&iv.classList.add('bad')}
+      return}
+    const [key,,val,conf]=F[k++],row=$('f-'+key),v=row.querySelector('.v'),src=$('invoice').querySelector(`[data-f=${key}]`);
+    $('invoice').querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'));if(src)src.classList.add('lit');row.classList.add('lit');
+    const done=()=>{v.classList.remove('typing');v.innerHTML=val;row.querySelector('.c').textContent=conf+'%';setTimeout(()=>{row.classList.remove('lit');nextField()},fast?0:140)};
+    if(fast){done();return}
+    const plain=val.replace(/<[^>]+>/g,'');let n=0;v.classList.add('typing');const t=setInterval(()=>{if(id!==runId){clearInterval(t);return}n+=2;v.textContent=plain.slice(0,n);if(n>=plain.length){clearInterval(t);done()}},22)};
+  setTimeout(nextField,fast?0:600);
+}
+$('replay').onclick=()=>readDoc(cur);
+$('approve').onclick=()=>{$('exDone').textContent=DOCS[cur].vat===18?'החשבונית תויקה ונוספה לתחזית התזרים.':'נשמר כטיוטה. החשבונית תתויק אחרי שיגיע תיקון מהספק.'};
+$('askFix').onclick=()=>{$('exDone').textContent='נוצרה טיוטת פנייה לספק בתיבת הדואר. אפשר לערוך לפני שליחה.'};
+
+/* ---------- forecast & scenarios ---------- */
+const state={};
+$('scen').innerHTML=SC.map(s=>`<button class="sw" type="button" aria-pressed="false" data-s="${s.id}"><span><b>${s.t}</b><span>${s.s}</span></span><span class="tg" aria-hidden="true"></span></button>`).join('');
+$('scen').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;state[b.dataset.s]=!state[b.dataset.s];b.setAttribute('aria-pressed',!!state[b.dataset.s]);drawFc()});
+function drawFc(){
+  const base=series(),sc=series(state),m0=minOf(base),m1=minOf(sc),end0=base.at(-1).bal,end1=sc.at(-1).bal;
+  chart($('fcChart'),[{pts:base,c:'var(--line2)',w:2,dash:'5 5'},{pts:sc,c:'var(--teal)',w:2.8}],{mark:m1,label:'תחזית בסיס מול תחזית עם תרחישים'});
+  const neg=sc.filter(p=>p.d>0&&p.bal<0).length;
+  $('fcRes').innerHTML=`<div><span>הנקודה הנמוכה</span><b>${nis(m1.bal)}</b><span>${dlab(new Date(today.getTime()+m1.d*DAY))}</span></div><div><span>יתרה בעוד 90 יום</span><b>${nis(end1)}</b><span>${nis(end1-end0,1)} מול הבסיס</span></div><div><span>ימים במינוס</span><b>${neg}</b><span>${neg?'שווה לפעול מראש':'אין ימים במינוס'}</span></div>`;
+  const D=[['משכורות',-94200],['תשלומי מלון גליל',state.late?38000:65500],['מכירות שוטפות',state.grow?148000:136500],['מע״מ',-29200],['ספקים',-18600],['מכונת CNC',state.cnc?-6000:0]];
+  const mx=Math.max(...D.map(x=>Math.abs(x[1])));
+  $('drivers').innerHTML=D.filter(x=>x[1]).map(([n,v])=>`<div class="bar"><span>${n}</span><span class="t"><i style="width:${Math.abs(v)/mx*100}%;background:${v<0?'var(--coral)':'var(--teal)'}"></i></span>${nis(v,1)}</div>`).join('');
+}
+
+/* ---------- assistant ---------- */
+let chatStarted=false;const chat=$('chat');
+const QA={
+ 'כמה הוצאנו על פרסום ברבעון האחרון?':()=>`<div>ברבעון האחרון יצאו על פרסום</div><div class="big">${nis(-8960)}</div><div>זה 21% יותר מהרבעון הקודם. רוב הגידול הגיע מקמפיין התערוכה בחודש האחרון.</div><div class="mini">${[['לפני 3',2100],['לפני 2',2480],['החודש',4380,1]].map(([l,v,h])=>`<div class="${h?'hlb':''}" style="height:${v/45}px"><span>${l}</span></div>`).join('')}</div><details class="src"><summary>על מה התשובה מבוססת · 9 תנועות</summary><table><tbody>${[['גוגל · פרסום',-1180],['גוגל · פרסום',-1240],['דפוס הכרמל · פלאיירים',-960],['מטא · פרסום',-1100]].map(([a,b])=>`<tr><td>${a}</td><td class="r">${nis(b,1)}</td></tr>`).join('')}<tr><td colspan="2">ועוד 5 תנועות</td></tr></tbody></table></details>`,
+ 'מי הלקוחות שהכי מאחרים לשלם?':()=>`<div>שלושה לקוחות אחראים ל־78% מהחובות הפתוחים:</div><table style="margin-top:8px"><tbody><tr><td>נגריית הגליל</td><td>41 יום</td><td class="r">${nis(6780)}</td></tr><tr><td>מלון גליל</td><td>12 יום</td><td class="r">${nis(18400)}</td></tr><tr><td>משרדי אופק</td><td>9 יום</td><td class="r">${nis(5240)}</td></tr></tbody></table><div style="margin-top:8px">רוצים שאכין תזכורת מנומסת לנגריית הגליל?</div><details class="src"><summary>על מה התשובה מבוססת · 7 חשבוניות פתוחות</summary><p style="margin:6px 0 0">חשבוניות שהונפקו ב־90 הימים האחרונים ועדיין לא סומנו כשולמו.</p></details>`,
+ 'אפשר להרשות לעצמנו מכונת CNC?':()=>`<div>כן, אבל עדיף בתשלומים. רכישה במזומן תוריד את היתרה ל־${nis(minOf(series({cnc:1})).bal-22000)} באמצע החודש הבא. ב־12 תשלומים היתרה נשארת חיובית כל הזמן, חוץ מהשבוע הצפוף.</div><div class="acts" style="margin-top:10px"><button class="pill dark" type="button" data-v="forecast">לפתוח בתרחישים</button></div><details class="src"><summary>על מה התשובה מבוססת · תחזית 90 יום</summary><p style="margin:6px 0 0">תחזית התזרים הנוכחית, עם התשלומים הקבועים והחשבוניות הפתוחות.</p></details>`};
+function bubble(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;chat.insertBefore(d,chat.querySelector('.sugg'));chat.parentElement.scrollTop=1e6;return d}
+function ask(q){bubble('me',q);const a=bubble('ai','<span class="typing-dots"><i></i><i></i><i></i></span>');setTimeout(()=>{a.innerHTML=`<div style="display:flex;gap:8px;align-items:center;font-size:.78rem;color:var(--dim);margin-bottom:4px"><span class="ai-dot"></span>תזרים</div>`+(QA[q]?QA[q]():'זו שאלה טובה. באב הטיפוס הזה אפשר לנסות את אחת השאלות המוצעות למטה.');chat.parentElement.scrollTop=1e6},RM?0:900)}
+function startChat(){chatStarted=true;chat.innerHTML=`<div class="sugg">${Object.keys(QA).map(q=>`<button class="pill" type="button" data-q="${q}">${q}</button>`).join('')}</div><form class="ask" id="askF"><input id="askI" placeholder="שאלו על ההוצאות, הלקוחות או התזרים" aria-label="שאלה לעוזר"><button class="btn" type="submit">שליחה</button></form>`;
+  chat.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)});
+  $('askF').addEventListener('submit',e=>{e.preventDefault();const v=$('askI').value.trim();if(v){ask(v);$('askI').value=''}});
+  ask(Object.keys(QA)[0]);}
+
+{const want=(Q.get('view')||location.hash.slice(1)||'').replace(/[^a-z]/g,'');go(VIEWS.some(v=>v[0]===want)?want:'overview')}
+}
+</script>
+</body>
+</html>
