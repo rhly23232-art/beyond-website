@@ -432,6 +432,92 @@ textarea{min-height:84px;resize:vertical}
   </div>
 </section>
 
+<style>
+.editbar{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 32px);background:var(--ink);padding:10px;border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.editbar button{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid rgb(245 246 248/.3);background:transparent;color:#f5f6f8;cursor:pointer}
+.editbar button.on,.editbar .main{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.editbar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.editbar[hidden]{display:none}
+#eb-msg{flex-basis:100%;color:var(--lime);font-size:13px;min-height:0}
+#eb-msg:empty{display:none}
+.editing [contenteditable]{outline:1.5px dashed #b9c4ff;outline-offset:3px;border-radius:4px;cursor:text}
+.editing [contenteditable]:focus{outline:2px solid var(--cobalt);background:#fff}
+.editing .hero [contenteditable]:focus,.editing .send [contenteditable]:focus{background:rgb(255 255 255/.08)}
+.x{display:none}
+.editing .x{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:0;background:#ffe1e1;color:#b00020;font:700 16px/1 "Heebo",sans-serif;cursor:pointer;margin-inline-start:auto}
+.editing fieldset>.x{position:absolute;top:14px;inset-inline-end:14px;width:auto;height:32px;padding:0 12px;border-radius:10px;font-size:13px}
+.editing fieldset{position:relative;padding-top:56px}
+.editing .g>.x{float:left;margin:0 0 6px}
+.editing .o input{pointer-events:none}
+#eb-out{position:fixed;inset:10% 16px auto;z-index:10;max-width:760px;margin:auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgb(0 0 0/.35)}
+#eb-out textarea{height:50vh;font:12px/1.4 monospace;direction:ltr}
+</style>
+<div class="editbar" id="eb" hidden>
+  <button type="button" id="eb-toggle">מצב עריכה</button>
+  <button type="button" id="eb-undo">ביטול מחיקה</button>
+  <button type="button" class="main" id="eb-copy">העתקת הקובץ המעודכן</button>
+  <button type="button" id="eb-reset">איפוס עריכות</button>
+  <p id="eb-msg" role="status"></p>
+</div>
+<div id="eb-out" hidden><p style="margin-bottom:8px;font-weight:700">ההעתקה האוטומטית לא עבדה - סמני הכל (Ctrl+A) והעתיקי:</p><textarea class="t" readonly></textarea><div class="acts"><button class="btn" type="button" id="eb-close" style="background:var(--ink);color:#fff">סגירה</button></div></div>
+
+<script>
+{
+/* ---- edit mode (only for Naomi: shown in the Claude preview or with #edit) ---- */
+const EKEY='beyond-brief-crust-edits-v1';
+const regions=()=>[document.querySelector('.hero .wrap'),document.getElementById('brief'),document.querySelector('.send .wrap')];
+const strip=html=>{const d=document.createElement('div');d.innerHTML=html;d.querySelectorAll('.x').forEach(x=>x.remove());d.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));return d.innerHTML};
+try{const s=JSON.parse(localStorage.getItem(EKEY)||'null');if(Array.isArray(s)&&s.length===3)regions().forEach((r,i)=>{if(r&&typeof s[i]==='string')r.innerHTML=s[i]})}catch(e){}
+document.querySelectorAll('.o').forEach(o=>{if(o.querySelector('span'))return;const sp=document.createElement('span');[...o.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).forEach(n=>sp.appendChild(n));o.appendChild(sp)});
+
+const canEdit=window.top!==window||/claude\.ai|claudeusercontent/.test(location.hostname)||location.hash==='#edit';
+if(canEdit){
+  const eb=document.getElementById('eb'),em=document.getElementById('eb-msg'),tg=document.getElementById('eb-toggle');
+  eb.hidden=false;
+  const SEL='.hero h1,.hero .tag,.hero>.wrap>p,.how div,legend,p.ctx,ul.ctx li,.l,.o span,.part,.send h2,.send .wrap>p:not(#msg):not(.sign),.miss li,.sign';
+  const trash=[];let on=false,timer;
+  const saveEdits=()=>{try{localStorage.setItem(EKEY,JSON.stringify(regions().map(r=>strip(r.innerHTML))))}catch(e){}};
+  const addX=(el,label)=>{if(el.querySelector(':scope>.x'))return;const b=document.createElement('button');b.type='button';b.className='x';b.textContent=label||'×';b.setAttribute('aria-label','מחיקה');el.appendChild(b)};
+  const setOn=v=>{
+    on=v;document.body.classList.toggle('editing',on);tg.classList.toggle('on',on);tg.textContent=on?'סיום עריכה':'מצב עריכה';
+    document.querySelectorAll(SEL).forEach(e=>on?e.setAttribute('contenteditable','true'):e.removeAttribute('contenteditable'));
+    if(on){document.querySelectorAll('#brief fieldset').forEach(f=>addX(f,'מחיקת שאלה'));document.querySelectorAll('#brief .g').forEach(g=>addX(g,'×'));document.querySelectorAll('#brief .o,.miss li,ul.ctx li').forEach(o=>addX(o))}
+    else{document.querySelectorAll('.x').forEach(x=>x.remove());saveEdits()}
+    em.textContent=on?'לוחצים על כל טקסט ומשנים. × מוחק. השינויים נשמרים לבד.':'';
+  };
+  tg.addEventListener('click',()=>setOn(!on));
+  document.addEventListener('click',e=>{
+    if(!on)return;
+    const x=e.target.closest('.x');
+    if(x){e.preventDefault();const el=x.parentElement;trash.push({el,parent:el.parentNode,next:el.nextSibling});el.remove();saveEdits();em.textContent='נמחק. אפשר לבטל.';return}
+    if(e.target.closest('label.o'))e.preventDefault();
+  },true);
+  document.addEventListener('keydown',e=>{if(on&&e.key==='Enter'&&e.target.closest('label.o,legend,.l,.part'))e.preventDefault()});
+  document.addEventListener('input',e=>{if(!on||!e.target.closest('[contenteditable]'))return;clearTimeout(timer);timer=setTimeout(saveEdits,400)});
+  document.getElementById('eb-undo').addEventListener('click',()=>{const t=trash.pop();if(!t){em.textContent='אין מה לבטל.';return}t.parent.insertBefore(t.el,t.next);saveEdits();em.textContent='המחיקה בוטלה.'});
+  document.getElementById('eb-reset').addEventListener('click',()=>{
+    if(em.dataset.sure!=='1'){em.dataset.sure='1';em.textContent='לחיצה נוספת על "איפוס עריכות" תחזיר את הנוסח המקורי.';return}
+    try{localStorage.removeItem(EKEY)}catch(e){}location.reload();
+  });
+  const exportHTML=()=>{
+    const c=document.documentElement.cloneNode(true);
+    c.querySelectorAll('.x,#eb-out textarea').forEach(e=>e.remove());
+    c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+    c.querySelector('body').classList.remove('editing');
+    const eb2=c.querySelector('#eb');if(eb2)eb2.setAttribute('hidden','');
+    c.querySelectorAll('input').forEach(i=>{i.removeAttribute('checked')});
+    return '<!DOCTYPE html>\n'+c.outerHTML;
+  };
+  document.getElementById('eb-copy').addEventListener('click',async()=>{
+    if(on)setOn(false);saveEdits();const html=exportHTML();
+    try{await navigator.clipboard.writeText(html);em.textContent='הקובץ המעודכן הועתק. הדביקי אותו בצ\'אט, ואני מעלה אותו לאתר.'}
+    catch(err){const o=document.getElementById('eb-out');o.hidden=false;const ta=o.querySelector('textarea')||o.insertBefore(document.createElement('textarea'),o.querySelector('.acts'));ta.className='t';ta.readOnly=true;ta.value=html;ta.focus();ta.select()}
+  });
+  document.getElementById('eb-close').addEventListener('click',()=>{document.getElementById('eb-out').hidden=true});
+}
+}
+</script>
+
 <script>
 {
 const KEY='beyond-brief-crust-v1';
