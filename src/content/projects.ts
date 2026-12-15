@@ -74,7 +74,7 @@ export type Project = {
 export const workIntro = {
   kicker: 'תיק עבודות',
   title: 'תיק עבודות',
-  lead: 'תשעה־עשר פרויקטים ותשעה־עשר עולמות: שנים־עשר אתרי תדמית, שלושה אתרי שירות וקורסים, שלוש מערכות חכמות ומוצר סטארטאפ אחד. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
+  lead: 'שישה־עשר פרויקטים ושישה־עשר עולמות: אחד־עשר אתרי תדמית, שלושה אתרי שירות וקורסים ושתי מערכות חכמות. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
   dragHint: 'גללו כדי לנוע בין הפרויקטים',
   next: {
     kicker: 'הפרויקט הבא',
@@ -143,32 +143,6 @@ export const projects: Project[] = [
     media: {
       cover: { embed: '/prototypes/moked/index.html?embed=1&view=overview&theme=dark', title: 'מוקד: מרכז שליטה במצב כהה' },
       desktop: { embed: '/prototypes/moked/index.html?embed=1&view=inbox', title: 'מוקד: תור פניות וניתוח AI' },
-    },
-  },
-  {
-    slug: 'gemachy',
-    status: 'published',
-    concept: true,
-    name: 'גמ״חי',
-    sector: 'מוצר סטארטאפ · אפליקציית מובייל',
-    summary:
-      'אפליקציה שמחברת בין משפחות לגמ״חים בשכונה: חיפוש לפי מרחק וזמינות, בקשת השאלה בשלוש לחיצות, כרטיס איסוף עם קוד ותזכורות החזרה. ממשק צבעוני, כיף וברור.',
-    href: '/work/gemachy',
-    disciplines: ['Product Strategy', 'Mobile UX', 'UI', 'Illustration'],
-    challenge:
-      'אלפי גמ״חים פועלים על פתקים וטלפונים. קשה לדעת מה קיים ומתי, המפעילים מתמודדים עם שיחות ופריטים שלא חוזרים, ומרקטפלייס דו-צדדי צריך לשכנע את שני הצדדים.',
-    solution:
-      'MVP עם 9 מסכים: היכרות, בית, חיפוש ומפה, עמוד פריט, בקשה בגיליון תחתון, אישור עם קוד, ההשאלות שלי, פרופיל השפעה והוספת פריט בשתי דקות.',
-    thinking:
-      'בלי צילומי משתמשים: ספריית איורים אחידה מייצרת שפה מותגית, שומרת על פרטיות ומתאימה לכל קהל. אמון נבנה מהתנהגות, כמו זמן תגובה והחזרה בזמן, ולא מדירוג כוכבים.',
-    layout: 'mobile',
-    accent: 'tangerine',
-    media: {
-      phones: [
-        { embed: '/prototypes/gemachy/index.html?bare=1&screen=search', title: 'גמ״חי: חיפוש' },
-        { embed: '/prototypes/gemachy/index.html?bare=1&screen=home', title: 'גמ״חי: בית' },
-        { embed: '/prototypes/gemachy/index.html?bare=1&screen=item', title: 'גמ״חי: עמוד פריט' },
-      ],
     },
   },
   {
@@ -284,52 +258,6 @@ export const projects: Project[] = [
     media: {
       desktop: { embed: '/prototypes/chalon/index.html?embed=1', title: 'חלון: אתר הקמפיין' },
       mobile: { embed: '/prototypes/chalon/index.html?embed=1', title: 'חלון במובייל' },
-    },
-  },
-  {
-    slug: 'tazrim',
-    status: 'published',
-    concept: true,
-    name: 'תזרים',
-    sector: 'מערכת AI · ניהול כספים לעסק קטן',
-    summary:
-      'מערכת שקוראת חשבוניות, חוזה את התזרים ל־90 יום ומסבירה כל מספר. כל מה שה־AI קרא או הסיק מסומן בצהוב של מרקר, כדי שבעל העסק יידע בדיוק מה לבדוק.',
-    url: '/prototypes/tazrim/index.html',
-    disciplines: ['System Design', 'AI UX', 'Data Viz', 'UI'],
-    challenge:
-      'בעלי עסקים קטנים מגלים בעיית תזרים רק כשהחשבון כבר במינוס. הנתונים קיימים, אבל מפוזרים בין מיילים, וואטסאפ ודפי בנק, ואף אחד לא מחבר אותם לתמונה אחת.',
-    solution:
-      'ארבעה מסכים: סקירה עם תחזית וטווח ודאות, תיבת מסמכים שבה ה־AI קורא חשבונית שדה אחר שדה ותופס טעות במע״מ, סימולטור תרחישים, ועוזר שעונה עם המקורות.',
-    thinking:
-      'בכסף אי אפשר לבקש אמון עיוור. לכן ל־AI יש צבע אחד, צהוב של מרקר, וכל שדה מציג אחוז ודאות. השאלה "למה" מקבלת תשובה בכל מסך, וההחלטות נשארות אצל האדם.',
-    layout: 'split',
-    accent: 'lime',
-    media: {
-      cover: { embed: '/prototypes/tazrim/index.html?embed=1&view=overview&theme=dark', title: 'תזרים: סקירה במצב כהה' },
-      desktop: { embed: '/prototypes/tazrim/index.html?embed=1&view=inbox', title: 'תזרים: קריאת חשבונית' },
-    },
-  },
-  {
-    slug: 'gefen',
-    status: 'published',
-    concept: true,
-    name: 'גפן',
-    sector: 'אתר תדמית · יקב משפחתי בהרי יהודה',
-    summary:
-      'אתר ליקב בוטיק שבו הכרם עובר ארבע עונות בזמן הגלילה. מדף יינות עם פרופיל טעם, מפת חלקות שמספרת מאיפה כל יין מגיע, והזמנת טעימה עם ימים ושעות.',
-    url: '/prototypes/gefen/index.html',
-    disciplines: ['Brand Experience', 'UX', 'UI', 'Illustration'],
-    challenge:
-      'יקב קטן מתחרה ביקבים גדולים עם תקציבי צילום ופרסום. מה שיש לו ואין לגדולים הוא הכרם עצמו, אבל קשה להעביר מקום ועונה דרך מסך.',
-    solution:
-      'פתיחה שבה הכרם מתחלף מחורף לבציר, מדף יינות עם גרף טעמים והתאמות לאוכל, מפה של שש החלקות, הזמנת חוויה במרתף או בכרם, ומועדון לקוחות.',
-    thinking:
-      'הזמן הוא חומר הגלם של יין, ולכן הגלילה היא שנה בכרם. הטיפוגרפיה רכה ואיטית והצבעים לקוחים מהאדמה ומהענבים, כדי שהאתר ירגיש כמו שולחן משפחתי ולא כמו חנות.',
-    layout: 'wide',
-    accent: 'mist',
-    media: {
-      desktop: { embed: '/prototypes/gefen/index.html?embed=1', title: 'גפן: אתר היקב' },
-      mobile: { embed: '/prototypes/gefen/index.html?embed=1', title: 'גפן במובייל' },
     },
   },
   {

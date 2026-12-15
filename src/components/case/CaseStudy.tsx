@@ -13,7 +13,6 @@ import styles from './Case.module.css';
 const SPECIMEN: Record<string, string> = {
   kav: '"Case Frank", Georgia, serif',
   moked: '"Case Plex", var(--font-he)',
-  gemachy: '"Case Rubik", var(--font-he)',
 };
 
 const CHAPTERS = [
