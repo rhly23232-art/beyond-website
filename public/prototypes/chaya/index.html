@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חיה קירשנבוים · קורסי תפירה וסריגה</title>
+<meta name="description" content="חיה קירשנבוים, קורסי תפירה וסריגה. אתר קונספט שבו כל תמונה נסרגת ונפרמת בתנועת העכבר ובגלילה.">
+<style>
+@font-face{font-family:"Varela Round";src:url(../fonts/varela-round-hebrew-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Varela Round";src:url(../fonts/varela-round-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+/* IDEA: the site is knitted. Scroll unravels it, the hand knits it back.
+   COLOUR: peach wall, red and burgundy wool, cream thread. */
+:root{--peach:#f7a887;--deep:#e98566;--cream:#fff3e2;--berry:#6e1d1a;--pink:#d9543f;--wool:#fbe3cb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--berry);font:400 18px/1.65 "Varela Round",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:400;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,72px)}
+a{color:inherit}canvas{display:block}
+:focus-visible{outline:3px solid var(--berry);outline-offset:4px;border-radius:6px}
+.in{max-width:1280px;margin-inline:auto;padding-inline:clamp(18px,5vw,64px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;top:8px;right:8px;z-index:99;background:var(--berry);color:var(--cream);padding:10px 18px;border-radius:20px;transform:translateY(-80px)}.skip:focus{transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 30px;border-radius:26px;background:var(--berry);color:var(--cream);text-decoration:none;border:0;font:inherit;cursor:pointer;transition:border-radius .4s,background .3s}
+.btn:hover{border-radius:8px;background:#8e2a22}
+/* a sewn-in fabric label */
+.label{position:relative;background:var(--cream);padding:26px 30px;border-radius:5px;box-shadow:0 10px 24px -10px #6e1d1a66}
+.label::before{content:"";position:absolute;inset:8px;border:2px dashed var(--pink);border-radius:3px;pointer-events:none}
+
+header{position:fixed;inset:0 0 auto;z-index:40;transition:transform .45s cubic-bezier(.3,.8,.3,1),background .3s}
+header{background:var(--cream)}header.up{transform:translateY(-100%)}
+header .in{display:flex;align-items:center;gap:8px 28px;height:76px}
+header .logo{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;font-size:25px;margin-inline-end:auto}
+header nav{display:flex;gap:26px}header nav a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) right bottom 8px/0 2px no-repeat;transition:background-size .35s}
+header nav a:hover{background-size:100% 2px}
+header .btn{min-height:44px;padding:6px 22px}
+
+.hero{height:230vh;position:relative;background:var(--peach)}
+.hero .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .label{position:absolute;bottom:clamp(24px,6vh,60px);right:clamp(18px,5vw,64px);width:min(370px,calc(100% - 36px))}
+.hero .label h1{font-size:28px;margin-bottom:8px}
+.hero .label p{font-size:17px;line-height:1.5}
+.hero .hint{position:absolute;left:clamp(18px,5vw,64px);bottom:clamp(24px,6vh,60px);width:210px;background:var(--berry);color:var(--cream);font-size:16px;line-height:1.4;padding:14px 20px;border-radius:24px 24px 24px 4px}
+.hero .after{position:absolute;top:15vh;inset-inline:0;text-align:center;font-size:clamp(32px,5.2vw,78px);line-height:1.1;opacity:0;padding-inline:20px}
+
+.intro{padding-block:clamp(80px,12vw,170px) 0;overflow:hidden}
+.intro .in{display:grid;grid-template-columns:1.25fr 1fr;gap:30px 80px;align-items:end}
+.intro p{font-size:20px;max-width:34em}
+.intro svg{display:block;width:100%;height:auto;margin-top:20px;overflow:visible}
+.yarn{fill:none;stroke:var(--pink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.twist{fill:none;stroke:var(--cream);stroke-width:9;stroke-dasharray:2 9;opacity:.55}
+
+.gal{padding-block:clamp(70px,9vw,130px)}
+.gal h2{margin-bottom:14px}.gal .lead{max-width:36em;margin-bottom:clamp(36px,5vw,70px)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(40px,5vw,80px) clamp(16px,2.5vw,36px);align-items:start}
+.grid figure{margin:0}.grid canvas{width:100%;border-radius:10px;touch-action:pan-y}
+.grid figcaption{padding-top:14px;font-size:17px}
+.g1{grid-column:1/10}.g2{grid-column:10/13;margin-top:34%}.g3{grid-column:1/9}.g4{grid-column:9/13;align-self:end}
+.g4 canvas{border-radius:10px}
+
+.scarf{height:420vh;background:var(--wool);position:relative}
+.scarf .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4.5vh,48px);overflow:hidden}
+.scarf .wrap{position:relative;height:36vh}
+.scarf canvas{width:100%;height:100%}
+.needle{position:absolute;top:-34px;bottom:-34px;width:14px;margin-right:-7px;border-radius:8px;background:linear-gradient(90deg,#b98552,#e3b98a 40%,#a8723f);transform:rotate(4deg)}
+.needle::before{content:"";position:absolute;top:-12px;left:-5px;width:24px;height:24px;border-radius:50%;background:var(--berry)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;margin:0;padding:0 clamp(14px,2vw,30px)}
+.steps li{padding-inline:14px;opacity:.28;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.steps li.on{opacity:1;transform:none}
+.steps h3{font-size:24px;margin-bottom:6px}.steps p{font-size:16px;line-height:1.5}.steps b{font-weight:400;color:#a13a2c}
+
+.care{background:var(--peach);padding-block:clamp(80px,10vw,150px)}
+.care .in{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(36px,7vw,110px);align-items:center}
+.care canvas{width:100%;border-radius:200px 200px 14px 14px}
+.care dl{margin:34px 0 0;display:grid;gap:22px}.care dt{font-size:23px}.care dd{margin:2px 0 0;max-width:38em}
+
+.pack{padding-block:clamp(80px,10vw,150px)}
+.pack table{width:100%;border-collapse:collapse;margin-top:44px;text-align:right}
+.pack th,.pack td{padding:18px 12px;border-bottom:3px dotted var(--deep);font-weight:400;vertical-align:baseline}
+.pack thead th{font-size:clamp(22px,2.6vw,34px);border-bottom-width:5px}.pack thead td{border-bottom-width:5px}
+.pack tbody th{color:#8f3b30;width:22%}
+.pack .note{margin-top:18px;font-size:16px}
+
+.syl{background:var(--berry);color:var(--cream);padding-block:clamp(80px,10vw,150px);margin-bottom:clamp(80px,10vw,150px)}
+.syl .tw{display:grid;grid-template-columns:1fr 1fr;gap:40px 90px;margin-top:44px}.syl h3{font-size:34px;margin-bottom:14px;color:var(--peach)}
+.syl ol{list-style:none;margin:0;padding:0;counter-reset:n}.syl li{counter-increment:n;display:flex;gap:18px;align-items:center;padding:13px 0;background:linear-gradient(90deg,var(--peach) 55%,transparent 0) right bottom/16px 3px repeat-x;transition:padding .4s cubic-bezier(.2,1.6,.4,1)}
+.syl li::before{content:counter(n);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;font-size:18px;box-shadow:inset 0 0 0 3px #fff3e244}
+.syl li:hover{padding-inline-start:18px}
+.faq{padding-bottom:clamp(80px,10vw,140px)}
+.faq .in{display:grid;grid-template-columns:1fr 1.7fr;gap:30px 70px}
+details{border-bottom:3px dotted var(--deep)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-size:22px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:repeating-linear-gradient(35deg,var(--pink) 0 3px,#c9543f 3px 5px);transition:transform .5s}
+details[open] summary::after{transform:rotate(200deg) scale(.6)}
+details p{padding-bottom:24px;max-width:40em}
+
+.contact{background:var(--berry);color:var(--cream);padding-block:clamp(80px,10vw,150px) 40px}
+.contact .in{display:grid;grid-template-columns:1fr minmax(0,520px);gap:40px 90px}
+.contact .mail{display:inline-block;margin-top:26px;font-size:22px}
+form{color:var(--berry);display:grid;gap:16px}
+label{display:grid;gap:5px;font-size:17px;position:relative}
+input,select,textarea{font:inherit;font-size:18px;color:inherit;background:#fff;border:2px solid #d89a85;border-radius:10px;padding:11px 14px;min-height:50px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--pink);outline-offset:1px}
+form .btn{justify-self:start}#ok{min-height:1.6em}
+footer{margin-top:80px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+#yarn{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+.ball-on,.ball-on a,.ball-on button,.ball-on summary{cursor:none}
+.ball-on form,.ball-on form button{cursor:auto}
+.tag{position:fixed;bottom:12px;left:12px;z-index:50;background:var(--berry);color:var(--cream);font-size:13px;padding:4px 12px;border-radius:14px}
+.embed .tag{display:none}
+@media(max-width:820px){
+ body{font-size:17px}
+ .tag{display:none}header .logo{font-size:20px}header .btn{padding:6px 16px;font-size:16px}header nav{display:none}header .in{height:66px}
+ .hero .hint{display:none}.hero .label{left:18px;right:18px;width:auto;padding:22px 26px}.hero .label h1{font-size:24px}
+ .syl .tw,.intro .in,.care .in,.faq .in,.contact .in{grid-template-columns:1fr}
+ .intro svg{width:190%;margin-inline:-45%}
+ .g1{grid-column:1/13}.g2{grid-column:5/13;margin-top:0}.g3{grid-column:1/13}.g4{grid-column:1/9}
+ .scarf{height:360vh}.steps{display:block;position:relative;height:170px;padding:0 20px}
+ .steps li{position:absolute;inset:0 20px auto;opacity:0}.steps li.on{opacity:0}.steps li.now{opacity:1}
+ .care canvas{max-width:320px;margin:auto}
+ .pack th,.pack td{padding:14px 6px;font-size:15px}.pack thead th{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header id="hd"><div class="in">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#e2705d"/><path d="M4 13c8-6 18-6 26 0M3 19c9-5 20-4 27 2M9 5c-3 8-2 18 4 25M16 2c-2 10 0 21 6 29M24 4c0 8 2 15 7 20" fill="none" stroke="#fff3e2" stroke-width="1.8" stroke-linecap="round"/></svg>חיה קירשנבוים</a>
+  <nav aria-label="ראשי"><a href="#gallery">מה לומדים</a><a href="#day">מהלך הקורס</a><a href="#packs">המסלולים</a><a href="#syl">תוכנית המפגשים</a><a href="#faq">שאלות</a></nav>
+  <a class="btn" href="#contact">הרשמה</a>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="pin">
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <p class="after" id="after">כל סוודר בעולם<br>התחיל בלולאה אחת.</p>
+  <div class="label"><h1>חיה קירשנבוים, קורסי תפירה וסריגה</h1><p>שנים־עשר מפגשים בקבוצה קטנה, מהלולאה הראשונה ועד בגד גמור שלבשתם הביתה.</p></div>
+  <p class="hint">העבירו את הפקעת על הסריגה. היא נפרמת ונסרגת מחדש.</p>
+</div></section>
+
+<section class="intro"><div class="in">
+  <h2>מי שיודעת לקשור שרוך, יודעת להתחיל לסרוג.</h2>
+  <p>אני חיה קירשנבוים. אצלי לומדים ידיים לפני תאוריה: כבר בשעה הראשונה יש על המסרגה שורה שלמה, וכבר במפגש השני המכונה תופרת ישר. לא צריך ניסיון, רק סבלנות לפרום פעם או פעמיים.</p>
+</div>
+<svg viewBox="0 0 1440 520" aria-hidden="true" id="line"><path class="yarn" d="M1460 400C1330 480 1230 300 1120 350S960 478 862 452L578 452L578 300L512 402L438 366L540 172C570 132 618 116 660 104C680 150 760 150 780 104C822 116 870 132 900 172L1002 366L928 402L862 300L862 452C800 500 640 500 560 486C430 462 320 330 210 340S60 470 -20 400"/><path class="twist" d="M1460 400C1330 480 1230 300 1120 350S960 478 862 452L578 452L578 300L512 402L438 366L540 172C570 132 618 116 660 104C680 150 760 150 780 104C822 116 870 132 900 172L1002 366L928 402L862 300L862 452C800 500 640 500 560 486C430 462 320 330 210 340S60 470 -20 400"/><g class="face" fill="none" stroke="#6e1d1a" stroke-width="6" stroke-linecap="round" opacity="0"><path d="M584 250l23-22 23 22 23-22 23 22 23-22 23 22 23-22 23 22 23-22 23 22 23-22 18 18M584 290l23-22 23 22 23-22 23 22 23-22 23 22 23-22 23 22 23-22 23 22 23-22 18 18M590 430h260"/></g></svg>
+</section>
+
+<section class="gal" id="gallery"><div class="in">
+  <h2>מה יהיה לכן בידיים</h2>
+  <p class="lead">גללו, והסריגה תיפרם עד לתמונה. עברו עליה, והיא תיסרג שוב מתחת ליד.</p>
+  <div class="grid">
+    <figure class="g1"><canvas data-knit="img/balls.jpg" data-ar="1.63" data-cell="13" role="img" aria-label="פקעות צמר באדום, שמנת, חרדל, בורדו וטורקיז"></canvas><figcaption>צמר: איך קוראים תווית, ומה ההבדל בין כותנה למרינו</figcaption></figure>
+    <figure class="g2"><canvas data-knit="img/spools.jpg" data-ar=".8" data-cell="10" role="img" aria-label="שלושה סלילי חוט תפירה ומחט"></canvas><figcaption>חוט, מחט ומתח נכון</figcaption></figure>
+    <figure class="g3"><canvas data-knit="img/buttons.jpg" data-ar="1.7" data-cell="12" role="img" aria-label="כפתורים בגדלים ובצבעים שונים על רקע אפרסק"></canvas><figcaption>גימור: כפתורים, לולאות ורוכסנים</figcaption></figure>
+    <figure class="g4"><canvas data-knit="img/pins.jpg" data-ar="1.15" data-cell="11" role="img" aria-label="כרית סיכות אדומה עם סיכות צבעוניות"></canvas><figcaption>גזרות, סיכות ומדידה</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="scarf" id="day" aria-label="מהלך הקורס"><div class="pin">
+  <div class="in" style="width:100%"><h2>הקורס נסרג שורה אחרי שורה</h2></div>
+  <div class="wrap"><canvas id="scarf" aria-hidden="true"></canvas><i class="needle" id="needle"></i></div>
+  <ol class="steps" id="steps">
+    <li><h3>לולאה ראשונה</h3><p>מפגשים <b>1 עד 2</b>. אוחזים מסרגות, משחילים מכונה, וטועים בלי לחץ.</p></li>
+    <li><h3>יד יציבה</h3><p>מפגשים <b>3 עד 5</b>. עין ימין, עין שמאל ותפר ישר. יוצא צעיף או תיק בד.</p></li>
+    <li><h3>דוגמאות</h3><p>מפגשים <b>6 עד 8</b>. פסים, משבצות וצמות, וגזרה ראשונה על נייר.</p></li>
+    <li><h3>הבגד שלך</h3><p>מפגשים <b>9 עד 11</b>. כל אחת בוחרת פרויקט ומקבלת ליווי אישי.</p></li>
+    <li><h3>גימור ותצוגה</h3><p>מפגש <b>12</b>. כפתורים, גיהוץ ותווית עם השם שלך. ויש גם עוגה.</p></li>
+  </ol>
+</div></section>
+
+<section class="care"><div class="in">
+  <canvas data-knit="img/cones.jpg" data-ar=".78" data-cell="12" role="img" aria-label="שלושה קונוסים של חוט בבורדו, אדום וחרדל"></canvas>
+  <div><h2>הכול מחכה על השולחן</h2>
+  <dl><div><dt>ערכה אישית</dt><dd>זוג מסרגות עץ, ארבע פקעות, מספריים וסרט מדידה. הערכה שלך גם אחרי הקורס.</dd></div>
+  <div><dt>מכונה לכל משתתפת</dt><dd>שמונה עמדות תפירה. אין תור, ואפשר להישאר חצי שעה אחרי השיעור לסיים שורה.</dd></div>
+  <div><dt>חוברת וסרטוני חזרה</dt><dd>כל מפגש מסוכם בחוברת מאוירת ובסרטון קצר של הידיים, בלי דיבורים מיותרים.</dd></div>
+  <div><dt>פספסת מפגש?</dt><dd>משלימים בקבוצה המקבילה באותו שבוע, בלי תשלום.</dd></div></dl></div>
+</div></section>
+
+<section class="pack" id="packs"><div class="in">
+  <h2>שלושה מסלולים</h2>
+  <table><thead><tr><td></td><th scope="col">סריגה</th><th scope="col">תפירה</th><th scope="col">המשולב</th></tr></thead><tbody>
+  <tr><th scope="row">למי</th><td>מתחילות גמורות</td><td>מתחילות ומי שקצת תפרה</td><td>מי שרוצה את שני העולמות</td></tr>
+  <tr><th scope="row">מפגשים</th><td>12</td><td>12</td><td>20</td></tr>
+  <tr><th scope="row">משך מפגש</th><td>שעתיים</td><td>שעתיים וחצי</td><td>שעתיים וחצי</td></tr>
+  <tr><th scope="row">מתי</th><td>ראשון, 20:00</td><td>שלישי, 20:00</td><td>ראשון ושלישי, 9:30</td></tr>
+  <tr><th scope="row">בקבוצה</th><td>עד 10</td><td>עד 8</td><td>עד 8</td></tr>
+  <tr><th scope="row">יוצאים עם</th><td>צעיף, כובע וסוודר</td><td>תיק, כרית וחצאית</td><td>ארון קטן שלם</td></tr>
+  <tr><th scope="row">מחיר</th><td>1,440 ₪</td><td>1,680 ₪</td><td>2,600 ₪</td></tr></tbody></table>
+  <p class="note">המועדים והמחירים להמחשה בלבד.</p>
+</div></section>
+
+<section class="syl" id="syl"><div class="in"><h2>תוכנית המפגשים</h2><div class="tw"><div><h3>סריגה</h3><ol id="sk"></ol></div><div><h3>תפירה</h3><ol id="ss"></ol></div></div></div></section>
+
+<section class="faq" id="faq"><div class="in"><h2>שאלות לפני שנרשמים</h2><div>
+  <details open><summary>לא החזקתי מסרגה בחיים. זה מתאים?</summary><p>כן, לזה המסלול הראשון נבנה. הקבוצה קטנה, ואני יושבת ליד כל אחת בשני המפגשים הראשונים.</p></details>
+  <details><summary>צריך לקנות מכונת תפירה?</summary><p>לא. כל התרגול נעשה בסטודיו. מי שרוצה לקנות מקבלת ממני המלצה לפי תקציב.</p></details>
+  <details><summary>אפשר לבוא לשיעור ניסיון?</summary><p>אפשר להצטרף למפגש הראשון של כל קבוצה. אם זה לא זה, לא ממשיכים ולא משלמים על השאר.</p></details>
+  <details><summary>אני שמאלית. זה משנה?</summary><p>מלמדת גם שמאליות, עם חוברת מצוירת הפוך ומספריים מתאימים.</p></details>
+</div></div></section>
+
+<section class="contact" id="contact"><div class="in">
+  <div><h2>מתחילים בקצה של חוט</h2><p style="margin-top:18px;max-width:28em">השאירו פרטים, ואחזור אליכן במייל עם המקומות הפנויים ועם רשימת הצבעים של הערכה.</p><a class="mail" href="mailto:chaya@kirshenbaum.example" dir="ltr">chaya@kirshenbaum.example</a></div>
+  <form class="label" id="f" novalidate><label>השם שלך<input name="n" autocomplete="name"></label><label>אימייל לחזרה<input name="e" type="email" dir="ltr" autocomplete="email"></label><label>איזה מסלול?<select name="a"><option>סריגה</option><option>תפירה</option><option>המשולב</option><option>עוד לא החלטתי</option></select></label><button class="btn">שליחת הרשמה</button><p id="ok" role="status"></p></form>
+</div><div class="in"><footer><span>חיה קירשנבוים, קורסי תפירה וסריגה</span><span>אתר קונספט בעיצוב ובפיתוח BEYOND</span></footer></div></section>
+</main>
+<canvas id="yarn" aria-hidden="true"></canvas>
+<span class="tag">פרויקט קונספט · BEYOND</span>
+<script>
+{
+const Q=new URLSearchParams(location.search),EMBED=Q.has('embed'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(EMBED)document.documentElement.classList.add('embed');
+const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+
+/* ---------- one shared WebGL knitting machine, painted into many 2D canvases ---------- */
+const glc=document.createElement('canvas');glc.width=glc.height=16;
+const gl=glc.getContext('webgl',{premultipliedAlpha:false,alpha:true});
+let U,prog;
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(prog,o)};
+ prog=gl.createProgram();
+ sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+ sh(gl.FRAGMENT_SHADER,`precision highp float;
+ uniform sampler2D uP,uT,uM;uniform vec2 uR,uOff,uSize;uniform float uC,uUn,uIn,uInv,uSide,uTime,uHasT;uniform vec3 uBg,uTxt;
+ vec3 photo(vec2 px){return texture2D(uP,clamp((px-uOff)/uSize,.002,.998)).rgb;}
+ float mask(vec2 px){return texture2D(uM,px/uR).r;}
+ void main(){
+  vec2 px=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);
+  float e=uC*2.;vec2 g=vec2(mask(px+vec2(e,0.))-mask(px-vec2(e,0.)),mask(px+vec2(0.,e))-mask(px-vec2(0.,e)));
+  vec2 q=px+g*uC*1.6;
+  float h=uC*.78;float cx=q.x/uC;float col=floor(cx);float fx=fract(cx)-.5;float sd=fx<0.?-1.:1.;float ax=abs(fx);
+  float v=q.y/h+ax*1.15;float row=floor(v);float fv=fract(v)-.5;
+  vec2 c=vec2((col+.5+sd*.25)*uC,(row+.5-.29)*h);
+  float rows=uR.y/h,cols=uR.x/uC;
+  // unravel: row after row, each row runs sideways
+  float alt=mod(row,2.)<1.?col/cols:1.-col/cols;
+  float pos=row+alt;float un=1.-smoothstep(uUn*(rows+6.)-5.,uUn*(rows+6.),pos);if(uUn<=0.)un=0.;
+  float m=mask(c);
+  m=uInv>.5?un*(1.-smoothstep(.1,.7,m)):max(un,smoothstep(.05,.8,m));
+  // knitted so far
+  float made;if(uSide>.5){float a2=mod(col,2.)<1.?c.y/uR.y:1.-c.y/uR.y;made=step((cols-col-1.)+a2,uIn*(cols+1.));}else made=step(rows-row-alt,uIn*(rows+2.));
+  vec3 yarn=photo(c);
+  if(uHasT>.5){float t=texture2D(uT,c/uR).a;yarn=mix(yarn,uTxt,step(.45,t));}
+  float wob=m*sin(uTime*5.+col*.7+row)*.12;
+  vec2 d2=vec2((ax-.25+wob)/.245,fv/.66);float k=max(.001,1.-m);float d=length(d2)/mix(.25,1.,k);
+  float round_=sqrt(max(0.,1.-d*d));
+  float ply=.5+.5*sin((fv*2.4-(ax-.25)*5.)*9.);
+  float lum=.50+.62*round_+.07*(ply-.5);lum*=1.-.10*fv;
+  vec3 st=yarn*lum+vec3(.045)*round_*ply;
+  vec3 under=mix(yarn*vec3(.6,.5,.46),photo(px),smoothstep(0.,.25,m));
+  float a=(1.-smoothstep(.93,1.06,d))*(1.-smoothstep(.86,1.,m));
+  vec3 o=mix(under,st,a);
+  float al=1.;
+  if(made<.5){al=uSide>.5?0.:1.;o=uBg;}
+  gl_FragColor=vec4(o,al);}`);
+ gl.linkProgram(prog);gl.useProgram(prog);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(prog,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(prog,'p'),2,gl.FLOAT,false,0,0);
+ U=n=>gl.getUniformLocation(prog,n);const u={};['uP','uT','uM','uR','uOff','uSize','uC','uUn','uIn','uInv','uSide','uTime','uHasT','uBg','uTxt'].forEach(n=>u[n]=U(n));U=u;
+ gl.uniform1i(U.uP,0);gl.uniform1i(U.uT,1);gl.uniform1i(U.uM,2);
+}
+const tex=src=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);return t};
+const blank=gl&&tex(Object.assign(document.createElement('canvas'),{width:2,height:2}));
+const MW=80,MH=56;
+class Knit{
+ constructor(cv,o){Object.assign(this,{cv,cell:12,un:0,inn:1,inv:0,side:0,bg:[.969,.659,.529],txt:[1,.95,.886],fit:null},o);this.ctx=cv.getContext('2d');this.m=new Float32Array(MW*MH);this.b=new Uint8Array(MW*MH);this.live=0;this.dirty=1;this.vis=0;
+  if(gl){this.mt=tex();gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MW,MH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,this.b)}
+  new IntersectionObserver(e=>{this.vis=e[e.length-1].isIntersecting;this.dirty=1},{rootMargin:'80px'}).observe(cv);
+  new ResizeObserver(()=>this.size()).observe(cv);this.size()}
+ size(){const r=this.cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,1.5);this.d=d;this.W=Math.round(r.width*d);this.H=Math.round(r.height*d);this.cv.width=this.W;this.cv.height=this.H;if(this.onsize)this.onsize();this.dirty=1}
+ src(s,w,h){this.iw=w;this.ih=h;this.img=s;if(gl)this.pt=tex(s);this.dirty=1}
+ poke(x,y,rad){/* x,y in css px inside the canvas */const w=this.W/this.d,h=this.H/this.d,cx=x/w*MW,cy=y/h*MH,rx=rad/w*MW,ry=rad/h*MH;
+  for(let j=Math.max(0,cy-ry|0);j<Math.min(MH,cy+ry+1);j++)for(let i=Math.max(0,cx-rx|0);i<Math.min(MW,cx+rx+1);i++){const q=((i+.5-cx)/rx)**2+((j+.5-cy)/ry)**2;if(q<1){const v=(1-q)*1.15,k=j*MW+i;if(v>this.m[k])this.m[k]=Math.min(1,v)}}this.live=1}
+ draw(t){if(!this.img||!this.W||!this.vis)return;if(this.live){let s=0;for(let i=0;i<this.m.length;i++){this.m[i]*=.972;if(this.m[i]<.01)this.m[i]=0;s+=this.m[i];this.b[i]=this.m[i]*255}if(!s)this.live=0;this.dirty=1}
+  const mv=this.un>0&&this.un<1;if(!this.dirty&&!mv)return;this.dirty=0;
+  let sw,sh,ox,oy;if(this.fit)[ox,oy,sw,sh]=this.fit(this.W,this.H);else{const k=Math.max(this.W/this.iw,this.H/this.ih);sw=this.iw*k;sh=this.ih*k;ox=(this.W-sw)/2;oy=(this.H-sh)/2}
+  if(!gl){this.ctx.clearRect(0,0,this.W,this.H);this.ctx.drawImage(this.img,ox,oy,sw,sh);return}
+  if(glc.width<this.W||glc.height<this.H){glc.width=Math.max(glc.width,this.W);glc.height=Math.max(glc.height,this.H)}
+  gl.viewport(0,0,this.W,this.H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.pt);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.tt||blank);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,this.mt);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MW,MH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,this.b);gl.activeTexture(gl.TEXTURE0);
+  gl.uniform2f(U.uR,this.W,this.H);gl.uniform2f(U.uOff,ox,oy);gl.uniform2f(U.uSize,sw,sh);gl.uniform1f(U.uC,this.cell*this.d);gl.uniform1f(U.uUn,this.un);gl.uniform1f(U.uIn,this.inn);gl.uniform1f(U.uInv,this.inv);gl.uniform1f(U.uSide,this.side);gl.uniform1f(U.uTime,t/1000);gl.uniform1f(U.uHasT,this.tt?1:0);gl.uniform3fv(U.uBg,this.bg);gl.uniform3fv(U.uTxt,this.txt);
+  gl.drawArrays(gl.TRIANGLES,0,3);this.ctx.clearRect(0,0,this.W,this.H);this.ctx.drawImage(glc,0,glc.height-this.H,this.W,this.H,0,0,this.W,this.H)}
+}
+const load=(k,s)=>{const i=new Image;i.onload=()=>k.src(i,i.naturalWidth,i.naturalHeight);i.src=s};
+
+/* ---------- hero ---------- */
+const hc=$('hero'),mob=()=>innerWidth<821;
+const hero=new Knit(hc,{cell:mob()?5.5:10.5,inn:RM||EMBED?1:0,
+ fit:(W,H)=>{if(W/H<.9){const w=W*2.15,h=w/1.5;return[W/2-w*.49,H*.30,w,h]}const w=Math.max(W,H*1.45),h=w/1.5;return[(W-w)/2,H-h*.87,w,h]},
+ onsize(){if(!gl)return;const c=document.createElement('canvas');c.width=this.W;c.height=this.H;const x=c.getContext('2d'),m=this.W/this.H<.9;let fs=this.W*(m?.36:.25);x.font=`${fs}px "Varela Round"`;const want=this.W*(m?.9:.66);fs*=want/x.measureText('קירשנבוים').width;fs=Math.min(fs,this.H*(m?.16:.215));x.font=`${fs}px "Varela Round"`;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillStyle=x.strokeStyle='#fff';x.lineWidth=fs*.05;x.lineJoin='round';const y=this.H*(m?.175:.178);['חיה','קירשנבוים'].forEach((w,i)=>{const q=y+i*fs*(m?1.02:.86);x.fillText(w,this.W/2,q);x.strokeText(w,this.W/2,q)});if(this.tt)gl.deleteTexture(this.tt);this.tt=tex(c);this.cell=m?5.5:10.5}});
+load(hero,'img/hero.jpg');document.fonts.load('40px "Varela Round"','חיה').then(()=>hero.size());
+
+/* ---------- gallery tiles ---------- */
+const tiles=[...document.querySelectorAll('[data-knit]')].map(c=>{c.style.aspectRatio=c.dataset.ar;const k=new Knit(c,{cell:+c.dataset.cell,inv:1});load(k,c.dataset.knit);return k});
+
+/* ---------- scarf ---------- */
+const sc=$('scarf'),scarf=new Knit(sc,{cell:mob()?9:13,side:1,inn:0,onsize(){
+ const cw=this.cell*this.d,cols=Math.ceil(this.W/cw),rows=Math.ceil(this.H/(cw*.78)),c=document.createElement('canvas');c.width=cols;c.height=rows;const x=c.getContext('2d'),P=['#e2705d','#fff3e2','#8e2a22','#f7a887','#c9a06c'],S=['#fff3e2','#e2705d','#f7a887','#6e1d1a','#fff3e2'];
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const s=Math.min(4,Math.floor((cols-1-i)/cols*5)),u=cols-1-i;let on=0;
+  if(s==0)on=(u%6==2&&j%6==2)||(u%6==5&&j%6==5);if(s==1)on=Math.abs((u%12)-6)==(j%9)%7;if(s==2){const a=u%10-4.5,b=j%10-4;on=Math.abs(a)+Math.abs(b)<3&&!(b<-1&&Math.abs(a)<1)}if(s==3)on=j%7<2;if(s==4)on=(u+j)%8<2||(u-j+800)%8<2;
+  x.fillStyle=(on?S:P)[s];x.fillRect(i,j,1,1)}
+ this.img=c;this.iw=cols;this.ih=rows;if(gl){this.pt=tex(c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)}},fit(W,H){return[0,0,this.iw*this.cell*this.d,this.ih*this.cell*this.d*.78]}});
+const steps=[...$('steps').children];
+
+/* ---------- line drawing ---------- */
+const ln=$('line'),yp=ln.querySelector('.yarn'),tw=ln.querySelector('.twist'),L=yp.getTotalLength();yp.style.strokeDasharray=L;
+
+/* ---------- scroll ---------- */
+const hd=$('hd');let ly=0;
+function scroll(){const y=scrollY,vh=innerHeight;
+ hd.classList.toggle('up',y>ly&&y>vh*.5);ly=y;
+ const hp=cl(y/(hc.parentElement.parentElement.offsetHeight-vh));hero.un=cl((hp-.04)/.72);hero.dirty=1;$('after').style.opacity=cl((hp-.66)/.14);$('after').style.transform=`translateY(${(1-cl((hp-.66)/.2))*30}px)`;
+ for(const k of tiles){const r=k.cv.getBoundingClientRect(),p=cl((vh*.92-r.top)/(Math.min(vh*.62,r.height*.6+vh*.3)));const n=RM?1:p;if(n!==k.un){k.un=n;k.dirty=1}}
+ const r=ln.getBoundingClientRect(),lp=RM?1:cl((vh*.95-r.top)/(vh*.8));yp.style.strokeDashoffset=L*(1-lp);tw.style.opacity=lp>.98?.55:0;ln.querySelector('.face').style.opacity=cl((lp-.8)*6);
+ const s=$('day').getBoundingClientRect(),sp=cl(-s.top/(s.height-vh));scarf.inn=cl(.04+sp*1.04);scarf.dirty=1;$('needle').style.right=scarf.inn*100+'%';$('needle').style.opacity=scarf.inn>=1?0:1;
+ const now=Math.min(4,Math.floor(scarf.inn*4.999));steps.forEach((e,i)=>{e.classList.toggle('on',i<=now);e.classList.toggle('now',i==now)})}
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();
+
+/* ---------- pointer: a ball of yarn with a thread that has weight ---------- */
+const yc=$('yarn'),yx=yc.getContext('2d');let px=-99,py=-99,seen=0,last=-1e9,bx=0,by=0,rot=0,bs=1,tbs=1,col='#e2705d';const N=44,T=[];
+const ys=()=>{const d=Math.min(devicePixelRatio||1,2);yc.width=innerWidth*d;yc.height=innerHeight*d;yx.setTransform(d,0,0,d,0,0)};ys();addEventListener('resize',ys);
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;last=performance.now();
+ if(e.pointerType=="mouse"&&FINE&&!seen&&!RM){seen=1;bx=px;by=py;for(let i=0;i<N;i++)T.push({x:px,y:py,ox:px,oy:py});document.documentElement.classList.add('ball-on')}
+ const t=e.target.closest?e.target:document.body;tbs=t.closest('form')?0:t.closest('a,button,summary')?1.55:1;col=t.closest('.contact,.syl')?'#f7a887':t.closest('.hero,.care')?'#8e2a22':'#e2705d';
+ for(const k of[hero,...tiles,scarf]){if(!k.vis)continue;const r=k.cv.getBoundingClientRect();if(px>r.left&&px<r.right&&py>r.top&&py<r.bottom)k.poke(px-r.left,py-r.top,k==hero?130:k==scarf?46:Math.min(120,r.width*.28))}},{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>tbs=0);
+function ball(){const dx=px-bx,dy=py-by;bx+=dx*.42;by+=dy*.42;rot+=(dx*.42)/18;bs+=(tbs-bs)*.18;
+ T[0].x=bx;T[0].y=by+10*bs;for(let i=1;i<N;i++){const p=T[i],vx=(p.x-p.ox)*.93,vy=(p.y-p.oy)*.93;p.ox=p.x;p.oy=p.y;p.x+=vx;p.y+=vy+.28}
+ for(let k=0;k<6;k++)for(let i=1;i<N;i++){const a=T[i-1],b=T[i],x=b.x-a.x,y=b.y-a.y,d=Math.hypot(x,y)||1,f=(d-8)/d;if(i==1){b.x-=x*f;b.y-=y*f}else{a.x+=x*f*.5;a.y+=y*f*.5;b.x-=x*f*.5;b.y-=y*f*.5}}
+ yx.clearRect(0,0,innerWidth,innerHeight);if(bs<.05)return;yx.lineCap=yx.lineJoin='round';yx.globalAlpha=cl(bs);
+ const path=()=>{yx.beginPath();yx.moveTo(T[0].x,T[0].y);for(let i=1;i<N-1;i++)yx.quadraticCurveTo(T[i].x,T[i].y,(T[i].x+T[i+1].x)/2,(T[i].y+T[i+1].y)/2);yx.stroke()};
+ yx.strokeStyle=col;yx.lineWidth=4.5;path();yx.strokeStyle='#fff3e2';yx.globalAlpha*=.5;yx.lineWidth=4.5;yx.setLineDash([1.2,5]);path();yx.setLineDash([]);yx.globalAlpha=cl(bs);
+ yx.save();yx.translate(bx,by);yx.rotate(rot);yx.scale(bs,bs);yx.fillStyle=col;yx.beginPath();yx.arc(0,0,17,0,7);yx.fill();yx.strokeStyle='#fff3e2';yx.lineWidth=1.7;yx.clip();for(const[a,o]of[[0,-9],[0,-3],[0,3],[1.1,-8],[1.1,-2],[1.1,4],[2.2,7],[2.2,12]]){yx.save();yx.rotate(a);yx.beginPath();yx.arc(0,o+34,34,Math.PI*1.2,Math.PI*1.8);yx.stroke();yx.restore()}yx.restore();yx.globalAlpha=1}
+
+const li=(i,a)=>$(i).innerHTML=a.map(x=>`<li>${x}</li>`).join('');
+li('sk',['הלולאה, השורה הראשונה','עין ימין, ואיך פורמים בלי לבכות','עין שמאל וגומי','צעיף: מתחילים','צעיף: סוגרים וגודלים','פסים והחלפת צבע','קריאת תרשים','צמות','כובע בעיגול','סוודר: גב וחזית','סוודר: שרוולים','חיבור, כביסה ותצוגה']);
+li('ss',['להכיר את המכונה','תפר ישר, פינה ועיגול','תיק בד: גזירה','תיק בד: בטנה ורצועות','כרית עם רוכסן','לקרוא גזרה','לקחת מידות','בדים: מה נמתח ומה לא','חצאית: גזירה','חצאית: חיבור ורוכסן','חצאית: מכפלת ביד','כפתורים, גיהוץ ותצוגה']);
+
+/* ---------- loop ---------- */
+const t0=performance.now();let hk=RM||EMBED;
+function tick(t){
+ if(!hk){hero.inn=cl((t-t0-150)/1700);hero.dirty=1;if(hero.inn>=1)hk=1}
+ if(!RM&&hero.vis&&t-last>2200&&hero.un<.5&&hk){const r=hc.getBoundingClientRect(),m=r.width/r.height<.9,a=t/1500;hero.poke(r.width*(.5+(m?.3:.2)*Math.sin(a)),r.height*((m?.66:.62)+.1*Math.sin(a*1.7)),m?95:150)}
+ hero.draw(t);scarf.draw(t);for(const k of tiles)k.draw(t);if(seen)ball();requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('ok');if(!f.n.value.trim())return ok.textContent='חסר שם, כדי שאדע אל מי לחזור.',f.n.focus();if(!/^\S+@\S+\.\S+$/.test(f.e.value))return ok.textContent='כתובת המייל לא שלמה. בדקו שיש בה @ ונקודה.',f.e.focus();ok.textContent='תודה, '+f.n.value.trim()+'. זה אתר קונספט, ולכן ההרשמה לא נשלחה באמת.'});
+const at=Q.get('at');if(at&&$(at))setTimeout(()=>$(at).scrollIntoView(),200);
+}
+</script>
+</body></html>
