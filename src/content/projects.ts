@@ -74,7 +74,7 @@ export type Project = {
 export const workIntro = {
   kicker: 'תיק עבודות',
   title: 'תיק עבודות',
-  lead: 'שישה־עשר פרויקטים ושישה־עשר עולמות: אחד־עשר אתרי תדמית, שלושה אתרי שירות וקורסים ושתי מערכות חכמות. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
+  lead: 'ארבעה־עשר פרויקטים וארבעה־עשר עולמות: עשרה אתרי תדמית, שלושה אתרי שירות וקורסים ומערכת חכמה אחת. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
   dragHint: 'גללו כדי לנוע בין הפרויקטים',
   next: {
     kicker: 'הפרויקט הבא',
@@ -287,29 +287,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'nativ',
-    status: 'published',
-    concept: true,
-    name: 'נתיב',
-    sector: 'מערכת AI · ניהול צי חלוקה',
-    summary:
-      'מערכת לניהול נהגי חלוקה: מפה חיה, הצעה לשינוי מסלול כשיש עומס, לוח שיבוץ בגרירה ואפליקציית נהג שנבנתה לשמש של הצהריים. ה־AI מציע, והסדרן מאשר.',
-    url: '/prototypes/nativ/index.html',
-    disciplines: ['System Design', 'AI UX', 'Mobile UX', 'UI'],
-    challenge:
-      'סדרן אחד מנהל עשרות עצירות ביום. כשמשהו משתבש הוא צריך להחליט תוך דקות, על סמך מפה, טלפונים והודעות, והנהג בשטח מקבל שינויים בלי הסבר.',
-    solution:
-      'שלושה מסכים: מפה עם נהגים בתנועה והתראה עם מסלול חלופי, תכנון יום בגאנט עם שיבוץ אוטומטי מוסבר וגרירה בין נהגים, ואפליקציית נהג עם החלקה לאישור מסירה.',
-    thinking:
-      'במערכת תפעולית כל שנייה של בלבול עולה כסף. ה־AI מקבל את הצבע של סימון כביש, ומופיע רק כהצעה עם סיבה ומספרים. אפליקציית הנהג בהירה וגדולה, כי משתמשים בה ברכב ובשמש.',
-    layout: 'wide',
-    accent: 'indigo',
-    media: {
-      desktop: { embed: '/prototypes/nativ/index.html?embed=1&view=map', title: 'נתיב: מפה חיה' },
-      mobile: { embed: '/prototypes/nativ/index.html?embed=1&view=driver', title: 'נתיב: אפליקציית נהג' },
-    },
-  },
-  {
     slug: 'haela',
     status: 'published',
     concept: true,
@@ -330,29 +307,6 @@ export const projects: Project[] = [
     media: {
       cover: { embed: '/prototypes/haela/index.html?embed=1', title: 'האלה 12: חזית הבניין' },
       desktop: { embed: '/prototypes/haela/index.html?embed=1&at=pick', title: 'האלה 12: בחירת דירה' },
-    },
-  },
-  {
-    slug: 'keren',
-    status: 'published',
-    concept: true,
-    name: 'קרן',
-    sector: 'אתר תדמית · מערכות סולאריות לגג',
-    summary:
-      'אתר לחברת מערכות סולאריות שבו מזיזים את השמש מעל בית ורואים כמה חשמל הגג מייצר בכל שעה. אחריו מחשבון החזר עם גרף ל־25 שנה, אפליקציית ניטור ושאלות נפוצות.',
-    url: '/prototypes/keren/index.html',
-    disciplines: ['Brand Experience', 'UX', 'UI', 'Interactive'],
-    challenge:
-      'אנרגיה סולארית נמכרת בטבלאות ובמונחים טכניים, ולקוחות פרטיים לא מבינים כמה ירוויחו ומתי. והאמון נשבר כשהמספרים נראים טובים מדי.',
-    solution:
-      'פתיחה עם גג חי ועקומת ייצור לפי שעה, שלושה שלבי עבודה, מחשבון עם ארבעה נתונים והנחות גלויות, הצצה לאפליקציית הניטור וטופס לסקר גג.',
-    thinking:
-      'במקום להבטיח, האתר מראה: השמש זזה, הפאנלים מאירים והמספרים עולים. כל הנחה בחישוב כתובה ליד התוצאה, כי שקיפות היא מה שמבדיל חברה רצינית מפרסומת.',
-    layout: 'wide',
-    accent: 'tangerine',
-    media: {
-      desktop: { embed: '/prototypes/keren/index.html?embed=1', title: 'קרן: אתר החברה' },
-      mobile: { embed: '/prototypes/keren/index.html?embed=1', title: 'קרן במובייל' },
     },
   },
   {
