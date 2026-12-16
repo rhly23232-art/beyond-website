@@ -74,7 +74,7 @@ export type Project = {
 export const workIntro = {
   kicker: 'תיק עבודות',
   title: 'תיק עבודות',
-  lead: 'ארבעה־עשר פרויקטים וארבעה־עשר עולמות: עשרה אתרי תדמית, שלושה אתרי שירות וקורסים ומערכת חכמה אחת. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
+  lead: 'עשרה פרויקטים ועשרה עולמות: שמונה אתרי תדמית ושני אתרי שירות וקורסים. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
   dragHint: 'גללו כדי לנוע בין הפרויקטים',
   next: {
     kicker: 'הפרויקט הבא',
@@ -120,29 +120,6 @@ export const projects: Project[] = [
     media: {
       desktop: { embed: '/prototypes/kav/index.html?embed=1', title: 'KAV: אתר התדמית' },
       mobile: { embed: '/prototypes/kav/index.html?embed=1', title: 'KAV במובייל' },
-    },
-  },
-  {
-    slug: 'moked',
-    status: 'published',
-    concept: true,
-    name: 'מוקד',
-    sector: 'מערכת AI · ניהול מוקד עירוני',
-    summary:
-      'מערכת לניהול מוקד עירוני שבה ה-AI מסווג ומתעדף כל פנייה ומסביר למה. היא מזהה כפילויות, מציעה צוות ומנסחת תשובה לתושב, וההחלטה נשארת תמיד אצל האדם.',
-    href: '/work/moked',
-    disciplines: ['System Design', 'AI UX', 'Data Viz', 'UI'],
-    challenge:
-      'מאות פניות ביום מכמה ערוצים, סיווג ידני וכפילויות ששולחות כמה צוותים לאותו מפגע. וכשמכניסים AI, צריך לענות על שאלה חדשה: איך סומכים על החלטה שלא מבינים?',
-    solution:
-      'שישה מסכים: מרכז שליטה עם מפה חיה, תור פניות עם ניתוח AI מוסבר, שיבוץ בגרירה, ניתוח נתונים עם תחזית, עוזר AI שעונה עם מקור, ומסך מדיניות שקובע מה מותר לאוטומציה.',
-    thinking:
-      'ב-AI UX המסך החשוב הוא זה שמסביר את ההחלטה. לכן כל סיווג מגיע עם פירוק גורמים וסימון הביטויים בהודעה המקורית, והגרדיאנט הסגול שמור רק לתוכן שה-AI יצר.',
-    layout: 'split',
-    accent: 'indigo',
-    media: {
-      cover: { embed: '/prototypes/moked/index.html?embed=1&view=overview&theme=dark', title: 'מוקד: מרכז שליטה במצב כהה' },
-      desktop: { embed: '/prototypes/moked/index.html?embed=1&view=inbox', title: 'מוקד: תור פניות וניתוח AI' },
     },
   },
   {
@@ -212,29 +189,6 @@ export const projects: Project[] = [
     media: {
       desktop: { embed: '/prototypes/country/index.html?embed=1', title: 'הקאנטרי ברמות: האתר' },
       mobile: { embed: '/prototypes/country/index.html?embed=1', title: 'הקאנטרי ברמות במובייל' },
-    },
-  },
-  {
-    slug: 'tipat',
-    status: 'published',
-    concept: true,
-    name: 'טיפת חלב',
-    sector: 'אתר שירות · מעקב גדילה וקביעת תורים',
-    summary:
-      'אתר לטיפת חלב שכונתית, בנוי כסרגל גובה. העכבר הוא עיפרון שמודד ומטפטף חלב, האותיות נמתחות אליו, הצעצועים גדלים בגלילה, ובסוף קובעים תור בארבע בחירות.',
-    url: '/prototypes/tipat/index.html',
-    disciplines: ['Service Design', 'UX', 'UI', 'Motion'],
-    challenge:
-      'הורים עייפים קובעים תור ביד אחת, עם תינוק ביד השנייה. אתרי שירות ציבורי מרגישים כמו טופס, ודורשים מהם לחפש את מה שהם צריכים.',
-    solution:
-      'ארבעה גילים עם צעצוע ומספר שגדל, מדרגות שמסבירות מה קורה בביקור, לוח גדילה אישי למזכרת, וקביעת תור בכפתורים גדולים: סיבה, יום, שעה ושם.',
-    thinking:
-      'סימון גובה על הקיר הוא הרגע החגיגי של כל ביקור, ולכן הוא הפך לשפת האתר. צבעי פסטל, אותיות עגולות וצעצועים בתלת־ממד שומרים על רוך, בלי צילומים ובלי דמויות.',
-    layout: 'wide',
-    accent: 'lime',
-    media: {
-      desktop: { embed: '/prototypes/tipat/index.html?embed=1', title: 'טיפת חלב: האתר' },
-      mobile: { embed: '/prototypes/tipat/index.html?embed=1&at=a2', title: 'טיפת חלב במובייל' },
     },
   },
   {
@@ -330,26 +284,6 @@ export const projects: Project[] = [
     media: { desktop: { embed: '/prototypes/keshet/index.html?embed=1', title: 'קשת: החדר התלת־ממדי' }, mobile: { embed: '/prototypes/keshet/index.html?embed=1', title: 'קשת במובייל' } },
   },
   {
-    slug: 'shamenet',
-    status: 'published',
-    concept: true,
-    name: 'שמנת',
-    sector: 'אתר תדמית · קייטרינג חלבי בוטיק',
-    summary:
-      'אתר לקייטרינג חלבי שכולו מבט מלמעלה על שולחן ערוך. המגשים מתרוממים ומטילים צל לפי תנועת העכבר, התפריטים מסתובבים כמו קרש הגשה, ובונה השולחן מתמלא ומחשב מחיר לסועד.',
-    url: '/prototypes/shamenet/index.html',
-    disciplines: ['Brand Experience', 'UX', 'UI', 'Illustration'],
-    challenge:
-      'קייטרינג נבחר לפי תמונות ומחיר, אבל רוב האתרים בתחום הם רשימת מנות ו־PDF. קשה לדמיין איך השולחן ייראה ביום האירוע וכמה זה יעלה.',
-    solution:
-      'פתיחה של שולחן עם מגשים מצוירים שזזים בעומק, שלושה תפריטים לפי שעות היום, בונה שולחן חי עם מספר אורחים ומחיר, ותהליך הזמנה ברור עד עריכת השולחן.',
-    thinking:
-      'זווית המבט של המארח, מלמעלה, היא הרעיון של כל האתר. הצבעים לקוחים מהשמנת, מהזית ומהדבש, והכול רך ועגול כמו הצלחות עצמן.',
-    layout: 'wide',
-    accent: 'mist',
-    media: { desktop: { embed: '/prototypes/shamenet/index.html?embed=1', title: 'שמנת: השולחן מלמעלה' }, mobile: { embed: '/prototypes/shamenet/index.html?embed=1', title: 'שמנת במובייל' } },
-  },
-  {
     slug: 'adasha',
     status: 'published',
     concept: true,
@@ -388,26 +322,6 @@ export const projects: Project[] = [
     layout: 'wide',
     accent: 'lime',
     media: { desktop: { embed: '/prototypes/erev/index.html?embed=1', title: 'ערב: האולם מוכן' }, mobile: { embed: '/prototypes/erev/index.html?embed=1', title: 'ערב במובייל' } },
-  },
-  {
-    slug: 'kubiya',
-    status: 'published',
-    concept: true,
-    name: 'קוביה',
-    sector: 'אתר תדמית · חנות משחקים',
-    summary:
-      'אתר לחנות משחקים שבנוי מקוביות אותיות: הכותרת נופלת ונבנית מקוביות תלת־ממדיות, והצעצועים בורחים מהעכבר כמו חיים. מדפים לפי גיל, קופסאות קטגוריה מסתובבות ובונה עטיפת מתנה.',
-    url: '/prototypes/kubiya/index.html',
-    disciplines: ['E-commerce', 'UX', 'UI', 'Motion'],
-    challenge:
-      'הורים מחפשים מתנה מתאימה לגיל, מהר, ורוב החנויות מציגות קטלוג ארוך בלי הכוונה. בנוסף, אתר של חנות משחקים צריך להיות כיף בעצמו.',
-    solution:
-      'פתיחה עם קוביות וצעצועים אינטראקטיביים, מדף לפי ארבעה גילים עם כרטיסים שנטים ואנימציה של הוספה לסל, שש קופסאות קטגוריה בתלת־ממד, ובונה עטיפה עם נייר, סרט וברכה.',
-    thinking:
-      'הקוביה היא צעצוע שכולם מכירים, ולכן היא שפת העיצוב: מסגרות עבות, צללים קשיחים ומדבקות נטויות. הכיף נשאר בשליטה, והקנייה עצמה פשוטה וברורה.',
-    layout: 'mobile',
-    accent: 'tangerine',
-    media: { phones: [ { embed: '/prototypes/kubiya/index.html?embed=1&at=ages', title: 'קוביה: מדף לפי גיל' }, { embed: '/prototypes/kubiya/index.html?embed=1', title: 'קוביה: הקוביות' }, { embed: '/prototypes/kubiya/index.html?embed=1&at=gift', title: 'קוביה: עטיפת מתנה' } ] },
   },
   {
     slug: 'case-01',

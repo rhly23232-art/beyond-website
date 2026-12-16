@@ -12,7 +12,6 @@ import styles from './Case.module.css';
 
 const SPECIMEN: Record<string, string> = {
   kav: '"Case Frank", Georgia, serif',
-  moked: '"Case Plex", var(--font-he)',
 };
 
 const CHAPTERS = [
@@ -521,22 +520,24 @@ export function CaseStudy({ c }: { c: CaseData }) {
         </Chapter>
 
         {/* ---------------------------------------------------- NEXT CASE */}
-        <section className={`section ${styles.nextCase}`} data-theme="dark" aria-label="הפרויקט הבא" style={{ ['--next-accent' as string]: next.accent }}>
-          <a href={`/work/${next.slug}`} className={styles.nextLink}>
-            <span className="container">
-              <span className={styles.nextKicker}>
-                <span className="en">Next · {next.index}</span> הפרויקט הבא
+        {next.slug !== c.slug && (
+          <section className={`section ${styles.nextCase}`} data-theme="dark" aria-label="הפרויקט הבא" style={{ ['--next-accent' as string]: next.accent }}>
+            <a href={`/work/${next.slug}`} className={styles.nextLink}>
+              <span className="container">
+                <span className={styles.nextKicker}>
+                  <span className="en">Next · {next.index}</span> הפרויקט הבא
+                </span>
+                <span className={styles.nextName}>
+                  {next.name}
+                  <Arrow direction="left" className={styles.nextArrow} />
+                </span>
+                <span className={styles.nextType}>
+                  {next.type} · {next.sector}
+                </span>
               </span>
-              <span className={styles.nextName}>
-                {next.name}
-                <Arrow direction="left" className={styles.nextArrow} />
-              </span>
-              <span className={styles.nextType}>
-                {next.type} · {next.sector}
-              </span>
-            </span>
-          </a>
-        </section>
+            </a>
+          </section>
+        )}
       </main>
       <Footer />
     </>
