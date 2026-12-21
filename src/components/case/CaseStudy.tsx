@@ -11,7 +11,7 @@ import { Flow, Journey, Matrix, Sitemap, Wireframe } from './Diagrams';
 import styles from './Case.module.css';
 
 const SPECIMEN: Record<string, string> = {
-  kav: '"Case Frank", Georgia, serif',
+  kav: 'var(--font-he)',
 };
 
 const CHAPTERS = [
