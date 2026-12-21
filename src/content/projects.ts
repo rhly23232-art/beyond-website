@@ -100,6 +100,30 @@ export const workIntro = {
 
 export const projects: Project[] = [
   {
+    slug: 'classa',
+    status: 'published',
+    concept: true,
+    name: 'CLASSA',
+    sector: 'זהות מותגית ואתר · סטודיו לעיצוב ותקשורת חזותית',
+    summary:
+      'זהות מותגית ואתר לסטודיו לעיצוב, שבנויים משש צורות: כל אות בלוגו היא צורה אחרת, ויחד הן כיתה אחת. באתר הלוגו מתכנס מול העיניים, ומשם השפה עוברת לאפליקציה, לרשתות, לשלט בכניסה ולסרטון תדמית של 45 שניות.',
+    href: '/prototypes/classa/index.html',
+    url: '/prototypes/classa-site/index.html',
+    disciplines: ['Brand Identity', 'Logo Design', 'Web Design', 'Motion'],
+    challenge:
+      'סטודיו שבו כמה מעצבים עובדים יחד צריך שם וזהות שיגידו שני דברים בבת אחת: שזו קבוצה של אנשים יצירתיים, ושהעבודה ברמה הגבוהה ביותר. בשוק מלא בלוגואים של טקסט נקי, קשה להיזכר בסטודיו אחד מתוך רבים.',
+    solution:
+      'השם CLASSA מחבר כיתה ו־Class A. כל אות בלוגו נבנתה מצורה גיאומטרית אחרת, וה־A הצהובה היא גם ציון וגם גג משותף. המערכת כוללת לוגו אופקי וגרסה מרובעת, אייקון, פלטה של שחור, צהוב ונייר, טיפוגרפיה ב־Rubik, באנר מונפש, סרטון תדמית והדמיות על כל מסך ובחלל הסטודיו.',
+    thinking:
+      'הצורות הן גם הלוגו וגם השפה כולה: הן מתפרקות לאריחים, לפוסטים, לאייקונים ולתנועה, כך שכל תוצר מזוהה גם בלי השם. צבע אחד חזק לצד שחור מבטיח שהזהות עובדת בכל גודל, מסמל על שעון חכם ועד קיר במשרד.',
+    layout: 'wide',
+    accent: 'lime',
+    media: {
+      desktop: { embed: '/prototypes/classa-site/index.html?embed=1', title: 'CLASSA: אתר הסטודיו' },
+      mobile: { embed: '/prototypes/classa-site/index.html?embed=1', title: 'CLASSA: אתר הסטודיו במובייל' },
+    },
+  },
+  {
     slug: 'kav',
     status: 'published',
     concept: true,
@@ -120,29 +144,6 @@ export const projects: Project[] = [
     media: {
       desktop: { embed: '/prototypes/kav/index.html?embed=1', title: 'KAV: אתר התדמית' },
       mobile: { embed: '/prototypes/kav/index.html?embed=1', title: 'KAV במובייל' },
-    },
-  },
-  {
-    slug: 'classa',
-    status: 'published',
-    concept: true,
-    name: 'CLASSA',
-    sector: 'זהות מותגית · סטודיו לעיצוב ותקשורת חזותית',
-    summary:
-      'זהות מותגית לסטודיו לעיצוב, שבנויה משש צורות: כל אות בלוגו היא צורה אחרת, ויחד הן כיתה אחת. הלוגו מתכנס מול העיניים, ומשם השפה עוברת לאתר, לאפליקציה, לרשתות, לשלט בכניסה ולסרטון תדמית של 45 שניות.',
-    url: '/prototypes/classa/index.html',
-    disciplines: ['Brand Identity', 'Logo Design', 'Motion', 'Art Direction'],
-    challenge:
-      'סטודיו שבו כמה מעצבים עובדים יחד צריך שם וזהות שיגידו שני דברים בבת אחת: שזו קבוצה של אנשים יצירתיים, ושהעבודה ברמה הגבוהה ביותר. בשוק מלא בלוגואים של טקסט נקי, קשה להיזכר בסטודיו אחד מתוך רבים.',
-    solution:
-      'השם CLASSA מחבר כיתה ו־Class A. כל אות בלוגו נבנתה מצורה גיאומטרית אחרת, וה־A הצהובה היא גם ציון וגם גג משותף. המערכת כוללת לוגו אופקי וגרסה מרובעת, אייקון, פלטה של שחור, צהוב ונייר, טיפוגרפיה ב־Rubik, באנר מונפש, סרטון תדמית והדמיות על כל מסך ובחלל הסטודיו.',
-    thinking:
-      'הצורות הן גם הלוגו וגם השפה כולה: הן מתפרקות לאריחים, לפוסטים, לאייקונים ולתנועה, כך שכל תוצר מזוהה גם בלי השם. צבע אחד חזק לצד שחור מבטיח שהזהות עובדת בכל גודל, מסמל על שעון חכם ועד קיר במשרד.',
-    layout: 'wide',
-    accent: 'lime',
-    media: {
-      desktop: { embed: '/prototypes/classa/index.html?embed=1', title: 'CLASSA: הלוגו מתכנס משש צורות' },
-      mobile: { embed: '/prototypes/classa/index.html?embed=1&at=concept', title: 'CLASSA במובייל: שש צורות, כיתה אחת' },
     },
   },
   {
