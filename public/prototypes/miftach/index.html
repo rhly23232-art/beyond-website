@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מִפְתָּח · סטודיו לאדריכלות (פרויקט קונספט)</title>
+<meta name="description" content="מִפְתָּח, סטודיו לאדריכלות. תריסי צילום שנפתחים, מסע אחד רצוף דרך הפתחים של הבית ושרטוט שהופך לקיר. אתר קונספט מאת BEYOND.">
+<meta name="theme-color" content="#0d1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d1420'/%3E%3Cpath d='M14 54V12h36v42H38V26H26v28z' fill='%23f0a540'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/wall.webp">
+<link rel="preload" as="image" href="img/villa.webp">
+<link rel="stylesheet" href="../lib/fonts.css">
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+:root{--night:#0d1420;--dusk:#1c2a40;--ink:#18222f;--stone:#d7d5cf;--stone2:#c6c4bd;--lamp:#f0a540;--soft:rgba(24,34,47,.72);--gut:clamp(20px,4.6vw,88px);--ease:cubic-bezier(.16,1,.3,1)}
+body{background:var(--stone);color:var(--ink);font:400 clamp(16px,1.15vw,19px)/1.65 Heebo,Arial,sans-serif}
+::selection{background:var(--lamp);color:var(--night)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
+h1,h2,h3{font-weight:200;line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(44px,7.2vw,132px)}
+h2 b,h1 b{font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--lamp);color:var(--night);font-weight:600;transition:background .3s,color .3s}
+.btn:hover{background:var(--ink);color:#fff}
+.on-dark .btn:hover,.stage .btn:hover{background:#fff;color:var(--night)}
+
+/* pointer: an architect's cross-hair that measures the page */
+.cross{inset:0;width:0;height:0;color:#fff;mix-blend-mode:difference;transition:opacity .3s}
+.cross i{position:absolute;background:currentColor;opacity:.34}
+.cross i:nth-child(1){width:200vw;height:1px;left:-100vw;top:0}
+.cross i:nth-child(2){width:1px;height:200vh;top:-100vh;left:0}
+.cross span{position:absolute;left:12px;top:-26px;font-size:13px;white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}
+.cross[data-on=talk] i{opacity:.8}
+.cross[data-on=gone]{opacity:0}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:36px;height:84px;padding:0 var(--gut);color:#fff;transition:background .5s,color .5s,height .5s var(--ease)}
+.top.solid{background:var(--stone);color:var(--ink);height:68px}
+.logo{font-size:27px;font-weight:600;letter-spacing:-.03em;display:flex;align-items:center;gap:12px;min-height:44px}
+.logo svg{width:20px;height:26px}
+.top nav{margin-inline-start:auto;display:flex;gap:32px}
+.top nav a{padding:12px 0;font-size:16px;position:relative}
+.top nav a::after{content:"";position:absolute;inset:auto 0 8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.top nav a:hover::after{transform:none}
+.top .btn{min-height:44px;padding:0 20px;font-size:16px}
+@media(max-width:860px){.top nav{display:none}.top .btn{margin-inline-start:auto}.top{height:68px}}
+
+/* the journey: hero and rooms share one pinned stage */
+.trip{position:relative;height:720svh;background:var(--night)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;isolation:isolate}
+.room{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.room.on{visibility:visible}
+.room img,.room .shut{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.room img{object-fit:cover}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,20,.88),rgba(8,12,20,.5) 34%,rgba(8,12,20,0) 68%);opacity:var(--veil,0);pointer-events:none}
+.shut{perspective:1700px;transform-origin:0 0}
+.slat{position:absolute;top:0;bottom:0;transform-style:preserve-3d;will-change:transform}
+.slat>i{position:absolute;inset:0 -0.6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.slat>i:last-child{transform:rotateY(180deg)}
+.slat>i::before{content:"";position:absolute;top:0;height:100%;width:var(--W);background:var(--pic) var(--pos,50% 50%)/cover}
+.slat>i::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--sh,0)}
+.shut .behind{position:absolute;inset:0;background:url(img/villa.webp) 50% 45%/cover;filter:brightness(.5) saturate(1.3)}
+.knock{position:absolute;inset:0;z-index:5;width:100%;cursor:pointer;display:grid;place-content:center;justify-items:center;text-align:center;color:#fff;transition:opacity .5s,visibility .5s}
+.knock b{font-weight:100;font-size:clamp(88px,21vw,400px);line-height:.95;letter-spacing:-.06em;text-shadow:0 0 80px rgba(0,0,0,.5)}
+.knock span{margin-top:clamp(16px,3vh,40px);font-size:clamp(17px,1.4vw,22px);font-weight:400}
+.open .knock{opacity:0;visibility:hidden}
+.say{position:absolute;inset-inline:var(--gut);bottom:clamp(36px,7vh,84px);z-index:4;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;opacity:0;visibility:hidden}
+.say h1,.say h2{grid-column:1/9;font-size:clamp(46px,min(7.4vw,13.5vh),140px)}
+.say p{grid-column:9/13;font-size:clamp(17px,1.35vw,22px);line-height:1.55;max-width:26em}
+.say .acts{grid-column:9/13;margin-top:8px}
+.say h1 span{display:block;overflow:hidden;padding:.14em 0 .12em;margin:-.14em 0 -.12em}
+.say h1 i{display:block;font-style:normal;transform:translateY(125%)}
+.say h1 em{font-style:normal;font-weight:600}
+.say .late{opacity:0}
+.stage .meter{position:absolute;inset-inline-end:var(--gut);top:50%;z-index:6;width:2px;height:180px;margin-top:-90px;background:rgba(255,255,255,.28)}
+.stage .meter i{position:absolute;inset:0;background:var(--lamp);transform:scaleY(0);transform-origin:top}
+.trip:not(.open) .meter{opacity:0}
+@media(max-width:760px){.say{display:block;bottom:40px}.say h1,.say h2{font-size:clamp(44px,13.2vw,72px)}.say p{margin-top:18px}.say .acts{margin-top:22px}.stage .meter{display:none}.trip{height:600svh}}
+
+/* line becomes wall */
+.draw{position:relative;height:260svh;background:var(--stone)}
+.draw .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.draw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.draw .real{clip-path:circle(0 at 50% 50%);will-change:clip-path}
+.draw h2{position:absolute;z-index:3;top:clamp(110px,17vh,190px);right:var(--gut);color:var(--ink);background:#e2ded5;padding:.08em .16em .14em;box-decoration-break:clone}
+.draw p{position:absolute;z-index:3;bottom:clamp(36px,7vh,80px);right:var(--gut);max-width:27em;background:var(--night);color:#fff;padding:22px 26px}
+
+/* projects */
+.works{padding:clamp(100px,13vw,230px) var(--gut) clamp(90px,11vw,190px)}
+.works header{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(48px,6vw,110px)}
+.works header h2{grid-column:1/9}
+.works header p{grid-column:9/13;color:var(--soft)}
+.plan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,110px) clamp(16px,2vw,36px)}
+.job{display:block}
+.job:nth-child(1){grid-column:1/8}
+.job:nth-child(2){grid-column:9/13;margin-top:clamp(0px,9vw,180px)}
+.job:nth-child(3){grid-column:1/5}
+.job:nth-child(4){grid-column:6/13;margin-top:clamp(0px,6vw,120px)}
+.flip{position:relative;aspect-ratio:3/2;perspective:1400px;background:var(--dusk);overflow:hidden}
+.job:nth-child(2) .flip,.job:nth-child(3) .flip{aspect-ratio:3/4}
+.flip .slat{transition:transform .95s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.job:hover .slat,.job:focus-visible .slat,.job.turn .slat{transform:rotateY(180deg)}
+.job div:last-child{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding-top:20px}
+.job h3{font-size:clamp(25px,2.5vw,44px);font-weight:400}
+.job span{color:var(--soft)}
+@media(max-width:760px){.works header h2,.works header p{grid-column:1/-1}.job:nth-child(n){grid-column:1/-1;margin-top:0}.job:nth-child(2){grid-column:3/-1}.job:nth-child(3){grid-column:1/11}}
+
+/* materials */
+.mats{background:var(--night);color:#fff;padding:clamp(90px,11vw,190px) 0 0}
+.mats header{padding:0 var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,5vw,90px)}
+.mats header p{max-width:24em;color:rgba(255,255,255,.74)}
+.fan{display:flex;height:min(82svh,860px);gap:3px}
+.fan button{position:relative;flex:1 1 0;overflow:hidden;text-align:right;transition:flex-grow .95s var(--ease)}
+.fan button[aria-expanded=true]{flex-grow:5.4}
+.fan img{position:absolute;top:0;right:50%;height:100%;width:max(100%,64vw);max-width:none;object-fit:cover;transform:translateX(50%) scale(1.04);transition:filter .7s;filter:brightness(.62)}
+.fan [aria-expanded=true] img{filter:none}
+.fan button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,20,.82),transparent 52%)}
+.fan strong{position:absolute;z-index:2;right:clamp(14px,1.8vw,32px);bottom:clamp(24px,3vw,46px);font-size:clamp(26px,3.4vw,62px);font-weight:200;line-height:1;white-space:nowrap;transition:transform .8s var(--ease)}
+.fan [aria-expanded=false] strong{transform-origin:100% 100%}
+.fan small{position:absolute;z-index:2;right:clamp(14px,1.8vw,32px);bottom:clamp(24px,3vw,46px);width:min(25em,42vw);font-size:clamp(16px,1.2vw,19px);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .6s var(--ease)}
+.fan [aria-expanded=true] small{opacity:1;transform:none;transition-delay:.35s}
+.fan [aria-expanded=true] strong{transform:translateY(-108px)}
+@media(max-width:760px){.fan{flex-direction:column;height:auto}.fan button{flex:none;height:92px;transition:height .8s var(--ease)}.fan button[aria-expanded=true]{height:400px}.fan img{width:100%;height:400px;top:50%;transform:translate(50%,-50%)}.fan small{width:auto;left:20px;bottom:28px}.fan [aria-expanded=true] strong{transform:translateY(-100px)}}
+
+/* floors */
+.floors{position:relative;background:var(--night);color:#fff;padding:clamp(110px,14vw,240px) var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.floors .eye{grid-column:7/13;position:sticky;top:0;height:100svh;display:grid;place-items:center;align-self:start}
+.eye div{position:relative;width:min(100%,82svh);aspect-ratio:1}
+.eye figure{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.eye img{filter:brightness(1.55);position:absolute;left:-30%;top:-29%;width:155%;max-width:none;height:158%;object-fit:cover;object-position:52% 58%;transform-origin:51.5% 50%;will-change:transform}
+.eye output{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(76px,10vw,180px);font-weight:200;letter-spacing:-.06em;text-shadow:0 2px 60px #000;line-height:1}
+.floors .list{grid-column:1/6;grid-row:1}
+.floors h2{font-size:clamp(42px,5.4vw,100px);padding-top:9vh}
+.floors li{min-height:62svh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .6s}
+.floors li.lit{opacity:1}
+.floors h3{font-size:clamp(28px,3vw,54px);font-weight:400;margin-bottom:16px}
+.floors li p{max-width:27em;color:rgba(255,255,255,.8)}
+@media(max-width:760px){.floors{padding-block:80px}.floors .eye{grid-column:1/-1;height:46svh;top:60px;z-index:0}.eye div{width:min(74vw,40svh)}.floors .list{grid-column:1/-1;grid-row:2}.floors h2{padding-top:0}.floors li{min-height:0;padding:38px 0}.floors li:last-child{padding-bottom:0}.floors .eye{position:relative;top:0}}
+
+/* contact */
+.plot{position:relative;min-height:100svh;color:#fff;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;padding:clamp(110px,12vw,190px) var(--gut);overflow:hidden;background:#0a0908}
+.plot>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:46% 50%}
+.plot h2{position:relative;grid-column:1/7;font-size:clamp(48px,7vw,128px);text-shadow:0 0 60px rgba(0,0,0,.7)}
+.plot form{position:relative;grid-column:8/13;background:var(--stone);color:var(--ink);padding:clamp(26px,3vw,52px);display:grid;gap:22px}
+.plot label{font-size:15px;font-weight:500}
+.plot input,.plot select{width:100%;min-height:52px;background:transparent;border:0;border-bottom:2px solid var(--ink);padding:8px 0;font-size:18px}
+.plot select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) 6px 52%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) 13px 52%/7px 7px no-repeat}
+.plot .err{color:#a32310}
+.plot .btn:hover{background:var(--ink);color:#fff}
+.plot .done{position:relative;grid-column:8/13;background:var(--lamp);color:var(--night);padding:clamp(26px,3vw,52px)}
+.done h3{font-size:clamp(30px,3vw,52px);font-weight:400;margin-bottom:12px}
+@media(max-width:760px){.plot h2,.plot form,.plot .done{grid-column:1/-1}.plot{align-content:center}}
+footer{background:var(--night);color:rgba(255,255,255,.72);padding:clamp(50px,6vw,100px) var(--gut) 34px;display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;font-size:15px}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* offer: a door that opens */
+.door{width:min(880px,92vw)}
+.door .frame{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);background:var(--lamp);color:var(--night);min-height:460px;perspective:1500px}
+.door .leaf{position:relative;transform-origin:100% 50%;transform-style:preserve-3d;grid-column:1/3;grid-row:1;z-index:2;overflow:hidden;background:url(img/door.webp) 50% 60%/cover;animation:swing 1.7s .45s var(--ease) both;pointer-events:none}
+@keyframes swing{0%{transform:none}100%{transform:rotateY(82deg);opacity:1}}
+.door .hall{grid-column:1;grid-row:1;background:url(img/arch.webp) 40% 50%/cover}
+.door .txt{grid-column:2;grid-row:1;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.door h2{font-size:clamp(38px,4.4vw,64px);font-weight:300}
+.door .x{position:absolute;top:0;left:0;width:56px;height:56px;font-size:30px;font-weight:200;z-index:3}
+.door .btn{background:var(--night);color:#fff;align-self:start}
+.door .btn:hover{background:#fff;color:var(--night)}
+.stage-on .offer-tab{opacity:0;visibility:hidden}
+.offer-tab{transition:opacity .4s,visibility .4s;position:fixed;z-index:55;left:0;bottom:22px;min-height:48px;padding:0 20px;background:var(--lamp);color:var(--night);font-weight:600;font-size:15px}
+@media(max-width:640px){.door .frame{grid-template-columns:1fr;grid-template-rows:150px auto}.door .hall{grid-column:1;grid-row:1}.door .txt{grid-column:1;grid-row:2}.door .leaf{grid-column:1;grid-row:1/3}}
+.still .trip{height:auto}.still .stage{position:relative}.still .draw{height:auto}.still .draw .pin{position:relative}
+</style>
+</head>
+<body>
+<a class="skip" href="#works">דלגו לתוכן</a>
+<div class="cursor cross" aria-hidden="true"><i></i><i></i><span class="num"></span></div>
+
+<header class="top" id="hdr">
+  <a class="logo" href="#top" aria-label="מפתח, לראש העמוד"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M0 26V0h20v26h-6V8H6v18z" fill="currentColor"/></svg>מפתח</a>
+  <nav aria-label="ראשי"><a href="#works">בתים</a><a href="#mats">חומרים</a><a href="#floors">איך בונים איתנו</a></nav>
+  <a class="btn" href="#plot">בואו למגרש</a>
+</header>
+
+<main>
+<section class="trip" id="top" aria-labelledby="h1">
+  <div class="stage">
+    <div class="room on" data-hole=".206,.285,.432,.6" data-ratio="1.5" data-pos=".5,.45"><div class="shut" id="shut"><div class="behind"></div></div></div>
+    <div class="room" data-hole=".21,.425,.272,.612" data-ratio="1.499" data-pos=".45,.5"><img src="img/living.webp" alt="סלון גבוה עם קיר זכוכית שנפתח אל הים" width="2200" height="1468"></div>
+    <div class="room" data-hole=".17,.185,.83,.84" data-ratio=".986" data-pos=".5,.38" data-arch="1"><img src="img/arch.webp" alt="קשת אבן מסויידת ומאחוריה מדרגות עתיקות וספסל עץ" width="2000" height="2030"></div>
+    <div class="room" data-hole=".375,.375,.62,.64" data-ratio=".877" data-pos=".5,.5"><img src="img/corridor.webp" alt="מסדרון בטון חשוך עם פתחים שמטילים מלבני אור על הרצפה" width="1900" height="2166"></div>
+    <div class="room"><img src="img/white.webp" alt="חזית לבנה עם שלושה חלונות זהים מתחת לשמיים כחולים" width="2200" height="1467"></div>
+
+    <button class="knock" id="knock" type="button" data-cur="לפתוח"><b>מִפְתָּח</b><span>הקיר הזה נפתח. הקישו עליו.</span></button>
+
+    <div class="say" data-say="0">
+      <h1 id="h1"><span><i>בין ה<em>מִּפְתָּח</em></i></span><span><i>ל<em>מַּפְתֵּחַ</em> יש בית.</i></span></h1>
+      <p class="late">סטודיו לאדריכלות. מתכננים בתים פרטיים מהרגע שבו מסמנים איפה ייכנס האור, ועד הרגע שמקבלים צרור.</p>
+      <div class="acts late"><a class="btn" href="#plot" data-magnet>קובעים פגישה במגרש</a></div>
+    </div>
+    <div class="say" data-say="1"><h2>קודם מזמינים<br><b>את השמש.</b></h2><p>את הספה מזמינים אחר כך. כל סלון מתחיל אצלנו בשאלה מאיפה תגיע השעה ארבע אחר הצהריים.</p></div>
+    <div class="say" data-say="2"><h2>מעבר טוב<br><b>מאט אתכם.</b></h2><p>קשת, מדרגה, ספסל לתיק. שלושה מטרים שמפרידים בין היום שהיה לבין הבית.</p></div>
+    <div class="say" data-say="3"><h2>גם את הצל<br><b>אנחנו מתכננים.</b></h2><p>חלון צר בקיר הנכון שווה יותר מקיר זכוכית במקום הלא נכון. החשמל והמזגן יסכימו איתנו.</p></div>
+    <div class="say" data-say="4"><h2>הקו הכי טוב<br><b>הוא זה שמחקנו.</b></h2><p>שלושה חלונות, קיר אחד, שמיים. מה שנשאר אחרי שהורדנו את כל מה שלא היה חייב להיות שם.</p></div>
+    <div class="meter" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="draw" id="draw" aria-labelledby="dh">
+  <div class="pin" data-cur="להזיז כדי לבנות">
+    <img src="img/loft-sketch.webp" alt="" width="1800" height="1202" loading="lazy">
+    <img class="real" src="img/loft.webp" alt="חלל כפול גובה עם קירות בטון חשוף, גרם מדרגות מעץ ואח מרחפת" width="2000" height="1335" loading="lazy">
+    <h2 id="dh">כל קיר היה פעם <b>קו.</b></h2>
+    <p>השרטוט שאתם רואים והצילום שמתחתיו הם אותו חדר. <span id="how">הזיזו את העכבר</span>, והקווים יהפכו לבטון.</p>
+  </div>
+</section>
+
+<section class="works" id="works" aria-labelledby="wh">
+  <header><h2 id="wh">ארבעה בתים, <b>אף אחד לא כמו השני.</b></h2><p>כי אף משפחה לא כמו השנייה. עברו מעל תמונה והתריס שלה יתהפך לצד שלא מראים בחוברות.</p></header>
+  <div class="plan">
+    <a class="job" href="#plot" data-cur="גם אני רוצה כזה"><div class="flip" data-a="white" data-b="white-sketch" data-n="7" role="img" aria-label="בית לבן עם שלושה חלונות זהים"></div><div><h3>בית שלושה חלונות</h3><span>מגרש 280 מ״ר</span><span>חזית אחת שקטה לרחוב, וכל הרעש הטוב מאחור.</span></div></a>
+    <a class="job" href="#plot" data-cur="גם אני רוצה כזה"><div class="flip" data-a="museum" data-b="wood" data-n="5" role="img" aria-label="גרם מדרגות מעץ באור אלכסוני"></div><div><h3>בית השעה ארבע</h3><span>מגרש 410 מ״ר</span><span>השמש יורדת במדרגות לפניכם.</span></div></a>
+    <a class="job" href="#plot" data-cur="גם אני רוצה כזה"><div class="flip" data-a="helix" data-b="curve" data-n="5" role="img" aria-label="מדרגות לולייניות לבנות במבט מלמעלה"></div><div><h3>בית בלי פינות</h3><span>מגרש 350 מ״ר</span><span>תשעה ילדים, אפס פינות שולחן.</span></div></a>
+    <a class="job" href="#plot" data-cur="גם אני רוצה כזה"><div class="flip" data-a="corner" data-b="corner-sketch" data-n="7" role="img" aria-label="פינת בניין לבנה וחדה על רקע שמיים כהים"></div><div><h3>בית הקצה</h3><span>מגרש 190 מ״ר</span><span>מגרש משולש שכולם ויתרו עליו.</span></div></a>
+  </div>
+</section>
+
+<section class="mats" id="mats" aria-labelledby="mh">
+  <header><h2 id="mh">חומר טוב <b>לא צריך תירוץ.</b></h2><p>חמישה חומרים חוזרים אצלנו בכל בית. בוחרים אותם ביד, באור של המגרש, ולא מתוך קטלוג.</p></header>
+  <div class="fan">
+    <button type="button" aria-expanded="true"><img src="img/curve.webp" alt="" loading="lazy"><strong>בטון</strong><small>קריר בקיץ, שקט בלילה. יוצקים פעם אחת, אז מודדים שלוש.</small></button>
+    <button type="button" aria-expanded="false"><img src="img/wood.webp" alt="" loading="lazy"><strong>עץ</strong><small>החומר היחיד שנראה טוב יותר אחרי עשר שנים של ידיים קטנות.</small></button>
+    <button type="button" aria-expanded="false"><img src="img/glass.webp" alt="" loading="lazy"><strong>זכוכית</strong><small>רק איפה שיש על מה להסתכל. בשאר המקומות יש לנו קירות מצוינים.</small></button>
+    <button type="button" aria-expanded="false"><img src="img/stone.webp" alt="" loading="lazy"><strong>אבן</strong><small>מגיעה עם היסטוריה משלה. אנחנו רק מוסיפים פרק.</small></button>
+    <button type="button" aria-expanded="false"><img src="img/edge.webp" alt="" loading="lazy"><strong>טיח</strong><small>לבן אחד, ארבעה גוונים ביום. השמש צובעת בחינם.</small></button>
+  </div>
+</section>
+
+<section class="floors" id="floors" aria-labelledby="fh">
+  <div class="eye" aria-hidden="true"><div><figure><img src="img/spiral.webp" alt="" loading="lazy"></figure><output id="fl">ק</output></div></div>
+  <div class="list">
+    <h2 id="fh">עולים איתכם <b>קומה קומה.</b></h2>
+    <ol>
+      <li data-f="ק"><h3>עומדים על המגרש</h3><p>בלי מצגת. מגיעים אליכם עם מצפן, מד רוח ותרמוס, ושואלים איפה אתם שותים את הקפה של הבוקר.</p></li>
+      <li data-f="1"><h3>מציירים ביד</h3><p>שלוש חלופות על נייר, אחרי שבועיים. בעיפרון, כדי שיהיה לכם קל למחוק ולנו קל להקשיב.</p></li>
+      <li data-f="2"><h3>מגישים להיתר</h3><p>אנחנו מול הוועדה, אתם מול החיים שלכם. כל יום ראשון מגיע עדכון קצר, גם כשאין חדש.</p></li>
+      <li data-f="3"><h3>נמצאים באתר</h3><p>פעם בשבוע, עם נעליים שמתלכלכות. הטעויות הזולות הן אלה שתופסים לפני היציקה.</p></li>
+      <li data-f="גג"><h3>מוסרים מפתח</h3><p>ואז חוזרים אחרי שנה, לראות איפה באמת שותים את הקפה.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="plot on-dark" id="plot" aria-labelledby="ph">
+  <img src="img/stairs.webp" alt="מדרגות אבן מוארות בתוך חלל כהה" loading="lazy" width="2000" height="1335">
+  <h2 id="ph">יש לכם מגרש?<br><b>נשמח לעמוד עליו.</b></h2>
+  <form id="form">
+    <div><label for="n">איך קוראים לכם?</label><input id="n" name="n" autocomplete="name" required data-need="נשמח לדעת למי חוזרים"></div>
+    <div><label for="t">טלפון</label><input id="t" name="t" type="tel" inputmode="tel" autocomplete="tel" required data-need="בלי מספר לא נוכל לחזור"></div>
+    <div><label for="w">מה בונים?</label><select id="w" name="w"><option>בית חדש על מגרש</option><option>תוספת לבית קיים</option><option>דירה מקבלן, לפני קירות</option><option>עוד אין מגרש, יש חלום</option></select></div>
+    <button class="btn" type="submit">קבעו איתנו במגרש</button>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1"></div>
+</section>
+</main>
+
+<footer><span>מפתח, סטודיו לאדריכלות. פרויקט קונספט, הפרטים והבתים להמחשה.</span><span>צילומים: Pexels</span><a href="/#work">עיצוב ופיתוח: BEYOND</a></footer>
+
+<button class="offer-tab" id="tab" type="button" hidden>הפגישה הראשונה עלינו</button>
+<dialog class="door" id="offer" aria-labelledby="oh">
+  <div class="frame">
+    <div class="hall" aria-hidden="true"></div>
+    <div class="txt"><h2 id="oh">נכנסתם? <b style="font-weight:600">הפגישה הראשונה עלינו.</b></h2><p>שעה עם אדריכל, על המגרש שלכם, כולל בדיקת אור ורוח. לכל מי שקובע עד סוף החודש, בלי התחייבות להמשיך.</p><a class="btn" href="#plot" data-close>לקבוע את הפגישה</a></div>
+    <div class="leaf" aria-hidden="true"></div>
+    <button class="x" type="button" data-close aria-label="סגירה">×</button>
+  </div>
+</dialog>
+
+<script src="../lib/gsap.min.js"></script><script src="../lib/ScrollTrigger.min.js"></script><script src="../lib/lenis.min.js"></script><script src="../lib/kit.js"></script>
+<script>
+const { $, $$, clamp, lerp, ptr } = Kit;
+const url = (n) => `url(img/${n}.webp)`;
+
+/* A row of slats: one photo on the front, another on the back */
+function slats(box, n, a, b, posA, posB) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div');
+    s.className = 'slat'; s.style.cssText = `left:${(i * 100) / n}%;width:${100 / n}%;--i:${i}`;
+    const f = document.createElement('i'), k = document.createElement('i');
+    f.style.setProperty('--pic', url(a)); k.style.setProperty('--pic', url(b));
+    if (posA) f.style.setProperty('--pos', posA);
+    if (posB) k.style.setProperty('--pos', posB);
+    s.append(f, k); box.append(s); out.push(s);
+  }
+  const fit = () => {
+    const w = box.clientWidth;
+    box.style.setProperty('--W', `${w}px`);
+    out.forEach((s, i) => { s.style.setProperty('--x', `${(-i * w) / n + 0.6}px`); });
+  };
+  fit(); addEventListener('resize', fit);
+  return out;
+}
+const st = document.createElement('style'); st.textContent = '.slat>i::before{left:var(--x)}'; document.head.append(st);
+
+/* ——— Entrance: the wall is a set of louvres ——— */
+const trip = $('#top'), shut = $('#shut'), N = innerWidth < 760 ? 6 : 12;
+const S = slats(shut, N, 'wall', 'villa', '50% 50%', '50% 45%').map((el) => ({ el, open: 0, a: 0 }));
+let opened = false;
+function openWall(fromX = innerWidth / 2, fast) {
+  if (opened) return; opened = true; trip.classList.add('open');
+  const o = (fromX / innerWidth) * N - 0.5;
+  S.forEach((s, i) => gsap.to(s, { open: 1, duration: fast ? 0 : 1.7, delay: fast ? 0 : Math.abs(i - o) * 0.075, ease: 'power3.inOut' }));
+  const t = fast ? 0 : 0.9;
+  gsap.to('.say h1 i', { y: 0, yPercent: 0, duration: fast ? 0 : 1.3, stagger: 0.1, delay: t, ease: 'expo.out', startAt: { yPercent: 125, y: 0 } });
+  gsap.to('.say .late', { opacity: 1, duration: fast ? 0 : 1, delay: fast ? 0 : 1.6, stagger: 0.15 });
+}
+$('#knock').addEventListener('click', (e) => openWall(e.clientX || innerWidth / 2));
+if (Kit.embed || Kit.reduced || scrollY > 20) openWall(0, true);
+else { addEventListener('wheel', () => openWall(ptr.x), { once: true, passive: true }); addEventListener('touchmove', () => openWall(ptr.x), { once: true, passive: true }); setTimeout(() => openWall(0), 7000); }
+
+/* ——— One continuous move through the openings of the house ——— */
+const rooms = $$('.room').map((el) => {
+  const p = (k) => (el.dataset[k] || '').split(',').map(Number);
+  return { el, pic: $('img,.shut', el), hole: p('hole'), pos: p('pos'), base: p('pos')[0], ratio: +el.dataset.ratio, arch: !!el.dataset.arch };
+});
+const says = $$('.say'), LAST = rooms.length - 1, bar = $('.meter i');
+let W = 0, H = 0;
+/* opening in the photo → rectangle on screen, given object-fit: cover */
+function measure() {
+  W = $('.stage').clientWidth; H = $('.stage').clientHeight;
+  rooms.forEach((r, i) => {
+    if (i === LAST) return;
+    /* on a tall screen, slide the photo so its opening is what you see */
+    if (H * r.ratio > W * 1.05) { const ww = H * r.ratio; r.pos[0] = clamp((W / 2 - ((r.hole[0] + r.hole[2]) / 2) * ww) / (W - ww)); } else r.pos[0] = r.base;
+    if (i === 0) $$('.slat>i:last-child', shut).forEach((x) => x.style.setProperty('--pos', `${r.pos[0] * 100}% 45%`));
+    const w = Math.max(W, H * r.ratio), h = w / r.ratio, x = (W - w) * r.pos[0], y = (H - h) * r.pos[1];
+    if (r.pic.tagName === 'IMG') r.pic.style.objectPosition = `${r.pos[0] * 100}% ${r.pos[1] * 100}%`;
+    const [l, t, rr, b] = r.hole;
+    r.rect = [x + l * w, y + t * h, x + rr * w, y + b * h];
+    r.fx = (r.rect[0] + r.rect[2]) / 2; r.fy = (r.rect[1] + r.rect[3]) / 2;
+    r.k = Math.max(W / (r.rect[2] - r.rect[0]), H / (r.rect[3] - r.rect[1])) * (r.arch ? 1.7 : 1.12);
+  });
+}
+measure(); addEventListener('resize', () => { measure(); travel(P.t); });
+const P = { t: 0 };
+function travel(t) {
+  rooms.forEach((r, i) => {
+    const q = clamp((t - i - 0.3) / 0.7), e = q * q * (3 - 2 * q), show = t >= i - 0.72 && t <= i + 1.02;
+    r.el.classList.toggle('on', show || (i === LAST && t > LAST - 0.72));
+    r.e = e;
+    if (i < LAST && r.rect) {
+      const k = Math.exp(Math.log(r.k) * e), cx = lerp(r.fx, W / 2, e), cy = lerp(r.fy, H / 2, e);
+      r.on = [cx + (r.rect[0] - r.fx) * k, cy + (r.rect[1] - r.fy) * k, cx + (r.rect[2] - r.fx) * k, cy + (r.rect[3] - r.fy) * k];
+      r.m = [cx - r.fx * k, cy - r.fy * k, k];
+    } else r.m = [0, 0, 1];
+    const prev = rooms[i - 1];
+    if (prev) {
+      const o = prev.on, pe = prev.e, sc = lerp(1.3, 1, pe), rad = prev.arch ? `${(o[2] - o[0]) / 2}px ${(o[2] - o[0]) / 2}px 0 0` : '0';
+      r.el.style.clipPath = pe >= 1 ? 'none' : `inset(${Math.max(0, o[1])}px ${Math.max(0, W - o[2])}px ${Math.max(0, H - o[3])}px ${Math.max(0, o[0])}px round ${rad})`;
+      r.el.style.opacity = clamp(pe * 9);
+      if (pe < 1) r.m = [(W * (1 - sc)) / 2, (H * (1 - sc)) / 2, sc];
+    }
+    r.pic.style.transformOrigin = '0 0';
+    r.pic.style.transform = `translate(${r.m[0]}px,${r.m[1]}px) scale(${r.m[2]})`;
+    const near = clamp(1 - Math.abs(t - i) * 3.1 + (i === LAST && t > i ? 1 : 0));
+    r.el.style.setProperty('--veil', i === 0 ? (opened ? 0.9 * near : 0) : near);
+    says[i].style.opacity = i === 0 && !opened ? 0 : near;
+    says[i].style.visibility = near > 0.01 ? 'visible' : 'hidden';
+    says[i].style.transform = `translateY(${(t - i) * -90}px)`;
+  });
+  bar.style.transform = `scaleY(${t / LAST})`;
+}
+if (!Kit.reduced) ScrollTrigger.create({ trigger: trip, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (s) => { if (s.progress > 0.004) openWall(0); } });
+gsap.ticker.add((time) => {
+  const r = trip.getBoundingClientRect();
+  if (r.bottom < 0) return;
+  const goal = Kit.reduced ? 0 : clamp(-r.top / (trip.offsetHeight - innerHeight)) * (LAST + 0.18);
+  P.t = Kit.embed ? goal : lerp(P.t, goal, 0.16); if (Math.abs(P.t - goal) < 0.0004) P.t = goal;
+  travel(Math.min(P.t, LAST));
+  if (P.t > 0.9) return;
+  /* slats lean towards the pointer, or breathe on their own */
+  const px = ptr.seen ? ptr.sx : W * (0.5 + 0.45 * Math.sin(time * 0.6));
+  S.forEach((s, i) => {
+    const d = ((i + 0.5) / N) * W - px, g = Math.exp(-(d * d) / (2 * (W * 0.09) ** 2)), amp = Kit.reduced || Kit.embed ? 0 : (s.open < 0.5 ? 30 : 11 * (1 - clamp(P.t * 5)));
+    s.a = lerp(s.a, g * amp * (d < 0 ? 1 : -1) * Math.min(1, Math.abs(d) / 60 + 0.35), 0.1);
+    s.el.style.transform = `rotateY(${s.open * 180 + s.a}deg)`;
+    s.el.style.setProperty('--sh', clamp(Math.abs(Math.sin(((s.open * 180 + s.a) * Math.PI) / 180)) * 0.55));
+  });
+});
+
+/* ——— Header, cross-hair ——— */
+ScrollTrigger.create({ trigger: trip, start: 'top top', end: 'bottom 60%', onToggle: (s) => document.body.classList.toggle('stage-on', s.isActive) });
+if (scrollY < 10) document.body.classList.add('stage-on');
+ScrollTrigger.create({ trigger: '#draw', start: 'top 60px', onToggle: (s) => $('#hdr').classList.toggle('solid', s.isActive || s.progress === 1), end: 'max' });
+const cross = $('.cross'), cl = $('span', cross);
+Kit.cursor(cross, (k, t) => { cl.dataset.t = t ? t.dataset.cur : ''; });
+gsap.ticker.add(() => { if (Kit.fine) cl.textContent = cl.dataset.t || `${((innerWidth - ptr.sx) / 100).toFixed(2)} × ${((innerHeight - ptr.sy) / 100).toFixed(2)} m`; });
+Kit.magnet();
+
+/* ——— Line becomes wall ——— */
+if (!Kit.fine) $('#how').textContent = 'העבירו אצבע';
+const pin = $('.draw .pin'), real = $('.draw .real'), D = { x: 0.35, y: 0.55 };
+gsap.ticker.add((time) => {
+  const r = $('.draw').getBoundingClientRect();
+  if (r.top > innerHeight || r.bottom < 0) return;
+  const p = Kit.reduced ? 1 : clamp(-r.top / (r.height - innerHeight)), inside = ptr.seen;
+  D.x = lerp(D.x, inside ? ptr.sx / innerWidth : 0.5 + 0.3 * Math.cos(time * 0.7), 0.12);
+  D.y = lerp(D.y, inside ? ptr.sy / innerHeight : 0.52 + 0.2 * Math.sin(time * 0.9), 0.12);
+  const grow = clamp((p - 0.45) / 0.45);
+  real.style.clipPath = `circle(${lerp(15, 150, grow * grow)}vmax at ${D.x * 100}% ${D.y * 100}%)`;
+});
+
+/* ——— Project louvres ——— */
+$$('.flip').forEach((f) => slats(f, +f.dataset.n, f.dataset.a, f.dataset.b));
+if (!Kit.fine) $$('.job').forEach((j) => ScrollTrigger.create({ trigger: j, start: 'top 30%', end: 'bottom 45%', toggleClass: 'turn' }));
+
+/* ——— Materials ——— */
+const fan = $$('.fan button'), pick = (b) => fan.forEach((x) => x.setAttribute('aria-expanded', x === b));
+fan.forEach((b) => { b.addEventListener('click', () => pick(b)); b.addEventListener('focus', () => pick(b)); if (Kit.fine) b.addEventListener('pointerenter', () => pick(b)); });
+
+/* ——— Floors ——— */
+if (!Kit.reduced) gsap.to('.eye img', { rotation: 300, scale: 1.5, ease: 'none', scrollTrigger: { trigger: '.floors', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
+const fl = $('#fl');
+$$('.floors li').forEach((li) => ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 62%', onToggle: (s) => { li.classList.toggle('lit', s.isActive); if (s.isActive && fl.textContent !== li.dataset.f) { fl.textContent = li.dataset.f; gsap.fromTo(fl, { yPercent: s.direction > 0 ? 26 : -26, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }); } } }));
+
+/* ——— Headings rise, photo behind the form drifts ——— */
+if (!Kit.reduced) {
+  $$('.works h2,.mats h2,.floors h2,.plot h2').forEach((h) => gsap.from(h, { clipPath: 'inset(0 0 100% 0)', y: 60, duration: 1.3, ease: 'expo.out', clearProps: 'clipPath', scrollTrigger: { trigger: h, start: 'top 86%' } }));
+  gsap.fromTo('.plot>img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.plot', start: 'top bottom', end: 'bottom top', scrub: true } });
+}
+Kit.form($('#form'), (d) => { const x = $('#done'); $('#form').hidden = true; x.hidden = false; x.innerHTML = '<h3></h3><p>זה פרויקט קונספט, ולכן הפנייה לא נשלחה באמת. באתר חי היינו חוזרים אליכם תוך יום עבודה.</p>'; $('h3', x).textContent = `${d.n}, נתראה במגרש.`; x.focus(); });
+Kit.offer({ id: 'miftach', dialog: $('#offer'), tab: $('#tab'), after: 0.52 });
+</script>
+</body>
+</html>

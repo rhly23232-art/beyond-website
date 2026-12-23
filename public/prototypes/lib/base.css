@@ -1,0 +1,30 @@
+/* Shared ground for the photographic prototypes: reset, access, dialog frame. */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p,figure,ul,ol,dl,dd,blockquote,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;top:-80px;right:16px;z-index:200;background:#fff;color:#000;padding:12px 18px;font-weight:600}
+.skip:focus{top:12px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .02em .14em;margin:-.12em -.02em -.14em}
+.w>i{display:inline-block;font-style:normal;will-change:transform}
+.err{display:block;min-height:0;font-size:14px;line-height:1.4;margin-top:6px}
+.err:empty{display:none}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+dialog{border:0;padding:0;margin:auto;color:inherit;background:none;max-width:none;max-height:none;overflow:visible}
+dialog:not([open]){display:none}
+dialog::backdrop{background:rgba(0,0,0,.62);animation:kit-in .5s both}
+dialog.bye{opacity:0;transition:opacity .36s}
+dialog.bye::backdrop{opacity:0;transition:opacity .36s}
+@keyframes kit-in{from{opacity:0}}
+.cursor{position:fixed;left:0;top:0;z-index:150;pointer-events:none}
+.embed .cursor,.embed .offer-tab{display:none!important}
+@media(hover:none){.cursor{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

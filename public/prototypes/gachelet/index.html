@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>גחלת · קייטרינג בשרי על אש (פרויקט קונספט)</title>
+<meta name="description" content="גחלת, קייטרינג בשרי על גחלים. מדליקים את האתר בלחיצה ארוכה, עוברים יום שלם מהקצב עד השולחן ומחשבים כמות לפי אורחים. אתר קונספט מאת BEYOND.">
+<meta name="theme-color" content="#14100e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314100e'/%3E%3Cpath d='M14 38 20 18 38 12 52 26 47 48 26 53z' fill='%23ff4a12'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/coals.webp">
+<link rel="stylesheet" href="../lib/fonts.css">
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+:root{--char:#14100e;--ash:#2a2320;--ember:#ff4a12;--bone:#efe6d8;--ink:#1a1310;--soft:rgba(26,19,16,.78);--gut:clamp(20px,4.2vw,80px);--ease:cubic-bezier(.16,1,.3,1)}
+body{background:var(--char);color:var(--bone);font:400 clamp(17px,1.2vw,20px)/1.55 Heebo,Arial,sans-serif}
+::selection{background:var(--ember);color:#fff}
+:focus-visible{outline:3px solid var(--ember);outline-offset:4px}
+h1,h2,h3{font-weight:900;letter-spacing:-.045em;line-height:.92}
+h2{font-size:clamp(48px,7.8vw,150px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;background:var(--ember);color:#1a0a04;font-weight:800;clip-path:polygon(2% 10%,34% 0,99% 4%,100% 88%,70% 100%,1% 94%);transition:clip-path .5s var(--ease),background .3s}
+.btn:hover{clip-path:polygon(0 0,40% 3%,100% 0,98% 100%,60% 95%,3% 100%);background:#ff7a2e}
+
+/* pointer: an ember, sparks follow it */
+#sparks{position:fixed;inset:0;width:100%;height:100%;z-index:145;pointer-events:none}
+.ember{width:0;height:0}
+.ember i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:46% 54% 60% 40%;background:#ffd9a0;box-shadow:0 0 12px 4px var(--ember),0 0 46px 14px rgba(255,74,18,.4);transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease)}
+.ember[data-on=near] i,.ember[data-on=talk] i{width:24px;height:24px;margin:-12px}
+.ember[data-on=gone]{opacity:0}
+.ember span{position:absolute;right:-150px;top:18px;width:130px;text-align:left;font-weight:800;font-size:16px;opacity:0;text-shadow:0 0 12px #000}
+.ember[data-on=talk] span{opacity:1}
+
+.top{position:fixed;inset:0 0 auto;z-index:60;height:86px;padding:0 var(--gut);display:flex;align-items:center;gap:34px;color:var(--bone);transition:background .4s,color .4s,height .5s var(--ease)}
+.top.solid{background:var(--char);height:68px}
+.logo{display:flex;align-items:center;gap:11px;font-size:30px;font-weight:900;letter-spacing:-.05em;min-height:44px}
+.logo svg{width:27px;height:27px;color:var(--ember);transition:filter .4s,transform .8s var(--ease)}
+.logo:hover svg{filter:drop-shadow(0 0 10px var(--ember));transform:rotate(60deg)}
+.top nav{margin-inline-start:auto;display:flex;gap:30px}
+.top nav a{padding:12px 0;font-weight:700;font-size:16px;transition:color .3s}
+.top nav a:hover{color:var(--ember)}
+.top .btn{min-height:46px;padding:0 22px;font-size:16px}
+@media(max-width:820px){.top nav{display:none}.top .btn{margin-inline-start:auto}.top{height:70px}}
+
+/* ignition */
+.pit{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#0c0908;isolation:isolate}
+.pit canvas,.pit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pit>img{object-position:50% 42%;opacity:0}
+.pit.flat>img{opacity:1}
+.pit::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(250deg,rgba(10,6,4,.8),rgba(10,6,4,.12) 58%),linear-gradient(0deg,rgba(10,6,4,.72),rgba(10,6,4,0) 40%);opacity:0;transition:opacity 1.2s}
+.pit.lit::after{opacity:1}
+.hold{position:absolute;inset:0;z-index:3;width:100%;text-align:right;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:opacity .5s,visibility .5s}
+.hold b{position:absolute;right:var(--gut);bottom:clamp(30px,7vh,76px);font-size:clamp(56px,10.4vw,200px);font-weight:900;line-height:.84;letter-spacing:-.055em;color:var(--bone)}
+.hold output{position:absolute;left:var(--gut);bottom:clamp(30px,7vh,76px);font-size:clamp(46px,7vw,130px);font-weight:200;line-height:.84;letter-spacing:-.05em;direction:ltr;font-variant-numeric:tabular-nums}
+.hold small{position:absolute;right:var(--gut);bottom:calc(clamp(30px,7vh,76px) + clamp(112px,20.4vw,390px));font-size:clamp(18px,1.6vw,26px);font-weight:500}
+.lit .hold{opacity:0;visibility:hidden}
+.hero{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero a{pointer-events:auto}
+.hero h1{position:absolute;right:var(--gut);top:clamp(100px,17vh,190px);font-size:min(12.4vw,25vh)}
+.hero h1 span{display:block;overflow:hidden;padding:.05em 0 .13em .05em;margin-bottom:-.13em}
+.hero h1 i{display:block;font-style:normal;transform:translateY(120%)}
+.hero h1 span:first-child{color:var(--ember)}
+.hero div{position:absolute;right:var(--gut);bottom:clamp(34px,7vh,76px);display:flex;align-items:flex-end;gap:clamp(24px,4vw,76px)}
+.hero p{max-width:26em;font-size:clamp(18px,1.4vw,23px)}
+.late{opacity:0}
+@media(max-width:820px),(orientation:portrait){.hero h1{font-size:min(22vw,17vh);top:auto;bottom:230px}.hero div{flex-direction:column-reverse;align-items:flex-start;gap:20px;left:var(--gut);bottom:30px}.pit::after{background:linear-gradient(0deg,rgba(10,6,4,.93) 30%,rgba(10,6,4,.05) 70%)}.hold b{font-size:21vw}.hold output{bottom:auto;top:90px}.hold small{bottom:calc(clamp(30px,7vh,76px) + 40vw)}}
+
+/* one day, five fires */
+.day{position:relative;height:760svh;background:#0c0908}
+.day .pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.day canvas,.day .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.day .pin::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,6,4,.92),rgba(10,6,4,.3) 46%,rgba(10,6,4,.1) 70%)}
+.clock{position:absolute;z-index:2;left:var(--gut);top:clamp(92px,15vh,160px);font-size:min(24vw,42vh);font-weight:900;line-height:.76;letter-spacing:-.075em;direction:ltr;font-variant-numeric:tabular-nums;color:var(--bone);opacity:.93}
+.hour{position:absolute;z-index:3;inset:auto var(--gut) clamp(40px,8vh,90px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;opacity:0;visibility:hidden}
+.hour h2{grid-column:1/9}
+.hour p{grid-column:9/13;font-size:clamp(18px,1.4vw,23px)}
+.fuse{position:absolute;z-index:4;inset:auto 0 0;height:7px;background:rgba(239,230,216,.16)}
+.fuse i{position:absolute;inset:0;background:linear-gradient(270deg,#5b1a06,var(--ember) 92%,#ffe3b0);transform:scaleX(0);transform-origin:right}
+@media(max-width:820px){.hour h2,.hour p{grid-column:1/-1}.hour{gap:14px}.clock{font-size:33vw;top:96px}}
+
+/* carving */
+.carve{position:relative;height:300svh;background:var(--ember);color:var(--ink)}
+.carve .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.carve h2{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:min(16vw,30vh);line-height:.86}
+.carve .slab{position:absolute;inset:0}
+.carve .slab i{position:absolute;inset:0;background:url(img/steak.webp) 50% 60%/cover;will-change:transform;filter:drop-shadow(0 0 26px rgba(60,10,0,.55))}
+.carve .slab i>b{position:absolute;inset:0;background:url(img/steak.webp) 50% 60%/cover}
+.carve .slab i{background:none}
+
+/* menu */
+.menu{background:var(--bone);color:var(--ink);padding:clamp(100px,11vw,200px) 0}
+.menu header{padding:0 var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,90px)}
+.menu header h2{grid-column:1/9}.menu header p{grid-column:9/13;color:var(--soft)}
+.dish{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 24px;align-items:center;padding:clamp(16px,1.7vw,32px) var(--gut);border-top:2px solid var(--ink);transition:background .35s,color .35s}
+.dish:last-child{border-bottom:2px solid var(--ink)}
+.dish h3{grid-column:1/8;font-size:clamp(34px,5.2vw,100px);transition:transform .7s var(--ease)}
+.dish p{grid-column:9/13;line-height:1.4}
+.dish img{display:none}
+@media(hover:hover){.dish:hover{background:var(--char);color:var(--bone)}.dish:hover h3{transform:translateX(-2.4vw);color:var(--ember)}}
+.peek{position:fixed;z-index:50;left:0;top:0;width:min(27vw,430px);aspect-ratio:4/5;margin:calc(min(27vw,430px)*-.62) 0 0 calc(min(27vw,430px)*-1.08);pointer-events:none;overflow:hidden;opacity:0;transition:opacity .3s}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path .6s var(--ease)}
+.peek img.on{clip-path:inset(0);z-index:2}
+.peek img.off{clip-path:inset(0);z-index:1}
+@media(max-width:820px){.menu header h2,.menu header p{grid-column:1/-1}.dish{grid-template-columns:1fr 104px;padding-block:18px}.dish h3,.dish p{grid-column:1}.dish img{display:block;grid-column:2;grid-row:1/3;width:104px;height:104px;object-fit:cover}}
+
+/* quantities: the slider is a bed of real embers */
+.count{background:var(--char);padding:clamp(100px,11vw,190px) var(--gut)}
+.count .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.count h2{grid-column:1/8}
+.count .how{grid-column:8/13;display:flex;align-items:baseline;justify-content:flex-end;gap:16px}
+.count .how output{font-size:clamp(90px,13vw,250px);font-weight:900;letter-spacing:-.07em;line-height:.8;color:var(--ember);font-variant-numeric:tabular-nums}
+.count .how span{font-size:clamp(20px,1.8vw,30px);font-weight:700}
+.bed{position:relative;height:clamp(110px,13vw,210px);margin:clamp(30px,4vw,70px) 0 0;overflow:hidden;background:url(img/glow.webp) 50% 52%/100% auto;filter:none}
+.bed::before{content:"";position:absolute;inset:0;background:url(img/glow.webp) 50% 52%/100% auto;filter:grayscale(1) brightness(.5);clip-path:inset(0 var(--p) 0 0)}
+.bed::after{content:"";position:absolute;top:0;bottom:0;right:var(--p);width:5px;background:#ffe3b0;box-shadow:0 0 34px 10px var(--ember)}
+.bed input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.bed:focus-within{outline:3px solid var(--bone);outline-offset:5px}
+.bed+p{margin-top:10px;font-size:16px;opacity:.8}
+.kinds{display:flex;flex-wrap:wrap;gap:8px 26px;border:0;margin-top:clamp(26px,3vw,50px)}
+.kinds label{cursor:pointer}
+.kinds input{position:absolute;opacity:0;width:1px;height:1px}
+.kinds span{display:flex;align-items:center;min-height:48px;font-size:clamp(20px,1.9vw,32px);font-weight:800;letter-spacing:-.03em;opacity:.62;border-bottom:4px solid transparent;transition:opacity .3s,border-color .3s}
+.kinds span:hover{opacity:1}
+.kinds :checked+span{opacity:1;border-color:var(--ember)}
+.kinds :focus-visible+span{outline:3px solid var(--bone);outline-offset:4px}
+.count dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 24px;margin-top:clamp(36px,4.4vw,80px)}
+.count dd{font-size:clamp(40px,5vw,96px);font-weight:900;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.count dt{opacity:.8;margin-top:6px}
+.count dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:820px){.count h2,.count .how{grid-column:1/-1;justify-content:flex-start}.count dl{grid-template-columns:1fr 1fr}.bed{background-size:auto 210%}.bed::before{background-size:auto 210%}}
+
+/* booking */
+.book{background:var(--bone);color:var(--ink);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:stretch}
+.book .pic{grid-column:8/13;position:relative;overflow:hidden;min-height:100svh}
+.book .pic img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover}
+.book .in{grid-column:1/8;padding:clamp(100px,11vw,190px) var(--gut);padding-inline-end:clamp(0px,4vw,80px);align-self:center}
+.book h2{font-size:clamp(48px,7vw,132px)}
+.book form{margin-top:clamp(30px,3.6vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.book form .btn{justify-self:start}
+.book label{font-weight:700}
+.book input{width:100%;min-height:56px;background:none;border:0;border-bottom:3px solid var(--ink);font-size:20px;font-weight:500}
+.book .err{color:#b02a00;font-weight:600}
+.book .done{margin-top:36px;max-width:30em}.book .done h3{font-size:clamp(34px,3.6vw,64px);margin-bottom:14px}
+@media(max-width:820px){.book .pic,.book .in{grid-column:1/-1}.book .pic{min-height:52svh}.book .in{padding-inline-end:var(--gut);padding-block:80px}.book form{grid-template-columns:1fr}}
+footer{padding:34px var(--gut) 40px;display:flex;flex-wrap:wrap;gap:12px 44px;justify-content:space-between;font-size:15px}
+footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){footer{padding-bottom:110px}}
+
+/* offer: a kitchen ticket prints out */
+.bon{width:min(440px,92vw)}
+.bon .slot{height:16px;background:#0a0807;border-radius:8px;margin:0 -16px;position:relative;z-index:2;box-shadow:0 2px 0 #4a3d36,0 14px 30px rgba(0,0,0,.6)}
+.bon .mouth{overflow:hidden;margin-top:-8px;padding:0 0 26px}
+.bon .paper{background:#fbf7ee;color:var(--ink);padding:44px 34px 46px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px));animation:print 1.9s .2s steps(13,end) both;transform-origin:50% 0}
+@keyframes print{from{transform:translateY(-101%)}}
+.bon.bye .paper{transition:transform .38s ease-in,opacity .38s;transform:translateY(60vh) rotate(11deg);animation:none}
+.bon.bye{opacity:1}
+.bon h2{font-size:clamp(46px,12vw,64px);margin:6px 0 20px}
+.bon .shot{height:170px;margin:0 -34px 22px;background:url(img/loaf.webp) 50% 62%/cover}
+.bon dl{border-block:2px dashed var(--ink);padding:12px 0;margin:18px 0 22px;font-variant-numeric:tabular-nums}
+.bon dl div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.bon dl div:last-child{font-weight:900;font-size:22px}
+.bon s{opacity:.7}
+.bon .x{position:absolute;z-index:3;left:6px;top:20px;width:52px;height:52px;font-size:30px;color:var(--ink);animation:kit-in .3s 1.9s both}
+.bon .btn{width:100%}
+.offer-tab{position:fixed;z-index:55;left:22px;bottom:0;padding:14px 18px 20px;background:#fbf7ee;color:var(--ink);font-weight:800;font-size:16px;line-height:1.2;text-align:right;clip-path:polygon(0 8px,8% 0,16% 8px,25% 0,33% 8px,42% 0,50% 8px,58% 0,67% 8px,75% 0,84% 8px,92% 0,100% 8px,100% 100%,0 100%);transition:padding .4s var(--ease),opacity .4s,visibility .4s}
+.offer-tab:hover{padding-bottom:34px}
+.quiet .offer-tab{opacity:0;visibility:hidden}
+.still .day{height:auto}.still .day .pin{position:relative;height:auto;padding:90px 0}.still .hour{position:relative;opacity:1!important;visibility:visible!important;inset:auto;margin:0 var(--gut) 70px;transform:none!important}.still .clock,.still .fuse{display:none}.still .carve{height:100svh}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">דלגו לתפריט</a>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div class="cursor ember" aria-hidden="true"><i></i><span data-label></span></div>
+
+<header class="top" id="hdr">
+  <a class="logo" href="#top" aria-label="גחלת, לראש העמוד"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 28 9 8 27 2 41 16 36 38 15 43z" fill="currentColor"/></svg>גחלת</a>
+  <nav aria-label="ראשי"><a href="#day">יום אחד</a><a href="#menu">התפריט</a><a href="#count">כמה צריך</a></nav>
+  <a class="btn" href="#book">לתפוס תאריך</a>
+</header>
+
+<main>
+<section class="pit" id="top" aria-labelledby="h1">
+  <img src="img/grill.webp" alt="נתחי בשר על רשת מעל גחלים, ומאחוריהם עצים בוערים">
+  <canvas id="fire" aria-hidden="true"></canvas>
+  <button class="hold" id="hold" type="button"><small>האתר הזה קר. לחצו והחזיקו.</small><b>מדליקים<br>ביחד?</b><output id="temp">18°</output></button>
+  <div class="hero">
+    <h1 id="h1"><span><i>אש קטנה.</i></span><span><i>שולחן גדול.</i></span></h1>
+    <div><a class="btn late" href="#count" data-magnet>כמה אתם?</a><p class="late">קייטרינג בשרי שמביא את האש עד אליכם. צולים, מעשנים ופורסים מול האורחים, מ־30 ועד 600 סועדים.</p></div>
+  </div>
+</section>
+
+<section class="day" id="day" aria-label="יום אחד בגחלת">
+  <div class="pin"><img class="base" src="img/raw.webp" alt="" loading="lazy"><canvas id="burn" aria-hidden="true"></canvas>
+    <div class="clock" id="clock" aria-hidden="true">04:30</div>
+    <article class="hour"><h2>האורחים שלכם עוד ישנים.</h2><p>הקצב פותח לנו דלת צדדית. בוחרים כל נתח ביד, ומה שלא היינו מגישים בבית נשאר אצלו.</p></article>
+    <article class="hour"><h2>מדליקים. ואז לא נוגעים.</h2><p>גחלת טובה לבנה מבחוץ ואדומה מבפנים. זה לוקח שלוש שעות, והיא לא מתרשמת מזה שאנחנו ממהרים.</p></article>
+    <article class="hour"><h2>העשן עובד. אנחנו שותים קפה.</h2><p>שבע שעות על חום נמוך. מישהו תמיד יושב ליד, ותפקידו להגיד לכולם לא לפתוח את המכסה.</p></article>
+    <article class="hour"><h2>הסכין נכנסת לבד.</h2><p>פורסים מולכם, בעובי של אצבע, רגע לפני הצלחת. מי שעומד קרוב מקבל את הקצה.</p></article>
+    <article class="hour"><h2>ואתם? אתם רק יושבים.</h2><p>אחרי חמש־עשרה שעות של אש, נשארה לכם משימה אחת: להגיד שלום לכולם לפני שזה מתקרר.</p></article>
+    <div class="fuse" aria-hidden="true"><i></i></div></div>
+</section>
+
+<section class="carve" id="carve" aria-labelledby="ch"><div class="pin"><h2 id="ch">נתח שנח<br>לא בורח<br>מהסכין</h2><div class="slab" id="slab" role="img" aria-label="סטייק צלוי עם פסי גריל"></div></div></section>
+
+<section class="menu" id="menu" aria-labelledby="mh">
+  <header><h2 id="mh">קצר, חם ויוצא בזמן.</h2><p>שבע מנות שאנחנו עושים טוב באמת. את השאר השארנו לקייטרינגים עם שישה עמודי תפריט.</p></header>
+  <div id="dishes"></div>
+</section>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<section class="count" id="count" aria-labelledby="qh">
+  <div class="head"><h2 id="qh">תזיזו גחלים, נגיד כמה בשר.</h2><div class="how"><output id="qn" for="q">180</output><span>אורחים</span></div></div>
+  <div class="bed" id="bed"><input id="q" type="range" min="30" max="600" step="10" value="180" aria-label="מספר האורחים"></div><p>גררו לאורך הגחלים</p>
+  <fieldset class="kinds"><legend class="sr">סוג האירוע</legend><label><input type="radio" name="kind" value="1" checked><span>חתונה</span></label><label><input type="radio" name="kind" value=".86"><span>בר מצווה</span></label><label><input type="radio" name="kind" value=".8"><span>שבע ברכות</span></label><label><input type="radio" name="kind" value=".74"><span>ערב חברה</span></label></fieldset>
+  <dl aria-live="polite"><div><dt>בשר על האש</dt><dd id="d1"></dd></div><div><dt>גחלים</dt><dd id="d2"></dd></div><div><dt>אנשי צוות אצלכם</dt><dd id="d3"></dd></div><div><dt>הערכה לסועד, להמחשה</dt><dd id="d4" class="num"></dd></div></dl>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="in"><h2 id="bh">תגידו תאריך. נביא גפרור.</h2>
+    <form id="form"><div><label for="n">מי מזמין?</label><input id="n" name="n" autocomplete="name" required data-need="שם אחד יספיק לנו"></div><div><label for="t">טלפון</label><input id="t" name="t" type="tel" inputmode="tel" autocomplete="tel" required data-need="לאן נתקשר?"></div><div><label for="d">תאריך האירוע</label><input id="d" name="d" type="date" required data-need="גם תאריך משוער עוזר"></div><div><label for="m">כמה אורחים?</label><input id="m" name="m" inputmode="numeric" value="180"></div><button class="btn" type="submit" data-magnet>לבדוק אם פנוי</button></form>
+    <div class="done" id="done" hidden tabindex="-1"></div></div>
+  <div class="pic"><img src="img/candles.webp" alt="שולחן ערוך עם מפה לבנה, נרות ופרחים" loading="lazy"></div>
+</section>
+</main>
+<footer><span>גחלת, פרויקט קונספט. מטבח בשרי, קינוחים פרווה. המחירים להמחשה.</span><span>צילומים: Pexels</span><a href="/#work">עיצוב ופיתוח: BEYOND</a></footer>
+
+<button class="offer-tab" id="tab" type="button" hidden>יש לכם בון<br>במטבח</button>
+<dialog class="bon" id="offer" aria-labelledby="oh"><div class="slot"></div><div class="mouth"><div class="paper">
+  <p><b>בון 214, שולחן: שלכם</b></p><h2 id="oh">הלחם עלינו.</h2><div class="shot" role="img" aria-label="כיכר לחם מחמצת על רקע כהה"></div>
+  <p>סוגרים אירוע 60 יום מראש, ומקבלים עמדת לחמים שיוצאים חמים מהאבן, לאורך כל הערב.</p>
+  <dl><div><span>עמדת לחמים</span><s class="num">₪2,400</s></div><div><span>לתשלום</span><span class="num">₪0</span></div></dl>
+  <a class="btn" href="#book" data-close>לתלוש ולתפוס תאריך</a></div></div><button class="x" type="button" data-close aria-label="סגירה">×</button></dialog>
+
+<script src="../lib/gsap.min.js"></script><script src="../lib/ScrollTrigger.min.js"></script><script src="../lib/lenis.min.js"></script><script src="../lib/kit.js"></script>
+<script>
+const { $, $$, clamp, lerp, ptr } = Kit;
+const smooth = (t) => t * t * (3 - 2 * t);
+
+/* ——— Fire: two photographs, one burns through into the other ——— */
+const FS = `precision highp float;varying vec2 u;uniform sampler2D A,B;uniform vec2 r,c,fa,fb;uniform float ia,ib,p,t,heat,cold,hz;
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb4(vec2 q){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(q);q=q*2.03+7.1;a*=.5;}return s/.94;}
+vec2 cov(vec2 q,float im,vec2 f){float a=r.x/r.y;return a>im?vec2(q.x,f.y+(q.y-f.y)*im/a):vec2(f.x+(q.x-f.x)*a/im,q.y);}
+void main(){vec2 q=vec2(u.x,1.-u.y);float a=r.x/r.y;vec2 s=q*vec2(a,1.),k=c*vec2(a,1.);
+  float col=exp(-pow((s.x-k.x)*3.4,2.))*smoothstep(.12,-.1,q.y-c.y)*(1.-smoothstep(.0,.9,c.y-q.y));
+  vec2 w=(vec2(n(vec2(s.x*11.,s.y*7.+t*2.2)),n(vec2(s.x*9.+4.,s.y*8.+t*2.6)))-.5)*hz*(.0045+col*.03);
+  vec3 x=texture2D(A,cov(q+w,ia,fa)).rgb,y=texture2D(B,cov(q+w,ib,fb)).rgb;
+  float nz=fb4(s*3.1+vec2(0.,t*.05));
+  if(cold>.5){float g=dot(x,vec3(.36,.42,.22));vec3 dead=vec3(g)*vec3(.5,.49,.52);float d=distance(s,k),lo=smoothstep(0.,.3,heat*(a+.7)-d-nz*.42+.05*sin(t*3.));float pu=.86+.3*n(s*5.+vec2(t*.9,-t*.6));x=mix(dead,x*x*1.5*pu+x*.5,lo*step(.001,heat));x+=vec3(1.,.3,.05)*exp(-d*7.)*(.1+heat*.5);}
+  float fld=clamp(nz*.86+.14*distance(s,k),0.,1.),fr=p*1.24-.12,e=fld-fr;
+  vec3 o=x*mix(1.,smoothstep(0.,.16,e),step(.001,p));o+=vec3(1.,.34,.05)*smoothstep(.06,0.,abs(e))*step(.001,p)*step(p,.999)*1.5;o+=vec3(1.,.8,.4)*smoothstep(.016,0.,abs(e))*step(.001,p)*step(p,.999);
+  o=mix(o,y,step(e,0.)*step(.001,p));gl_FragColor=vec4(o,1.);}`;
+async function furnace(cv, names, foc) {
+  const gl = !Kit.reduced && cv.getContext('webgl', { antialias: false }); if (!gl) return null;
+  const pics = await Promise.all(names.map(async (n) => { const i = new Image(); i.src = `img/${n}.webp`; await i.decode().catch(() => {}); return i; }));
+  const pr = Kit.program(gl, 'attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}', FS); if (!pr) return null;
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const tex = pics.map((im) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((w) => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); return x; });
+  const U = {}; ['A', 'B', 'r', 'c', 'fa', 'fb', 'ia', 'ib', 'p', 't', 'heat', 'cold', 'hz'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); }); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
+  const size = () => { const k = Math.min(devicePixelRatio, 1.25); cv.width = cv.clientWidth * k; cv.height = cv.clientHeight * k; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.r, cv.width, cv.height); }; size(); addEventListener('resize', size);
+  return ({ a, b, p, c, t, heat = 0, cold = 0, hz = 1 }) => {
+    [[a, U.ia, U.fa, 0], [b, U.ib, U.fb, 1]].forEach(([i, r, f, s]) => { gl.activeTexture(gl.TEXTURE0 + s); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.uniform1f(r, pics[i].width / pics[i].height); gl.uniform2f(f, ...foc[i]); });
+    gl.uniform1f(U.p, p); gl.uniform1f(U.t, t % 300); gl.uniform1f(U.heat, heat); gl.uniform1f(U.cold, cold); gl.uniform1f(U.hz, hz); gl.uniform2f(U.c, c[0], c[1]); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+}
+
+/* ——— Ignition: press and hold ——— */
+const pit = $('#top'), hold = $('#hold'), temp = $('#temp');
+const F = { heat: 0, burn: 0, on: false, auto: false, lit: false, at: [0.55, 0.55] };
+function light(fast) {
+  if (F.lit) return; F.lit = true; const d = fast ? 0 : 1; pit.classList.add('lit'); F.heat = 1;
+  gsap.to(F, { burn: 1, duration: 2.6 * d, ease: 'power1.inOut' });
+  gsap.to('.hero h1 i', { y: 0, yPercent: 0, startAt: { yPercent: 120, y: 0 }, duration: 1.2 * d, delay: 0.9 * d, stagger: 0.16 * d, ease: 'expo.out' });
+  gsap.to('.hero .late', { opacity: 1, duration: d, delay: 1.7 * d, stagger: 0.12 * d });
+}
+let draw = null;
+const still = Kit.reduced || Kit.embed;
+if (still) pit.classList.add('flat');
+else furnace($('#fire'), ['coals', 'grill'], [[0.5, 0.45], [0.42, 0.4]]).then((f) => { draw = f; if (!f) { pit.classList.add('flat'); light(true); } });
+const start = () => { F.auto = true; };
+if (Kit.embed || Kit.reduced || scrollY > 20) light(true);
+else {
+  hold.addEventListener('pointerdown', () => { F.on = true; }); ['pointerup', 'pointercancel', 'blur'].forEach((e) => addEventListener(e, () => { F.on = false; }));
+  hold.addEventListener('contextmenu', (e) => e.preventDefault());
+  hold.addEventListener('click', (e) => { if (!e.detail) start(); else if (F.heat < 0.25) hold.querySelector('small').textContent = 'עוד קצת. אש לומדת סבלנות.'; });
+  addEventListener('wheel', start, { once: true, passive: true }); addEventListener('scroll', () => { if (scrollY > 6) light(); }, { passive: true }); setTimeout(start, 12000);
+}
+gsap.ticker.add((time, dt) => {
+  if (pit.getBoundingClientRect().bottom < 0) return;
+  const s = Math.min(dt, 60) / 1000; if (!F.lit) { F.heat = clamp(F.heat + (F.on || F.auto ? s / 1.9 : -s / 3.5)); if (F.heat >= 1) light(); const T = Math.round(18 + 602 * F.heat); temp.textContent = `${T}°`; temp.style.color = F.heat > 0.4 ? '#ffd9a0' : ''; if (F.on) burst(ptr.x, ptr.y, 2); }
+  const c = ptr.seen ? [ptr.sx / innerWidth, ptr.sy / innerHeight] : [0.45 + 0.1 * Math.sin(time * 0.4), 0.6]; F.at = c;
+  if (draw) draw({ a: 0, b: 1, p: F.burn, c, t: time, heat: F.heat, cold: 1, hz: F.lit ? 1 : F.heat });
+});
+
+/* ——— One day: the clock runs, the photographs burn into each other ——— */
+const day = $('#day'), hours = $$('.hour'), clock = $('#clock'), fuse = $('.fuse i'), marks = [270, 360, 660, 1120, 1170];
+let burnDay = null, asked = false; const D = { p: 0 };
+if (!Kit.reduced) gsap.ticker.add((time) => {
+  const r = day.getBoundingClientRect(); if (r.top < innerHeight * 2 && !asked) { asked = true; furnace($('#burn'), ['raw', 'coals', 'smoke', 'slices', 'hall'], [[0.6, 0.42], [0.5, 0.5], [0.5, 0.72], [0.5, 0.45], [0.5, 0.6]]).then((f) => { burnDay = f; }); }
+  if (r.top > innerHeight || r.bottom < 0) return;
+  const goal = clamp(-r.top / (r.height - innerHeight)); D.p = Kit.embed ? goal : lerp(D.p, goal, 0.12);
+  const t = clamp(D.p * 1.06) * 4, i = Math.min(3, Math.floor(t)), f = t - i, b = clamp((f - 0.42) / 0.5);
+  if (burnDay) burnDay({ a: i, b: i + 1, p: b, c: ptr.seen ? [ptr.sx / innerWidth, ptr.sy / innerHeight] : [0.5, 0.7], t: time, hz: i === 3 ? 0.4 : 1 });
+  const m = Math.round(lerp(marks[i], marks[i + 1], smooth(b))); clock.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  hours.forEach((h, k) => { const d = t - k, o = clamp(1 - Math.abs(d < 0 ? d * 3.6 : Math.max(0, d - 0.22) * 4.4)); h.style.opacity = o; h.style.visibility = o > 0.01 ? 'visible' : 'hidden'; h.style.transform = `translateY(${d * -70}px)`; });
+  fuse.style.transform = `scaleX(${D.p})`;
+});
+else day.style.background = 'var(--char)';
+
+/* ——— Carving ——— */
+const slab = $('#slab'), cuts = [], CN = innerWidth < 760 ? 5 : 8, lean = 7;
+for (let i = 0; i < CN; i++) { const s = document.createElement('i'), b = document.createElement('b'), l = -lean + (i * (100 + lean * 2)) / CN, w = (100 + lean * 2) / CN + 0.08; b.style.clipPath = `polygon(${l + lean}% 0,${l + w + lean}% 0,${l + w - lean}% 100%,${l - lean}% 100%)`; s.append(b); slab.append(s); cuts.push(s); }
+const carve = $('#carve'); let cp = 0;
+gsap.ticker.add(() => {
+  const r = carve.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+  const goal = Kit.reduced ? 0.86 : clamp(-r.top / (r.height - innerHeight)); cp = Kit.embed || Kit.reduced ? goal : lerp(cp, goal, 0.12);
+  cuts.forEach((s, i) => {
+    const m = i - (CN - 1) / 2, late = Math.abs(m) / CN, k = clamp((cp - 0.08 - (0.5 - late) * 0.34) / 0.5), e = k * k * (3 - 2 * k);
+    s.style.transform = `translate(${m * e * innerWidth * 0.14 + Math.sign(m || 0.4) * e * innerWidth * 0.66 + ptr.nx * m * 3 * (1 - e)}px,${(i % 2 ? 1 : -1) * e * innerHeight * 0.12}px) rotate(${m * e * 3.4}deg)`;
+  });
+  $('.carve h2').style.transform = `scale(${lerp(0.84, 1, cp)})`;
+});
+
+/* ——— Menu ——— */
+const dishes = [['grill', 'אנטריקוט על גחלים', 'מלח גס, שתי דקות מכל צד, חמש דקות של שקט'], ['brisket', 'בריסקט, שבע שעות', 'מתפרק בנגיעה. את השוליים אנחנו מסתירים לצוות'], ['kebab', 'קבב טלה', 'צנובר, פטרוזיליה וקצב שמסרב לגלות את היחס'], ['skewers', 'שיפודי פרגית', 'נעלמים ראשונים. לכן אנחנו מכינים כפול'], ['slices', 'צלי כתף בפריסה', 'נחתך מול האורחים, עם רוטב בצל שרוף'], ['veg', 'ירקות מהאש', 'עגבנייה, בצל ופלפל שנשרפו בכוונה. פרווה'], ['loaf', 'מחמצת מהאבן', 'יוצאת חמה, ונקרעת ביד. פרווה']];
+$('#dishes').innerHTML = dishes.map(([im, n, d], i) => `<div class="dish" data-i="${i}"><h3>${n}</h3><p>${d}</p><img src="img/${im}.webp" alt="" loading="lazy"></div>`).join('');
+const peek = $('#peek');
+if (Kit.fine && !Kit.embed) {
+  dishes.forEach(([im]) => { const x = new Image(); x.src = `img/${im}.webp`; x.alt = ''; x.loading = 'lazy'; peek.append(x); }); const pics = $$('img', peek); let on = -1, tilt = 0, lx = 0;
+  $('#dishes').addEventListener('pointerover', (e) => { const d = e.target.closest('.dish'); if (!d || +d.dataset.i === on) return; pics.forEach((x) => x.classList.remove('off')); if (pics[on]) pics[on].classList.replace('on', 'off'); on = +d.dataset.i; pics[on].classList.add('on'); peek.style.opacity = 1; });
+  $('#dishes').addEventListener('pointerleave', () => { peek.style.opacity = 0; }); addEventListener('scroll', () => { const r = $('#dishes').getBoundingClientRect(); if (ptr.y < r.top || ptr.y > r.bottom) peek.style.opacity = 0; }, { passive: true });
+  gsap.ticker.add(() => { tilt = lerp(tilt, clamp((ptr.sx - lx) * 0.9, -16, 16), 0.12); lx = ptr.sx; peek.style.transform = `translate3d(${Math.max(ptr.sx, peek.offsetWidth * 1.12)}px,${clamp(ptr.sy, peek.offsetHeight * 0.52, innerHeight - peek.offsetHeight * 0.4)}px,0) rotate(${tilt}deg)`; });
+}
+
+/* ——— Quantities ——— */
+const q = $('#q'), num = { k: 0, c: 0, s: 0, p: 0 };
+function count() {
+  const g = +q.value, k = +$('.kinds :checked').value, left = ((600 - g) / 570) * 100; $('#qn').textContent = g; $('#bed').style.setProperty('--p', `${100 - left}%`); $('#m').value = g; q.setAttribute('aria-valuetext', `${g} אורחים`);
+  gsap.to(num, { k: g * 0.38 * k, c: g * 0.22, s: Math.ceil(g / 14) + 2, p: Math.round((238 * k * (1 - Math.min(0.2, g / 3200))) / 2) * 2, duration: Kit.reduced ? 0 : 0.6, ease: 'power3.out', onUpdate: () => { $('#d1').textContent = `${Math.round(num.k)} ק״ג`; $('#d2').textContent = `${Math.round(num.c)} ק״ג`; $('#d3').textContent = Math.round(num.s); $('#d4').textContent = `₪${Math.round(num.p)}`; } });
+}
+q.addEventListener('input', () => { count(); const r = $('#bed').getBoundingClientRect(); burst(r.right - ((q.value - 30) / 570) * r.width, r.top + r.height * 0.4, 3); }); $$('.kinds input').forEach((i) => i.addEventListener('change', count)); count();
+
+/* ——— Sparks ——— */
+const sc = $('#sparks'), sx = sc.getContext('2d'), sp = []; let clean = true, spark = true;
+function burst(x, y, n) { if (Kit.reduced || Kit.embed) return; for (let i = 0; i < n && sp.length < 130; i++) sp.push({ x: x + Math.random() * 26 - 13, y, vx: Math.random() * 1.6 - 0.8, vy: -1.2 - Math.random() * 2.8, l: 1, d: 0.009 + Math.random() * 0.018, r: 0.8 + Math.random() * 1.9, w: Math.random() * 9 }); }
+const sfit = () => { sc.width = innerWidth; sc.height = innerHeight; }; sfit(); addEventListener('resize', sfit);
+if (Kit.fine) document.addEventListener('pointerover', (e) => { spark = !e.target.closest('.menu,.book,dialog'); });
+gsap.ticker.add((time) => {
+  if (Kit.fine && ptr.seen && spark && ptr.v > 2.5) burst(ptr.sx, ptr.sy, ptr.v > 14 ? 2 : 1);
+  if (F.lit && scrollY < innerHeight * 0.7 && Math.random() < 0.3) burst(innerWidth * (0.1 + Math.random() * 0.8), innerHeight - scrollY, 1);
+  if (!sp.length) { if (!clean) { sx.clearRect(0, 0, sc.width, sc.height); clean = true; } return; }
+  clean = false; sx.clearRect(0, 0, sc.width, sc.height); sx.globalCompositeOperation = 'lighter';
+  for (let i = sp.length - 1; i >= 0; i--) { const s = sp[i]; s.x += s.vx + Math.sin(time * 5 + s.w) * 0.7; s.y += s.vy; s.vy *= 0.992; s.l -= s.d; if (s.l <= 0) { sp.splice(i, 1); continue; } sx.fillStyle = `rgba(255,${Math.round(70 + 150 * s.l)},${Math.round(90 * s.l)},${s.l})`; sx.beginPath(); sx.ellipse(s.x, s.y, s.r * s.l + 0.3, s.r * 1.7 * s.l + 0.3, 0, 0, 7); sx.fill(); }
+});
+
+/* ——— Rest ——— */
+ScrollTrigger.create({ trigger: '#carve', start: 'top 60px', end: 'max', onToggle: (s) => $('#hdr').classList.toggle('solid', s.isActive || s.progress === 1) });
+['#top', '#day', '#carve'].forEach((x) => ScrollTrigger.create({ trigger: x, start: 'top 60%', end: 'bottom 60%', id: 'q', onToggle: () => document.body.classList.toggle('quiet', ScrollTrigger.getAll().some((t) => t.vars.id === 'q' && t.isActive)) }));
+if (scrollY < 10) document.body.classList.add('quiet');
+if (!Kit.reduced) {
+  $$('.menu header h2,.count h2,.book h2').forEach((h) => { gsap.from(Kit.words(h), { yPercent: 110, rotation: 5, duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%' } }); });
+  gsap.fromTo('.book .pic img', { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.book', start: 'top bottom', end: 'bottom top', scrub: true } });
+}
+$('#d').min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+Kit.cursor($('.ember')); Kit.magnet();
+Kit.form($('#form'), (d) => { const x = $('#done'); $('#form').hidden = true; x.hidden = false; x.innerHTML = '<h3></h3><p>זה פרויקט קונספט, ולכן הבקשה לא נשלחה. באתר חי היינו בודקים את היומן ומתקשרים באותו יום.</p>'; $('h3', x).textContent = `${d.n}, הגפרור אצלנו.`; x.focus(); });
+Kit.offer({ id: 'gachelet', dialog: $('#offer'), tab: $('#tab'), after: 0.7 });
+</script>
+</body>
+</html>

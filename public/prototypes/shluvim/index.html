@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שלובים · כלים לבית שיושבים בו (פרויקט קונספט)</title>
+<meta name="description" content="שלובים, חנות כלי בית. מפה שנמשכת מתחת לצלחות, ערימה שמסתדרת בגלילה ושולחן שעורכים לפי מספר הסועדים. אתר קונספט מאת BEYOND.">
+<meta name="theme-color" content="#dfe3e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c4354'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='6'%3E%3Ccircle cx='24' cy='32' r='15'/%3E%3Ccircle cx='40' cy='32' r='15'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/linen.webp">
+<link rel="preload" as="image" href="img/p-teal.webp">
+<link rel="stylesheet" href="../lib/fonts.css">
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+:root{--linen:#dfe3e8;--paper:#eef0f2;--teal:#0c4354;--ink:#0b2c38;--soft:rgba(11,44,56,.76);--cup:#a92f38;--blush:#e3b7b0;--gut:clamp(20px,4.4vw,84px);--ease:cubic-bezier(.16,1,.3,1)}
+body{background:var(--paper);color:var(--ink);font:400 clamp(16px,1.15vw,19px)/1.6 "Google Sans",Arial,sans-serif}
+::selection{background:var(--cup);color:#fff}
+:focus-visible{outline:3px solid var(--cup);outline-offset:4px}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(42px,6.4vw,118px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:99px;background:var(--cup);color:#fff;font-weight:600;transition:background .3s,color .3s}
+.btn:hover{background:var(--teal)}
+.dark .btn:hover,.deck .btn:hover{background:#fff;color:var(--ink)}
+
+/* pointer: a small plate that turns as it travels */
+.dish{width:0;height:0}
+.dish i{position:absolute;width:44px;height:44px;margin:-22px;background:url(img/p-dust.webp) 50%/contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),opacity .3s}
+.dish span{position:absolute;width:104px;margin:-52px;height:104px;display:grid;place-content:center;text-align:center;font-weight:600;font-size:16px;line-height:1.15;color:var(--ink);opacity:0;transition:opacity .25s;padding:16px}
+.dish[data-on=talk] i{width:112px;height:112px;margin:-56px}
+.dish[data-on=talk] span{opacity:1}
+.dish[data-on=near] i{width:22px;height:22px;margin:-11px}
+.dish[data-on=gone]{opacity:0}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:60;height:84px;padding:0 var(--gut);display:flex;align-items:center;gap:34px;color:var(--ink);transition:color .6s,background .5s,height .5s var(--ease)}
+.top.wood{color:#fff}
+.top.solid{background:var(--paper);color:var(--ink);height:68px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:25px;letter-spacing:-.03em;min-height:44px}
+.logo svg{width:42px;height:28px;overflow:visible}
+.logo circle{transition:transform .6s var(--ease)}
+.logo:hover circle:first-child{transform:translateX(8px)}.logo:hover circle:last-child{transform:translateX(-8px)}
+.top nav{margin-inline-start:auto;display:flex;gap:30px}
+.top nav a{padding:12px 0;font-weight:500;font-size:16px;text-decoration:underline transparent;text-underline-offset:7px;transition:text-decoration-color .3s}
+.top nav a:hover{text-decoration-color:currentColor}
+.bag{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:16px}
+.wood .bag{background:#fff;color:var(--ink)}
+.solid .bag{background:var(--ink);color:#fff}
+.bag b{min-width:1.1em;text-align:center}
+@media(max-width:820px){.top nav{display:none}.bag{margin-inline-start:auto}.top{height:68px}}
+
+/* the table */
+.deck{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#1d110a url(img/table.webp) 50%/cover;color:#fff;isolation:isolate;touch-action:pan-y}
+.deck::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(14,7,3,.72),rgba(14,7,3,.1) 60%)}
+.deck canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.plate{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);filter:drop-shadow(0 26px 22px rgba(0,0,0,.42)) drop-shadow(0 5px 5px rgba(0,0,0,.35));will-change:transform}
+.plate img{width:100%;height:100%;border-radius:50%;will-change:transform;user-select:none;-webkit-user-drag:none}
+.pa{--x:28%;--y:59%;--s:76vh}.pb{--x:52%;--y:27%;--s:31vh}.pc{--x:3%;--y:31%;--s:36vh}.pd{--x:52.5%;--y:86%;--s:27vh}.pe{--x:4%;--y:95%;--s:40vh}
+.deck::after{content:"";position:absolute;inset:0;z-index:1;background:url(img/linen.webp) 50%/cover;opacity:0}
+.js .deck:not(.pulled):not(.woven)::after{opacity:1}
+.pull{position:absolute;inset:0;z-index:3;width:100%;cursor:grab;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 var(--gut) clamp(36px,8vh,84px);color:var(--ink);text-align:right;transition:opacity .35s,visibility .35s}
+.pull:active{cursor:grabbing}
+.pull span{font-size:clamp(20px,1.9vw,32px);font-weight:500;line-height:1.35}
+.pulled .pull{opacity:0;visibility:hidden}
+.deck .hello{position:absolute;z-index:4;right:var(--gut);bottom:clamp(36px,8vh,84px);width:min(40vw,760px);pointer-events:none}
+.hello a{pointer-events:auto}
+.hello h1{font-size:clamp(50px,min(6.6vw,13vh),124px)}
+.hello h1 span{display:block;overflow:hidden;padding:.06em 0 .16em;margin-bottom:-.16em}
+.hello h1 i{display:block;font-style:normal;transform:translateY(120%)}
+.hello p{margin:26px 0 30px;max-width:27em;font-size:clamp(17px,1.3vw,21px)}
+.late{opacity:0}
+@media(max-width:820px),(orientation:portrait){
+ .deck::before{background:linear-gradient(0deg,rgba(14,7,3,.86) 34%,rgba(14,7,3,.05) 62%)}
+ .pa{--x:30%;--y:31%;--s:88vw}.pb{--x:86%;--y:18%;--s:40vw}.pc{--x:88%;--y:44%;--s:38vw}.pd{--x:4%;--y:9%;--s:30vw}.pe{display:none}
+ .deck .hello{width:auto;left:var(--gut);bottom:32px}.hello h1{font-size:clamp(44px,13.4vw,84px)}.hello p{margin:16px 0 20px}
+}
+
+/* the stack */
+.nest{position:relative;height:560svh;background:var(--linen)}
+.nest .pin{position:sticky;top:0;height:100svh;overflow:hidden;background:url(img/linen.webp) 50%/cover}
+.nest .pile{position:absolute;left:33%;top:50%;width:0;height:0}
+.nest .pile>img{position:absolute;max-width:none;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;filter:drop-shadow(0 18px 16px rgba(24,38,48,.34)) drop-shadow(0 3px 3px rgba(24,38,48,.25))}
+.nest .txt{position:absolute;right:var(--gut);top:50%;width:min(38vw,700px);transform:translateY(-50%)}
+.nest h2{font-size:clamp(44px,5.8vw,108px);margin-bottom:clamp(22px,4vh,48px)}
+.nest li{font-size:clamp(20px,2vw,34px);line-height:1.3;padding:.32em 0;opacity:.24;transition:opacity .5s,transform .7s var(--ease)}
+.nest li.in{opacity:1;transform:translateX(-14px)}
+.nest .flood{position:absolute;inset:0;background:var(--cup);opacity:0;pointer-events:none}
+@media(max-width:820px),(orientation:portrait){.nest .pile{left:50%;top:33%}.nest .txt{top:auto;bottom:34px;left:var(--gut);width:auto;transform:none}.nest h2{font-size:clamp(38px,10.4vw,70px);margin-bottom:12px}.nest li{padding:.12em 0}.nest{height:460svh}}
+
+/* rolling */
+.roll{position:relative;height:340svh;background:var(--cup);color:#fff}
+.roll .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.roll h2{position:absolute;right:0;bottom:21vh;white-space:nowrap;font-size:min(38vh,34vw);line-height:.9;will-change:transform;padding-inline:8vw}
+.roll h2 i{display:inline-block;font-style:normal;will-change:transform;transform-origin:50% 100%}
+.roll img{position:absolute;left:0;bottom:15.5vh;width:min(46vh,62vw);height:min(46vh,62vw);max-width:none;border-radius:50%;will-change:transform;filter:drop-shadow(0 22px 20px rgba(50,4,8,.5))}
+.roll p{position:absolute;right:var(--gut);bottom:5.4vh;max-width:34em;font-size:clamp(17px,1.35vw,22px)}
+
+/* shop */
+.shop{padding:clamp(100px,12vw,210px) var(--gut)}
+.shop header{display:flex;flex-wrap:wrap;gap:30px 60px;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(38px,4.4vw,80px)}
+.sieve{display:flex;gap:8px;flex-wrap:wrap}
+.sieve button{min-height:48px;padding:0 22px;border-radius:99px;font-weight:500;box-shadow:inset 0 0 0 1.5px rgba(11,44,56,.28);transition:background .3s,color .3s}
+.sieve button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sieve [aria-pressed=true]{background:var(--ink);color:#fff}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,4.4vw,80px) clamp(14px,1.5vw,28px);grid-auto-flow:dense}
+.item.wide{grid-column:span 2}
+.item .pic{position:relative;display:block;width:100%;height:clamp(300px,31vw,600px);overflow:hidden;background:var(--linen)}
+.item .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:calc(50% + var(--mx,0)*50%) calc(50% + var(--my,0)*50%);transform:scale(1.02);transition:transform 1.1s var(--ease)}
+.item:hover .pic img{transform:scale(1.12)}
+.item .row{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding-top:16px}
+.item h3{font-size:clamp(19px,1.5vw,26px);line-height:1.2;letter-spacing:-.02em}
+.item .row span{color:var(--soft);font-size:16px;line-height:1.45}
+.item .row b{font-size:clamp(19px,1.5vw,26px);line-height:1.2;font-weight:600}
+.item .add{grid-column:1/-1;justify-self:start;min-height:44px;margin-top:4px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;transition:color .3s}
+.item .add:hover{color:var(--cup)}
+@media(max-width:1000px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.item .pic{height:58vw}}
+@media(max-width:620px){.item .pic{height:66vw}.item .row{grid-template-columns:1fr}}
+.fly{position:fixed;z-index:140;left:0;top:0;width:120px;height:120px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 20px 40px rgba(0,0,0,.35),0 0 0 9px #f4f4f1}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+
+/* table builder */
+.lay{background:#1d110a;color:#fff;padding:clamp(90px,10vw,180px) var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(30px,3vw,60px) 24px;align-items:center}
+.lay .ctl{grid-column:1/6}
+.lay h2{font-size:clamp(42px,5.6vw,104px)}
+.lay .n{display:flex;align-items:baseline;gap:18px;margin:clamp(22px,2.6vw,44px) 0 4px}
+.lay .n output{font-size:clamp(90px,11vw,200px);font-weight:700;line-height:.95;letter-spacing:-.06em;min-width:1.16em}
+.lay .n span{font-size:clamp(19px,1.6vw,27px);line-height:1.35;max-width:11em}
+.lay input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:52px;background:linear-gradient(#ffffff59,#ffffff59) 50%/100% 3px no-repeat;cursor:grab;margin:0}
+.lay input::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:url(img/p-pink.webp) 50%/contain;border:0;transform:rotate(var(--r,0deg));box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.lay input::-moz-range-thumb{width:52px;height:52px;border-radius:50%;background:url(img/p-pink.webp) 50%/contain;border:0;transform:rotate(var(--r,0deg))}
+.kit{display:flex;gap:14px;margin:22px 0 28px;border:0}
+.kit label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:56px;font-weight:500;padding-inline-end:12px}
+.kit img{width:52px;height:52px;border-radius:50%;transition:transform .6s var(--ease)}
+.kit input{position:absolute;opacity:0;width:1px;height:1px}
+.kit :checked+img{box-shadow:0 0 0 3px #1d110a,0 0 0 6px #fff;transform:rotate(90deg)}
+.kit :focus-visible+img{outline:3px solid var(--blush);outline-offset:8px}
+.lay .sum{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.lay .sum strong{font-size:clamp(28px,2.6vw,46px);letter-spacing:-.03em}
+.lay .what{color:rgba(255,255,255,.78);margin-bottom:22px;max-width:30em}
+.top-view{grid-column:6/13;position:relative;aspect-ratio:1.42;background:url(img/linen.webp) 50%/cover;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.top-view .runner{position:absolute;inset:31% 0;background:url(img/table.webp) 50%/cover;opacity:0}
+.top-view img{position:absolute;left:0;top:0;border-radius:50%;filter:drop-shadow(0 9px 8px rgba(24,38,48,.4));will-change:transform}
+@media(max-width:900px){.lay .ctl,.top-view{grid-column:1/-1}.top-view{grid-row:2;aspect-ratio:1.15}.kit{flex-wrap:wrap}}
+
+/* broken */
+.crash{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#c9c5bd;color:#fff}
+.crash canvas{position:absolute;inset:0;width:100%;height:100%}
+.crash::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,20,24,.88),rgba(12,20,24,.12) 62%)}
+.crash div{position:absolute;z-index:2;inset:auto var(--gut) clamp(50px,9vh,110px);padding-inline-end:clamp(0px,6vw,110px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.crash h2{grid-column:1/9}
+.crash p{grid-column:9/13;font-size:clamp(17px,1.35vw,22px)}
+@media(max-width:820px){.crash h2,.crash p{grid-column:1/-1}}
+footer{background:var(--ink);color:rgba(255,255,255,.8);padding:clamp(60px,7vw,120px) var(--gut) 34px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px 24px}
+footer h2{grid-column:1/8;color:#fff;font-size:clamp(38px,4.6vw,84px)}
+footer .who{grid-column:9/13;align-self:end;font-size:clamp(17px,1.25vw,20px)}
+footer .fine{grid-column:1/-1;padding-inline-end:120px;border-top:1px solid rgba(255,255,255,.2);padding-top:22px;margin-top:clamp(20px,3vw,50px);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-size:15px}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){footer h2,footer .who{grid-column:1/-1}footer{padding-bottom:110px}footer .fine{padding-inline-end:0}.quiet .offer-tab{opacity:0;visibility:hidden}.crash div{padding-inline-end:0}}
+
+/* bag: the order laid on a table */
+.basket{position:fixed;inset:0 auto 0 0;margin:0;height:100dvh;width:min(520px,100vw);background:var(--paper);color:var(--ink);overflow:auto;transform:none}
+.basket[open]{display:flex;flex-direction:column;animation:slip .7s var(--ease)}
+@keyframes slip{from{transform:translateX(-100%)}}
+.basket .bh{position:relative;min-height:190px;background:url(img/table.webp) 50%/cover;color:#fff;padding:26px;display:flex;align-items:flex-end}
+.basket .bh h2{font-size:44px}
+.basket .x{position:absolute;left:10px;top:10px;width:52px;height:52px;font-size:30px}
+.basket ul{flex:1;padding:12px 26px}
+.basket li{display:grid;grid-template-columns:78px 1fr auto;gap:4px 18px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(11,44,56,.16)}
+.basket li img{grid-row:1/3;width:78px;height:78px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px #fff,0 8px 18px rgba(11,44,56,.28)}
+.basket li h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.basket .q{display:flex;align-items:center;gap:4px}
+.basket .q button{width:44px;height:44px;font-size:22px;border-radius:50%}
+.basket .q button:hover{background:var(--linen)}
+.basket .q b{min-width:1.4em;text-align:center}
+.basket .bf{padding:22px 26px 28px;display:grid;gap:14px;background:var(--linen)}
+.basket .bf div{display:flex;justify-content:space-between;font-size:24px;font-weight:700}
+.basket .none{padding:26px 0;font-size:19px}
+
+/* offer: served on a plate */
+.serve{width:min(760px,96vw,92vh);aspect-ratio:1}
+.serve .tray{position:absolute;inset:0;border-radius:50%;background:url(img/p-teal.webp) 50%/contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6));animation:land 1.5s var(--ease) both}
+.serve .top-p{position:absolute;inset:11.5%;border-radius:50%;background:url(img/p-white.webp) 50%/contain;filter:drop-shadow(0 14px 14px rgba(0,20,30,.5));animation:land 1.5s .16s var(--ease) both}
+@keyframes land{0%{transform:translateY(-120vh) rotate3d(1,.4,0,64deg) rotate(-200deg)}46%{transform:rotate3d(1,.5,0,26deg) rotate(-30deg)}62%{transform:rotate3d(-.6,1,0,15deg) rotate(-14deg)}78%{transform:rotate3d(1,-.7,0,8deg) rotate(-5deg)}100%{transform:none}}
+.serve .txt{position:absolute;inset:19%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.4vw,16px);color:var(--ink);animation:kit-in .6s 1.1s both}
+.serve h2{font-size:clamp(27px,5.4vmin,56px)}
+.serve p{font-size:clamp(14.5px,1.9vmin,18px);line-height:1.45;max-width:24em}
+.serve .btn{min-height:48px;padding:0 24px}
+.serve .btn:hover{background:var(--teal)}
+.serve .x{position:absolute;left:4%;top:4%;width:52px;height:52px;border-radius:50%;background:var(--cup);color:#fff;font-size:26px;z-index:3}
+.offer-tab{position:fixed;left:18px;bottom:18px;z-index:55;width:92px;height:92px;border-radius:50%;background:url(img/p-teal.webp) 50%/contain;color:#fff;font-weight:600;font-size:15px;line-height:1.15;filter:drop-shadow(0 10px 12px rgba(0,0,0,.4));transition:transform .6s var(--ease),opacity .4s,visibility .4s}
+.offer-tab:hover{transform:rotate(-14deg) scale(1.06)}
+@media(max-width:560px){.serve{width:min(116vw,86vh);margin-inline:calc((100vw - min(116vw,86vh))/2)}.serve .x{left:14%;top:7%}.serve .txt{inset:20%}.offer-tab{width:78px;height:78px;font-size:14px;left:10px;bottom:10px}}
+.still .nest,.still .roll{height:auto}.still .roll h2{position:relative;white-space:normal;font-size:16vw;bottom:auto;padding:16vh var(--gut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#shop">דלגו לחנות</a>
+<div class="cursor dish" aria-hidden="true"><i></i><span data-label></span></div>
+
+<header class="top" id="hdr">
+  <a class="logo" href="#top" aria-label="שלובים, לראש העמוד"><svg viewBox="0 0 42 28" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><circle cx="14" cy="14" r="11.5"/><circle cx="28" cy="14" r="11.5"/></svg>שלובים</a>
+  <nav aria-label="ראשי"><a href="#shop">החנות</a><a href="#lay">עורכים שולחן</a><a href="#crash">נשבר?</a></nav>
+  <button class="bag" id="bag" type="button">הסל <b id="cnt" aria-live="polite">0</b></button>
+</header>
+
+<main>
+<section class="deck" id="top" aria-labelledby="h1">
+  <canvas id="cloth" aria-hidden="true"></canvas>
+  <div class="plate pa"><img src="img/p-teal.webp" alt="צלחת קרמיקה כחולה עם שוליים מצולעים" draggable="false"></div>
+  <div class="plate pb"><img src="img/p-pink.webp" alt="" draggable="false"></div>
+  <div class="plate pc"><img src="img/p-cream.webp" alt="" draggable="false"></div>
+  <div class="plate pd"><img src="img/p-dust.webp" alt="" draggable="false"></div>
+  <div class="plate pe"><img src="img/p-dark.webp" alt="" draggable="false"></div>
+  <button class="pull" id="pull" type="button" data-cur="למשוך"><span>תפסו את המפה<br>ומשכו חזק. סמכו עלינו.</span></button>
+  <div class="hello">
+    <h1 id="h1"><span><i>הכול זז.</i></span><span><i>הכלים נשארים.</i></span></h1>
+    <p class="late">צלחות, סירים וכוסות לשולחנות שעובדים שעות נוספות. נשברה צלחת בשנה הראשונה? שולחים חדשה.</p>
+    <a class="btn late" href="#shop" data-magnet>לראות מה יש</a>
+  </div>
+</section>
+
+<section class="nest" id="nest" aria-labelledby="nh">
+  <div class="pin">
+    <div class="txt"><h2 id="nh">חמש צלחות, מקום של אחת.</h2>
+      <ol><li>הגדולה, של העיקרית.</li><li>הכחולה, של הדג.</li><li>הבינונית, של כל הסלטים.</li><li>הקטנה, של החריין.</li><li>והכוסית, של הקפה שאחרי.</li></ol></div>
+    <div class="pile" aria-hidden="true">
+      <img src="img/p-white.webp" alt="" style="--d:min(86vh,86vw)"><img src="img/p-teal.webp" alt="" style="--d:min(69vh,69vw)"><img src="img/p-cream.webp" alt="" style="--d:min(51vh,51vw)"><img src="img/p-dust.webp" alt="" style="--d:min(36vh,36vw)"><img src="img/p-pink.webp" alt="" style="--d:min(24vh,24vw)">
+    </div>
+    <div class="flood"></div>
+  </div>
+</section>
+
+<section class="roll" id="roll" aria-labelledby="rh">
+  <div class="pin"><h2 id="rh">מתגלגל, אבל לא נשבר.</h2><img src="img/p-cream.webp" alt="" aria-hidden="true"><p>כל צלחת אצלנו עוברת מבחן מטבח: נפילה מגובה של ילד בן ארבע, מים רותחים ומדיח שמישהו אחר סידר.</p></div>
+</section>
+
+<section class="shop" id="shop" aria-labelledby="sh">
+  <header><h2 id="sh">בחרו משהו<br>שיישאר בבית.</h2>
+    <div class="sieve" role="group" aria-label="סינון לפי שימוש"><button type="button" aria-pressed="true" data-k="">הכול</button><button type="button" aria-pressed="false" data-k="בשרי">בשרי</button><button type="button" aria-pressed="false" data-k="חלבי">חלבי</button><button type="button" aria-pressed="false" data-k="פרווה">פרווה</button></div></header>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section class="lay" id="lay" aria-labelledby="lh">
+  <div class="ctl">
+    <h2 id="lh">כמה יושבים בליל שבת?</h2>
+    <div class="n"><output id="on" for="many">8</output><span id="joke"></span></div>
+    <input id="many" type="range" min="2" max="14" value="8" aria-label="מספר הסועדים">
+    <fieldset class="kit"><legend class="sr">בחירת סדרה</legend>
+      <label><input type="radio" name="set" value="p-teal" data-p="96" data-s="הסדרה הכחולה" checked><img src="img/p-teal.webp" alt="">כחול עמוק</label>
+      <label><input type="radio" name="set" value="p-cream" data-p="84" data-s="סדרת הקרם"><img src="img/p-cream.webp" alt="">קרם</label>
+      <label><input type="radio" name="set" value="p-dust" data-p="78" data-s="סדרת המרווה"><img src="img/p-dust.webp" alt="">מרווה</label></fieldset>
+    <p class="what" id="what"></p>
+    <div class="sum"><strong class="num" id="sum"></strong><button class="btn" id="addset" type="button" data-magnet>ערכתם. לסל.</button></div>
+  </div>
+  <div class="top-view" id="view" role="img" aria-label="השולחן שלכם במבט מלמעלה"></div>
+</section>
+
+<section class="crash" id="crash" aria-labelledby="ch">
+  <canvas id="sway" role="img" aria-label="ערימה גבוהה של צלחות לבנות שמתנדנדת"></canvas>
+  <div><h2 id="ch">הערימה מתנדנדת.<br>אנחנו רגועים.</h2><p>נשברה צלחת בשנה הראשונה? שולחים חדשה. בלי תמונות, בלי טפסים ובלי לשאול מי.</p></div>
+</section>
+</main>
+
+<footer><h2>בואו להרים, להקיש ולהקשיב לצלצול.</h2><p class="who">החנות פתוחה בימים א׳ עד ה׳, 10:00 עד 20:00, ובשישי עד 12:30. שישי בצהריים זה הזמן של מי ששכח מתנה.</p><div class="fine"><span>שלובים, פרויקט קונספט. המוצרים והמחירים להמחשה.</span><span>צילומים: Pexels</span><a href="/#work">עיצוב ופיתוח: BEYOND</a></div></footer>
+
+<dialog class="basket" id="basket" aria-labelledby="bh"><div class="bh"><h2 id="bh">השולחן שלכם</h2><button class="x" type="button" data-shut aria-label="סגירה">×</button></div><ul id="lines"></ul><div class="bf"><div><span>סך הכול</span><span class="num" id="total"></span></div><button class="btn" id="pay" type="button">לתשלום</button><p id="paid" role="status"></p></div></dialog>
+
+<button class="offer-tab" id="tab" type="button" hidden>סט שני<br>בחצי</button>
+<dialog class="serve" id="offer" aria-labelledby="oh"><div class="tray" aria-hidden="true"></div><div class="top-p" aria-hidden="true"></div>
+  <div class="txt"><h2 id="oh">שבוע המפה הלבנה</h2><p>קונים סדרה אחת, והסט השני בחצי מחיר. בשרי וחלבי, או אחד לכם ואחד לזוג שמתחתן בקרוב.</p><a class="btn" href="#lay" data-close>לערוך שולחן</a></div>
+  <button class="x" type="button" data-close aria-label="סגירה">×</button></dialog>
+
+<script src="../lib/gsap.min.js"></script><script src="../lib/ScrollTrigger.min.js"></script><script src="../lib/lenis.min.js"></script><script src="../lib/kit.js"></script>
+<script>
+const { $, $$, clamp, lerp, ptr } = Kit;
+const shekel = (n) => `₪${n.toLocaleString('he-IL')}`;
+const ease = (t) => t * t * (3 - 2 * t);
+
+/* ——— Plates: real friction, spun by the pointer ——— */
+const plates = $$('.plate').map((el, i) => ({ el, img: $('img', el), a: i * 40, v: 0, dx: 0, dy: 0, vx: 0, vy: 0 }));
+let lx = 0, ly = 0;
+addEventListener('pointermove', (e) => {
+  const mx = e.clientX - lx, my = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+  if (scrollY > innerHeight || Math.abs(mx) > 200) return;
+  plates.forEach((p) => {
+    const b = p.box; if (!b) return;
+    const rx = e.clientX - b[0], ry = e.clientY + scrollY - b[1], d = Math.hypot(rx, ry);
+    if (d > b[2] || d < 8) return;
+    p.v += ((rx * my - ry * mx) / (d * d)) * 9;
+    p.vx += mx * 0.05; p.vy += my * 0.05;
+  });
+}, { passive: true });
+const boxes = () => plates.forEach((p) => { const w = p.el.offsetWidth; p.box = w ? [p.el.offsetLeft + w / 2 , p.el.offsetTop + w / 2, w / 2] : null; });
+boxes(); addEventListener('resize', boxes);
+
+/* ——— Tablecloth: a linen mesh between the wood and the plates ——— */
+const deck = $('#top'), hdr = $('#hdr'), cv = $('#cloth');
+let pulled = false, tug = 0, gone = 0, grab = 0.35, held = null, cloth = null;
+async function weave() {
+  const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: true }); if (!gl) return;
+  const im = new Image(); im.src = 'img/linen.webp';
+  await Promise.all([im.decode(), document.fonts.load('700 100px "Google Sans"', 'שלובים')]).catch(() => {});
+  const vs = `attribute vec2 p;uniform float g,t,o,a,sh;varying vec2 u;varying float h;
+  float f(vec2 q){float d=distance(q*vec2(a,1.),vec2(g*a,0.));float an=atan(q.x*a-g*a,q.y+.08);float pull=t+o*1.6;
+    return sin(an*17.+d*3.)*exp(-d*.9)*pull*.9+sin(q.y*30.+q.x*9.+o*24.)*o*.55*smoothstep(0.,.3,o);}
+  void main(){u=p;float dx=abs(p.x-g);float lag=dx*.55+p.y*.42;float q=clamp(o*2.-lag,0.,1.4);
+    float near=exp(-pow(dx*3.2,2.))*(1.-p.y*.75);vec2 s=p;s.y-=t*.2*near+q*q*1.25;s.x+=(g-p.x)*(t*.1*near+q*.3);
+    float e=.004;h=(f(p+vec2(e,0.))-f(p-vec2(e,0.)))/(2.*e)*.012+(f(p+vec2(0.,e))-f(p-vec2(0.,e)))/(2.*e)*.012;
+    s.y+=f(p)*.006;gl_Position=vec4(s*2.12-1.06+vec2(sh*.008,-sh*.02),0.,1.);}`;
+  const fs = `precision highp float;uniform sampler2D m;uniform float sh;varying vec2 u;varying float h;
+  void main(){float e=min(min(u.x,1.-u.x),min(u.y,1.-u.y));if(sh>.5){gl_FragColor=vec4(0.,0.,0.,.5*smoothstep(0.,.03,e));return;}
+    vec3 c=texture2D(m,vec2(u.x,1.-u.y)).rgb;float l=clamp(1.+h*.85,.42,1.22);c*=l;c*=mix(.74,1.,smoothstep(0.,.012,e));gl_FragColor=vec4(c,1.);}`;
+  const pr = Kit.program(gl, vs, fs); if (!pr) return;
+  const nx = 110, ny = 80, v = [], ix = [];
+  for (let y = 0; y <= ny; y++) for (let x = 0; x <= nx; x++) v.push(x / nx, y / ny);
+  for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const i = y * (nx + 1) + x; ix.push(i, i + 1, i + nx + 1, i + 1, i + nx + 2, i + nx + 1); }
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const U = (n) => gl.getUniformLocation(pr, n), G = U('g'), T = U('t'), O = U('o'), A = U('a'), SH = U('sh');
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  const size = () => {
+    const w = deck.clientWidth, h = deck.clientHeight, r = Math.min(devicePixelRatio, 1.6);
+    cv.width = w * r; cv.height = h * r; gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(A, w / h);
+    /* the name is dyed into the photographed linen, so it creases with it */
+    const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = Math.min(2400, w * 1.6); c.height = (c.width * h) / w;
+    const s = Math.max(c.width / im.height, c.height / im.width);
+    k.save(); k.translate(c.width / 2, c.height / 2); k.rotate(Math.PI / 2); k.scale(s, s); k.drawImage(im, -im.width / 2, -im.height / 2); k.restore();
+    k.globalCompositeOperation = 'multiply'; k.fillStyle = '#0f5266'; k.direction = 'rtl'; k.textAlign = 'right';
+    const tall = h > w, fz = tall ? c.width * 0.29 : c.width * 0.151; k.font = `700 ${fz}px "Google Sans"`;
+    try { k.letterSpacing = `${-fz * 0.045}px`; } catch { /* older browsers */ }
+    k.fillText('שלובים', c.width * (1 - 0.055), tall ? c.height * 0.72 : c.height * 0.6);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((x) => gl.texParameteri(gl.TEXTURE_2D, x, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  };
+  size(); addEventListener('resize', () => { if (gone < 1) size(); });
+  deck.classList.add('woven');
+  cloth = () => {
+    gl.clear(gl.COLOR_BUFFER_BIT); if (gone >= 1) return;
+    gl.uniform1f(G, grab); gl.uniform1f(T, tug); gl.uniform1f(O, gone);
+    [1, 0].forEach((s) => { gl.uniform1f(SH, s); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0); });
+  };
+}
+function yank(fast) {
+  if (pulled) return; pulled = true; held = null; deck.classList.add('pulled');
+  const o = { v: 0 }, d = fast ? 0 : 1;
+  gsap.to(o, { v: 1, duration: 1.15 * d, ease: 'power2.in', onUpdate: () => { gone = o.v; }, onComplete: () => { gone = 1; if (cloth) cloth(); cv.hidden = true; } });
+  gsap.delayedCall(0.55 * d, () => hdr.classList.add('wood'));
+  if (!fast) plates.forEach((p, i) => gsap.delayedCall(0.18 + i * 0.05, () => { p.v += (i % 2 ? -1 : 1) * (5 + i); p.vy += 7; p.vx += (grab * innerWidth - (p.box ? p.box[0] : 0)) * 0.006; }));
+  gsap.to('.hello h1 i', { y: 0, yPercent: 0, startAt: { yPercent: 120, y: 0 }, duration: 1.2 * d, delay: 0.85 * d, stagger: 0.12 * d, ease: 'expo.out' });
+  gsap.to('.hello .late', { opacity: 1, duration: 0.9 * d, delay: 1.4 * d, stagger: 0.12 * d });
+}
+const pull = $('#pull');
+if (Kit.embed || Kit.reduced || scrollY > 20) { yank(true); gone = 1; }
+else {
+  weave();
+  pull.addEventListener('pointerdown', (e) => { held = [e.clientX, e.clientY]; grab = e.clientX / innerWidth; });
+  addEventListener('pointermove', (e) => { if (held && Math.hypot(e.clientX - held[0], e.clientY - held[1]) > 130) yank(); });
+  addEventListener('pointerup', () => { if (held) yank(); });
+  pull.addEventListener('click', () => yank());
+  addEventListener('wheel', () => yank(), { once: true, passive: true });
+  addEventListener('touchmove', () => yank(), { once: true, passive: true });
+  addEventListener('scroll', () => { if (scrollY > 6) yank(); }, { passive: true });
+  setTimeout(() => yank(), 9000);
+}
+gsap.ticker.add((time) => {
+  if (scrollY > innerHeight * 1.1) return;
+  const want = pulled ? 0.6 : held ? clamp(0.28 + Math.hypot(ptr.x - held[0], ptr.y - held[1]) / 150) : 0.07 + 0.05 * Math.sin(time * 1.6);
+  if (!pulled && !held && ptr.seen) grab = lerp(grab, ptr.sx / innerWidth, 0.05);
+  tug = lerp(tug, want, 0.12);
+  if (cloth && gone < 1) cloth();
+  plates.forEach((p) => {
+    p.v *= 0.975; p.a += p.v; p.vx = p.vx * 0.86 - p.dx * 0.045; p.vy = p.vy * 0.86 - p.dy * 0.045; p.dx += p.vx; p.dy += p.vy;
+    p.el.style.transform = `translate(${p.dx}px,${p.dy}px)`; p.img.style.transform = `rotate(${p.a}deg)`;
+  });
+});
+
+/* ——— Five plates find their places, then the red cup swallows the screen ——— */
+const nest = $('#nest'), pile = $$('.pile>img'), lis = $$('.nest li'), flood = $('.flood'), ntxt = $('.nest .txt');
+const from = [[-1.1, -0.2], [0.9, 1.1], [-0.6, 1.2], [1.25, -0.9], [0.2, -1.2]];
+const progress = (el) => { const r = el.getBoundingClientRect(); return [-r.top / Math.max(1, r.height - innerHeight), r]; };
+const N = { p: 0 };
+gsap.ticker.add(() => {
+  const [q, r] = progress(nest); if (r.top > innerHeight || r.bottom < -10) return;
+  const goal = Kit.reduced ? 0.7 : clamp(q, -0.15, 1); N.p = Kit.embed || Kit.reduced ? goal : lerp(N.p, goal, 0.14);
+  const z = Kit.reduced ? 0 : clamp((N.p - 0.76) / 0.2), zz = z * z * z, tall = innerHeight > innerWidth;
+  const cx = tall ? 0 : lerp(0, innerWidth * 0.17, ease(z)), cy = tall ? lerp(0, innerHeight * 0.17, ease(z)) : 0;
+  pile.forEach((im, i) => {
+    const t = clamp((N.p + 0.1 - i * 0.125) / 0.24), e = 1 - (1 - t) ** 3, k = 1 - e;
+    lis[i].classList.toggle('in', t > 0.6);
+    im.style.transform = `translate(${cx + from[i][0] * innerWidth * k * 0.8}px,${cy + from[i][1] * innerHeight * k * 0.8}px) scale(${1 + zz * 22}) rotate(${k * 520 * (i % 2 ? 1 : -1) + N.p * 60 * (i % 2 ? -1 : 1) + ptr.nx * (6 - i)}deg)`;
+    im.style.filter = z > 0.15 ? 'none' : '';
+  });
+  ntxt.style.opacity = 1 - clamp(z * 4);
+  flood.style.opacity = clamp((z - 0.72) / 0.2);
+});
+
+/* ——— A plate rolls through the headline and the letters jump ——— */
+const roll = $('#roll'), rh = $('#rh'), wheel = $('.roll img');
+if (!Kit.reduced) {
+  const said = rh.textContent; rh.setAttribute('aria-label', said);
+  rh.innerHTML = said.split(' ').map((w) => [...w].map((c) => `<i aria-hidden="true">${c}</i>`).join('')).join(' ');
+  const L = $$('i', rh).map((el) => ({ el })); let tw = 0, D = 0;
+  const fit = () => { tw = rh.offsetWidth; D = wheel.offsetWidth; L.forEach((l) => { l.c = l.el.offsetLeft + l.el.offsetWidth / 2; }); };
+  document.fonts.ready.then(fit); fit(); addEventListener('resize', fit);
+  const R = { p: 0 };
+  gsap.ticker.add(() => {
+    const [q, r] = progress(roll); if (r.top > innerHeight || r.bottom < 0) return;
+    R.p = Kit.embed ? clamp(q, -0.3, 1) : lerp(R.p, clamp(q, -0.3, 1), 0.13); const p = clamp(R.p);
+    const W = innerWidth, x = p * (tw - W), px = lerp(W * 1.06, -D * 1.2, clamp(p * 1.04 + Math.min(0, R.p))), mid = px + D / 2;
+    rh.style.transform = `translateX(${x}px)`;
+    wheel.style.transform = `translateX(${px}px) rotate(${((px - x) / (D / 2)) * 57.3}deg)`;
+    L.forEach((l) => { const d = W - tw + l.c + x - mid, g = Math.exp(-((d / (D * 0.52)) ** 2)); l.el.style.transform = `translateY(${-g * D * 0.66}px) rotate(${clamp(d / D, -1, 1) * g * 34}deg)`; });
+  });
+} else wheel.hidden = true;
+
+/* ——— Shop ——— */
+const goods = [
+  ['cream', 'סט קרם, 24 חלקים', 'לשישה סועדים ולסיר אחד של מרק', 890, 'חלבי', 1],
+  ['floral', 'קערות פרחי תכלת', 'כמו אצל סבתא, רק בלי הסדק', 189, 'חלבי'],
+  ['glasses', 'שמונה כוסות אור', 'כל אחד זוכר איזו שלו', 156, 'פרווה'],
+  ['knife', 'סכין שף, 20 ס״מ', 'חותך גם ויכוחים על גודל הקוביות', 260, 'בשרי'],
+  ['pan', 'מחבת ברזל אובלית', 'כבדה בצדק. שישה שניצלים בבת אחת', 420, 'בשרי', 1],
+  ['bowls', 'ארבע קערות בוקר', 'נכנסות זו בזו, יוצאות יחד', 118, 'חלבי'],
+  ['boards', 'קרשי הגשה, שיטה', 'עגולים, כדי שאף אחד לא ישב בפינה', 145, 'פרווה'],
+  ['cutlery', 'סכו״ם במבוק בגלילה', 'לפיקניק שמישהו באמת תכנן', 84, 'פרווה'],
+  ['copper', 'תבניות נחושת', 'תולים על הקיר, מורידים לאורחים', 340, 'פרווה', 1],
+  ['tower', 'צלחות סטודיו, 12', 'אין שתיים זהות, וזה בכוונה', 580, 'בשרי'],
+  ['rustic', 'סט אדמה וכסף', 'לשולחן שמסתדר בלי מפה', 760, 'בשרי'],
+  ['family', 'סדרת כל המשפחה', 'צבע לכל אחד. נגמרו הוויכוחים', 640, 'חלבי', 1],
+];
+const shelf = $('#shelf');
+shelf.innerHTML = goods.map(([im, n, d, p, k, w], i) => `<article class="item${w ? ' wide' : ''}" data-k="${k}" style="view-transition-name:g${i}"><div class="pic" data-cur="הוסיפו לסל" data-i="${i}"><img src="img/${im}.webp" alt="${n}" loading="lazy"></div><div class="row"><h3>${n}</h3><b class="num">${shekel(p)}</b><span>${d}</span><span>${k}</span><button class="add" type="button" data-i="${i}" aria-label="הוספת ${n} לסל">לסל</button></div></article>`).join('');
+$$('.sieve button').forEach((b) => b.addEventListener('click', () => {
+  const run = () => { $$('.sieve button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('.item').forEach((x) => { x.hidden = !!b.dataset.k && x.dataset.k !== b.dataset.k; }); };
+  if (document.startViewTransition && !Kit.reduced) document.startViewTransition(run).finished.then(() => ScrollTrigger.refresh()); else { run(); ScrollTrigger.refresh(); }
+}));
+if (Kit.fine) $$('.item .pic').forEach((el) => el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); el.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); }));
+
+/* ——— Bag ——— */
+const cart = new Map(), basket = $('#basket'), cnt = $('#cnt');
+function put(key, img, name, price, src) {
+  const l = cart.get(key) || { img, name, price, q: 0 }; l.price = price; l.name = name; l.q++; cart.set(key, l); draw();
+  const to = $('#bag').getBoundingClientRect(), a = src.getBoundingClientRect();
+  if (Kit.reduced) return;
+  const f = new Image(); f.src = `img/${img}.webp`; f.className = 'fly'; f.alt = ''; document.body.append(f);
+  const x0 = a.left + a.width / 2 - 60, y0 = a.top + a.height / 2 - 60, x1 = to.left + to.width / 2 - 60, y1 = to.top - 34, o = { t: 0 };
+  gsap.fromTo(f, { scale: 1.7, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.25 });
+  gsap.to(o, { t: 1, duration: 1.05, ease: 'power2.inOut', onUpdate: () => { const t = o.t; gsap.set(f, { x: lerp(x0, x1, t), y: lerp(y0, y1, t) - Math.sin(Math.PI * t) * 170, rotation: -620 * t, scale: lerp(1.2, 0.2, t * t) }); }, onComplete: () => { f.remove(); gsap.fromTo('#bag', { scale: 1.16 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1,.4)' }); } });
+}
+function draw() {
+  let n = 0, sum = 0; cart.forEach((l) => { n += l.q; sum += l.q * l.price; }); cnt.textContent = n; $('#total').textContent = shekel(sum); $('#pay').hidden = !n; $('#paid').textContent = '';
+  $('#lines').innerHTML = n ? '' : '<li class="none" style="display:block;border:0">השולחן עוד ריק. צלחת אחת זו התחלה מצוינת.</li>';
+  cart.forEach((l, k) => { const li = document.createElement('li'); li.innerHTML = `<img src="img/${l.img}.webp" alt=""><h3></h3><b class="num">${shekel(l.price * l.q)}</b><div class="q"><button type="button" data-d="1" aria-label="עוד אחד">+</button><b>${l.q}</b><button type="button" data-d="-1" aria-label="אחד פחות">−</button></div>`; $('h3', li).textContent = l.name; $$('.q button', li).forEach((b) => b.addEventListener('click', () => { l.q += +b.dataset.d; if (l.q < 1) cart.delete(k); draw(); })); $('#lines').append(li); });
+}
+draw();
+shelf.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const [im, n, , p] = goods[+b.dataset.i]; put(im, im, n, p, $('.pic', b.closest('.item'))); });
+$('#bag').addEventListener('click', () => { basket.showModal(); Kit.lock(true); });
+basket.addEventListener('close', () => Kit.lock(false));
+basket.addEventListener('click', (e) => { if (e.target.closest('[data-shut]') || (e.target === basket && e.clientX > basket.getBoundingClientRect().right)) basket.close(); });
+$('#pay').addEventListener('click', () => { $('#paid').textContent = 'זה פרויקט קונספט, ולכן אין כאן תשלום אמיתי. באתר חי היה נפתח עכשיו עמוד סליקה.'; });
+
+/* ——— Lay the table ——— */
+const view = $('#view'), many = $('#many');
+const jokes = { 2: 'שקט. תיהנו מזה.', 3: 'אחד מהם יבקש קטשופ.', 4: 'אפשר עוד לשמוע אחד את השני.', 5: 'מישהו כבר יושב בפינה.', 6: 'שישה. הסלטים מתחילים להסתובב.', 7: 'שביעי בשולחן, טוב סימן.', 8: 'השירים כבר נשמעים מהרחוב.', 9: 'תוציאו את הסיר הגדול.', 10: 'עשרה. יש מניין.', 11: 'מי שגמר לאכול, שיקום לעזור.', 12: 'פותחים את השולחן לכל האורך.', 13: 'מישהו מקבל את השרפרף.', 14: 'תביאו כיסאות מהשכנים. ואת השכנים.' };
+let seats = [];
+function spots(n) {
+  /* two heads of the table, the rest facing each other */
+  const ends = n > 4 ? 2 : 0, side = n - ends, a = Math.ceil(side / 2), out = [];
+  for (let i = 0; i < side; i++) { const top = i < a, m = top ? a : side - a, j = top ? i : i - a, pad = ends ? 0.2 : 0.14; out.push([pad + (1 - 2 * pad) * (m === 1 ? 0.5 : j / (m - 1)), top ? 0.185 : 0.815]); }
+  if (ends) out.push([0.085, 0.5], [0.915, 0.5]);
+  return out;
+}
+function table(first) {
+  const n = +many.value, s = $('.kit :checked'), pos = spots(n), W = view.clientWidth, H = view.clientHeight, d = Math.min(H * 0.27, (W * 0.6) / Math.max(2, Math.ceil((n - 2) / 2)) * 1.1, W * 0.2), price = +s.dataset.p;
+  while (seats.length < n) { const im = new Image(); im.alt = ''; view.append(im); seats.push(im); gsap.set(im, { x: W / 2, y: -H * 0.4, rotation: 400, scale: 0.5, opacity: 0 }); }
+  while (seats.length > n) { const im = seats.pop(); gsap.to(im, { x: `+=${W * 0.5}`, y: `+=${H * 0.5}`, rotation: '+=300', opacity: 0, duration: 0.6, ease: 'power2.in', onComplete: () => im.remove() }); }
+  seats.forEach((im, i) => { im.src = `img/${s.value}.webp`; im.style.width = im.style.height = `${d}px`; gsap.to(im, { x: pos[i][0] * W - d / 2, y: pos[i][1] * H - d / 2, rotation: i * 31, scale: 1, opacity: 1, duration: first || Kit.reduced ? 0 : 0.9, ease: 'expo.out', overwrite: true }); });
+  middle.forEach((im, i) => { im.style.width = `${H * [0.3, 0.2, 0.2][i]}px`; im.style.height = im.style.width; });
+  $('#on').textContent = n; $('#joke').textContent = jokes[n]; many.style.setProperty('--r', `${n * -50}deg`); many.setAttribute('aria-valuetext', `${n} סועדים`);
+  const bowls = Math.ceil(n / 4); $('#what').textContent = `${s.dataset.s}: ${n} צלחות עיקריות, ${n} צלחות ראשונות ו־${bowls === 1 ? 'קערת הגשה אחת' : `${bowls} קערות הגשה`}.`;
+  view.dataset.total = n * price + bowls * 60; $('#sum').textContent = shekel(+view.dataset.total);
+}
+const middle = [['p-white', 50, 50], ['p-pink', 33, 53], ['p-bone', 66.5, 47]].map(([s, x, y]) => { const im = new Image(); im.src = `img/${s}.webp`; im.alt = ''; im.style.cssText = `left:${x}%;top:${y}%;translate:-50% -50%`; view.append(im); return im; });
+many.addEventListener('input', () => table()); $$('.kit input').forEach((i) => i.addEventListener('change', () => table())); addEventListener('resize', () => table(true)); table(true);
+$('#addset').addEventListener('click', () => { const s = $('.kit :checked'); put(`set-${s.value}-${many.value}`, s.value, `${s.dataset.s}, ${many.value} סועדים`, +view.dataset.total, view); });
+if (!Kit.reduced && !Kit.embed) ScrollTrigger.create({ trigger: view, start: 'top 75%', once: true, onEnter: () => { const W = view.clientWidth; seats.forEach((im, i) => gsap.from(im, { x: W / 2, y: -400, rotation: 500, opacity: 0, duration: 1.2, delay: i * 0.06, ease: 'expo.out' })); } });
+
+/* ——— The stack sways: one photograph, cut in rows ——— */
+const sway = $('#sway'), sk = sway.getContext('2d'), si = new Image(); si.src = 'img/stack.webp';
+const Y = { a: 0, v: 0 }; let sw = 0, shh = 0, ls = 0;
+const sfit = () => { sw = sway.width = sway.clientWidth; shh = sway.height = sway.clientHeight; }; sfit(); addEventListener('resize', sfit);
+gsap.ticker.add((time) => {
+  const r = sway.getBoundingClientRect(); const dv = scrollY - ls; ls = scrollY; if (r.top > innerHeight || r.bottom < 0 || !si.complete || !si.width) return;
+  const goal = Kit.reduced ? 0 : ptr.nx * 0.7 + Math.sin(time * 1.1) * 0.35; Y.v += (goal - Y.a) * 0.02 + clamp(dv, -60, 60) * 0.0012; Y.v *= 0.94; Y.a += Y.v;
+  const s = Math.max((sw * 1.16) / si.width, shh / si.height), dw = si.width * s, dh = si.height * s, ox = (sw - dw) / 2, oy = (shh - dh) * 0.12, st = 3;
+  for (let y = 0; y < shh; y += st) { const h = 1 - y / shh, off = Y.a * sw * 0.062 * h ** 1.5 + Math.sin(h * 9 + time * 2.2) * Y.v * sw * 0.12 * h; sk.drawImage(si, 0, (y - oy) / s, si.width, st / s, ox + off, y, dw, st + 0.6); }
+});
+
+/* ——— Header, headings, pointer, offer ——— */
+ScrollTrigger.create({ trigger: '#nest', start: 'top 70px', end: 'max', onToggle: (s) => hdr.classList.toggle('solid', s.isActive || s.progress === 1) });
+if (!Kit.reduced) $$('.shop h2,.lay h2,.crash h2,footer h2').forEach((h) => gsap.from(h, { yPercent: 40, rotation: -2.5, transformOrigin: '100% 100%', opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+['#top', '#nest', '#roll', '#crash'].forEach((q) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', onToggle: () => document.body.classList.toggle('quiet', ScrollTrigger.getAll().some((t) => t.vars.id === 'q' && t.isActive)), id: 'q' }));
+if (scrollY < 10) document.body.classList.add('quiet');
+const dish = $('.dish i'); let da = 0; gsap.ticker.add(() => { da += ptr.v * 1.6; dish.style.transform = `rotate(${da}deg)`; });
+Kit.cursor($('.dish')); Kit.magnet();
+Kit.offer({ id: 'shluvim', dialog: $('#offer'), tab: $('#tab'), after: 0.62, ready: () => !basket.open });
+</script>
+</body>
+</html>
