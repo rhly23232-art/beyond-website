@@ -12,7 +12,7 @@ type Props = {
   /** Address shown in the browser bar of a desktop frame. */
   address?: string;
   className?: string;
-  /** Start loaded (hero) rather than when scrolled near. */
+  /** Load as soon as mounted (hero) rather than when scrolled near. */
   eager?: boolean;
   /** Show only the screen, without device chrome (the parent provides it). */
   bare?: boolean;
@@ -38,30 +38,24 @@ export function LiveFrame({ src, kind, title, interactive = false, address, clas
     if (!el) return;
     const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / n.w));
     ro.observe(el);
-    return () => ro.disconnect();
-  }, [n.w]);
-
-  // A prototype is a whole page with its own animation loop, so it runs only
-  // near the viewport. One the visitor is using is never unloaded.
-  useEffect(() => {
-    const el = box.current;
-    if (!el || active) return;
-    const near = new IntersectionObserver(([e]) => e.isIntersecting && setLoad(true), { rootMargin: '500px 0px' });
-    const far = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) return;
-        setLoad(false);
-        setReady(false);
-      },
-      { rootMargin: '1400px 0px' },
-    );
-    near.observe(el);
-    far.observe(el);
+    let io: IntersectionObserver | undefined;
+    if (!eager) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((x) => x.isIntersecting)) {
+            setLoad(true);
+            io?.disconnect();
+          }
+        },
+        { rootMargin: '600px 0px' },
+      );
+      io.observe(el);
+    }
     return () => {
-      near.disconnect();
-      far.disconnect();
+      ro.disconnect();
+      io?.disconnect();
     };
-  }, [active]);
+  }, [eager, n.w]);
 
   const screen = (
     <div

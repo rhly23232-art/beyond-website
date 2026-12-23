@@ -94,7 +94,7 @@ fs.writeFileSync(tmp, ogHtml);
 await page.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
 fs.unlinkSync(tmp);
 await page.evaluate(() => document.fonts.ready);
-await require('sharp')(await page.screenshot()).png({ palette: true, quality: 92, effort: 10 }).toFile(path.join(root, 'public/og.png'));
+await page.screenshot({ path: path.join(root, 'public/og.png') });
 console.log('  ✓ public/og.png');
 
 const render = async (size) => {

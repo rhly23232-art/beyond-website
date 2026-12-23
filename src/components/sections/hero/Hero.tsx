@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useRef } from 'react';
-import { gsap, tickWhileVisible, useGSAP } from '@/lib/gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { MQ_DESKTOP, isFinePointer, isMotionReduced, onIntroReveal } from '@/lib/motion';
 import { hero } from '@/content/home';
 import { hasPublishedWork } from '@/content/projects';
@@ -105,7 +105,7 @@ export function Hero() {
       }));
       gsap.set(rig, { rotationX: 10, rotationY: -22 });
 
-      let stopIdle = () => {};
+      let idle: gsap.core.Tween | null = null;
       const onMove = (e: PointerEvent) => {
         const r = el.getBoundingClientRect();
         if (e.clientY > r.bottom) return;
@@ -127,12 +127,15 @@ export function Hero() {
         window.addEventListener('pointermove', onMove, { passive: true });
       } else {
         // Touch devices: a slow, calm sway instead of pointer tracking.
-        const setX = gsap.quickSetter(rig, 'rotationX', 'deg');
-        const setY = gsap.quickSetter(rig, 'rotationY', 'deg');
-        stopIdle = tickWhileVisible(el, (time) => {
-          const t = (time / 14) * Math.PI * 2;
-          setX(10 + Math.sin(t) * 6);
-          setY(-22 + Math.cos(t) * 10);
+        const sway = { t: 0 };
+        idle = gsap.to(sway, {
+          t: Math.PI * 2,
+          duration: 14,
+          repeat: -1,
+          ease: 'none',
+          onUpdate: () => {
+            gsap.set(rig, { rotationX: 10 + Math.sin(sway.t) * 6, rotationY: -22 + Math.cos(sway.t) * 10 });
+          },
         });
       }
 
@@ -149,7 +152,7 @@ export function Hero() {
 
       return () => {
         offReveal();
-        stopIdle();
+        idle?.kill();
         window.removeEventListener('pointermove', onMove);
       };
     },

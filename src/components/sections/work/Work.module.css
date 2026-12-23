@@ -1,4 +1,6 @@
 .work {
+  --work-bg: var(--c-ink);
+  background: var(--work-bg);
   padding-top: var(--section-pad);
 }
 
@@ -13,46 +15,48 @@
   pointer-events: none;
 }
 
-/* Four sheets part from the centre and four hairlines follow their edges. Only
-   transforms change, so the growing frame costs no layout and no repaint. */
-.frameFx i {
+.frameWin {
+  --bw: 6px;
   position: absolute;
-  will-change: transform;
-}
-
-.frameFx [data-sheet] {
-  width: 100%;
-  height: 100%;
-  background: var(--c-soft-white);
-}
-
-.frameFx [data-sheet='top'] {
-  bottom: 50%;
-  left: 0;
-}
-
-.frameFx [data-sheet='bottom'] {
-  top: 50%;
-  left: 0;
-}
-
-.frameFx [data-sheet='left'] {
-  right: 50%;
-  top: 0;
-}
-
-.frameFx [data-sheet='right'] {
   left: 50%;
-  top: 0;
+  top: 50%;
+  width: 22vmin;
+  height: 22vmin;
+  translate: -50% -50%;
+  box-shadow: 0 0 0 200vmax var(--c-soft-white);
 }
 
-.frameFx [data-line] {
-  top: 50%;
-  left: 50%;
-  width: 100px;
-  height: 100px;
+.frameWin i {
+  position: absolute;
   background: var(--c-lime);
-  transform-origin: 0 0;
+}
+
+.frameWin [data-b='top'] {
+  top: calc(var(--bw) / -2);
+  left: calc(var(--bw) / -2);
+  width: calc(62.5% + var(--bw) / 2);
+  height: var(--bw);
+}
+
+.frameWin [data-b='left'] {
+  top: calc(var(--bw) / -2);
+  left: calc(var(--bw) / -2);
+  width: var(--bw);
+  height: calc(100% + var(--bw));
+}
+
+.frameWin [data-b='bottom'] {
+  left: calc(var(--bw) / -2);
+  bottom: calc(var(--bw) / -2);
+  width: calc(100% + var(--bw));
+  height: var(--bw);
+}
+
+.frameWin [data-b='right'] {
+  right: calc(var(--bw) / -2);
+  bottom: calc(var(--bw) / -2);
+  width: var(--bw);
+  height: calc(48.2% + var(--bw) / 2);
 }
 
 :global(html[data-motion='reduced']) .frameFx {
@@ -188,13 +192,6 @@
   display: grid;
   place-items: center;
   transform-origin: 50% 50%;
-}
-
-@media (min-width: 1024px) {
-  .media,
-  .mediaInner {
-    will-change: transform;
-  }
 }
 
 /* ---- Compositions ------------------------------------------------------- */

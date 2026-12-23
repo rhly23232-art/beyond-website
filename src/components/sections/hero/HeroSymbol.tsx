@@ -3,8 +3,6 @@ import styles from './HeroSymbol.module.css';
 
 const FRAME_DEPTH = 9; // extrusion slices for the metal frame
 const ARROW_DEPTH = 5;
-/** A 12×12 grid on a 96-unit plate. */
-const GRID_PLATE = Array.from({ length: 12 }, (_, i) => `M0 ${i * 8}H96M${i * 8} 0V96`).join('');
 
 /**
  * Abstract 3D BEYOND symbol built from real CSS 3D layers (no WebGL):
@@ -18,18 +16,8 @@ export function HeroSymbol() {
       <div className={styles.entrance} data-hero-rig-entrance>
         <div className={styles.rig} data-hero-rig>
           <div className={styles.flare} />
-          <svg viewBox="0 0 100 100" className={styles.ghost}>
-            <path d="M62 0H0V100H100V38" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <svg viewBox="0 0 96 96" className={styles.gridPlate}>
-            <defs>
-              <radialGradient id="hero-grid" gradientUnits="userSpaceOnUse" cx="48" cy="48" r="48">
-                <stop offset="0.55" stopColor="#F5F6F8" stopOpacity="0.07" />
-                <stop offset="1" stopColor="#F5F6F8" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <path d={GRID_PLATE} stroke="url(#hero-grid)" vectorEffect="non-scaling-stroke" />
-          </svg>
+          <div className={styles.ghost} />
+          <div className={styles.gridPlate} />
           <div className={styles.glass}>
             <span className={styles.glassSheen} />
           </div>
@@ -71,7 +59,7 @@ export function HeroSymbol() {
               <svg
                 key={`a${i}`}
                 viewBox="0 0 72 72"
-                className={styles.slice}
+                className={`${styles.slice} ${front ? styles.arrowFront : ''}`}
                 style={{ '--z': `${46 + i * 2.2}px` } as React.CSSProperties}
               >
                 <g fill="none" strokeWidth={s.stroke} strokeLinejoin="miter">

@@ -577,7 +577,7 @@ footer .row a{text-decoration:none;color:var(--paper)}
   <p class="rv">הצורות מתכנסות לשם, האתר נגלל על המסך, הצצה למשרד, ובסוף הזמנה אחת פשוטה: בואו ניצור משהו יחד.</p>
  </div>
  <div class="wrap"><div class="reel-box" id="reelBox">
-  <video id="promo" src="../classa/video/promo.mp4" poster="img/promo-poster.webp" muted loop playsinline preload="none" aria-label="סרטון תדמית של CLASSA, 45 שניות"></video>
+  <video id="promo" src="../classa/video/promo.mp4" poster="img/promo-poster.jpg" muted loop playsinline preload="none" aria-label="סרטון תדמית של CLASSA, 45 שניות"></video>
   <button class="reel-play" id="reelPlay" type="button" aria-label="צפייה בסרטון התדמית עם סאונד"><span><svg class="sh" viewBox="883 0 430 386"><use href="#sA" x="883" y="0" width="430" height="386"/></svg>צפייה עם סאונד</span></button>
  </div>
  <div class="meta"><span class="en">CLASSA — SHOWREEL</span><span>00:45</span></div></div>
@@ -612,10 +612,10 @@ footer .row a{text-decoration:none;color:var(--paper)}
 </section>
 
 <div class="wrap life" id="life">
- <figure class="a"><img src="img/office.webp" alt="חלל העבודה של CLASSA: שלט לוגו מואר, קירות בשחור וצהוב ועמדות עבודה עם מסכים" loading="lazy"><figcaption>החלל שלנו</figcaption></figure>
- <figure class="b"><img src="img/wall.webp" alt="הלוגו של CLASSA על קיר לבן בכניסה לסטודיו" loading="lazy"><figcaption>הכניסה</figcaption></figure>
- <figure class="c"><img src="img/email.webp" alt="מסך מחשב עם מייל ברוכים הבאים מ־CLASSA וחתימת המייל של הסטודיו" loading="lazy"><figcaption>חתימת מייל</figcaption></figure>
- <figure class="d"><img src="img/kitchen.webp" alt="המטבחון של CLASSA: ארונות שחורים עם פסים צהובים, ספלים ממותגים ומכונת אספרסו" loading="lazy"><figcaption>המטבחון</figcaption></figure>
+ <figure class="a"><img src="img/office.jpg" alt="חלל העבודה של CLASSA: שלט לוגו מואר, קירות בשחור וצהוב ועמדות עבודה עם מסכים" loading="lazy"><figcaption>החלל שלנו</figcaption></figure>
+ <figure class="b"><img src="img/wall.jpg" alt="הלוגו של CLASSA על קיר לבן בכניסה לסטודיו" loading="lazy"><figcaption>הכניסה</figcaption></figure>
+ <figure class="c"><img src="img/email.jpg" alt="מסך מחשב עם מייל ברוכים הבאים מ־CLASSA וחתימת המייל של הסטודיו" loading="lazy"><figcaption>חתימת מייל</figcaption></figure>
+ <figure class="d"><img src="img/kitchen.jpg" alt="המטבחון של CLASSA: ארונות שחורים עם פסים צהובים, ספלים ממותגים ומכונת אספרסו" loading="lazy"><figcaption>המטבחון</figcaption></figure>
 </div>
 
 <!-- QUIZ -->
@@ -784,7 +784,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.dead');if(!b)re
 
 /* ---------- studio gallery ---------- */
 const G=[['laptop','לפטופ','דף הבית'],['desktop','דסקטופ','עמוד העבודות'],['social','רשתות חברתיות','פרופיל וסטורי'],['motion','באנר מונפש','מושן'],['tablet','טאבלט','מקרה בוחן'],['responsive','רספונסיבי','כל המסכים'],['mobile','מובייל','אפליקציה'],['screen','מסך תצוגה','באנר צהוב'],['watch','שעון חכם','הסמל המרובע'],['sign','בשטח','שילוט תלת־ממדי']];
-$('#track').innerHTML=G.map(([f,t,s])=>`<figure class="shot"><div class="im">${f==='motion'?'<video src="../classa/video/banner.mp4" poster="img/motion-poster.webp" muted loop playsinline autoplay preload="none" aria-label="באנר מונפש: צורות הלוגו מתכנסות למילה CLASSA"></video>':`<img src="img/${f}.webp" alt="${t}: ${s} של CLASSA" loading="lazy" decoding="async">`}</div><figcaption><span>${t}</span><em>${s}</em></figcaption></figure>`).join('');
+$('#track').innerHTML=G.map(([f,t,s])=>`<figure class="shot"><div class="im">${f==='motion'?'<video src="../classa/video/banner.mp4" poster="img/motion-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="באנר מונפש: צורות הלוגו מתכנסות למילה CLASSA"></video>':`<img src="img/${f}.jpg" alt="${t}: ${s} של CLASSA" loading="lazy" decoding="async">`}</div><figcaption><span>${t}</span><em>${s}</em></figcaption></figure>`).join('');
 
 const gal=$('#gal'),trk=$('#track');
 const gStep=d=>{const sh=trk.querySelector('.shot');const w=sh?sh.getBoundingClientRect().width+24:600;trk.scrollBy({left:d*w,behavior:RM?'auto':'smooth'})};

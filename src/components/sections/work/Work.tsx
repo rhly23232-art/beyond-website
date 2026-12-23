@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { MQ_DESKTOP, MQ_MOBILE, isMotionReduced } from '@/lib/motion';
 import { getPublishedProjects, workIntro } from '@/content/projects';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -36,45 +36,18 @@ export function Work() {
       if (reduced) return;
 
       /* Light → dark: the open frame expands until the dark takes over */
-      const sheet = (side: string) => gsap.quickSetter(q(`[data-sheet="${side}"]`), side === 'top' || side === 'bottom' ? 'y' : 'x', 'px');
-      const top = sheet('top');
-      const right = sheet('right');
-      const bottom = sheet('bottom');
-      const left = sheet('left');
-      const lines = q('[data-line]') as HTMLElement[];
-      const open = gsap.parseEase('power2.in');
-      const drawFrame = (progress: number) => {
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        const p = open(progress);
-        const size = gsap.utils.interpolate(Math.min(vw, vh) * 0.22, Math.max(vw, vh) * 1.6, p);
-        const bw = gsap.utils.interpolate(6, 1, p);
-        const h = size / 2;
-        top(-h);
-        bottom(h);
-        left(-h);
-        right(h);
-        const o = -h - bw / 2;
-        // x, y, width, height — top and right stay short: the brand frame is open.
-        const boxes = [
-          [o, o, size * 0.625 + bw / 2, bw],
-          [o, o, bw, size + bw],
-          [o, h - bw / 2, size + bw, bw],
-          [h - bw / 2, h + bw / 2 - (size * 0.482 + bw / 2), bw, size * 0.482 + bw / 2],
-        ];
-        lines.forEach((line, i) => {
-          const [x, y, w, t] = boxes[i];
-          line.style.transform = `translate(${x}px, ${y}px) scale(${w / 100}, ${t / 100})`;
-        });
-      };
-      drawFrame(0);
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top bottom',
-        end: 'top top',
-        onUpdate: (self) => drawFrame(self.progress),
-        onRefresh: (self) => drawFrame(self.progress),
-      });
+      const win = q(`.${styles.frameWin}`)[0];
+      gsap.fromTo(
+        win,
+        { width: '22vmin', height: '22vmin', '--bw': '6px' },
+        {
+          width: '160vmax',
+          height: '160vmax',
+          '--bw': '1px',
+          ease: 'power2.in',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'top top', scrub: true },
+        },
+      );
 
       /* Giant outlined band drifts with the scroll */
       gsap.fromTo(
@@ -96,36 +69,10 @@ export function Work() {
         const fill = q(`.${styles.progressFill}`)[0];
         const counter = q('[data-work-counter]')[0];
         const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-        const setFill = gsap.quickSetter(fill, 'scaleX');
-        // Panel centres relative to the track's resting place: measured once per
-        // layout, so scrolling never has to ask the browser for geometry.
-        let centres: number[] = [];
-        let shown = 0;
-        const measure = () => {
-          const shift = Number(gsap.getProperty(track, 'x'));
-          centres = panels.slice(0, items.length).map((p) => {
-            const r = p.getBoundingClientRect();
-            return r.left + r.width / 2 - shift;
-          });
-        };
 
         const move = gsap.to(track, {
           x: () => distance(),
           ease: 'none',
-          // Follows the track itself, which trails the scroll while it eases in.
-          onUpdate(this: gsap.core.Tween) {
-            setFill(this.progress());
-            // The project whose centre is closest to the viewport centre.
-            const mid = window.innerWidth / 2 - Number(gsap.getProperty(track, 'x'));
-            let best = 0;
-            centres.forEach((c, i) => {
-              if (Math.abs(c - mid) < Math.abs(centres[best] - mid)) best = i;
-            });
-            if (counter && best !== shown) {
-              shown = best;
-              counter.textContent = String(best + 1).padStart(2, '0');
-            }
-          },
           scrollTrigger: {
             trigger: pin,
             start: 'top top',
@@ -134,7 +81,22 @@ export function Work() {
             scrub: 0.9,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            onRefresh: measure,
+            onUpdate: (self) => {
+              gsap.set(fill, { scaleX: self.progress });
+              // The project whose centre is closest to the viewport centre.
+              const mid = window.innerWidth / 2;
+              let best = 0;
+              let bestDist = Infinity;
+              panels.slice(0, items.length).forEach((p, i) => {
+                const r = p.getBoundingClientRect();
+                const d = Math.abs(r.left + r.width / 2 - mid);
+                if (d < bestDist) {
+                  bestDist = d;
+                  best = i;
+                }
+              });
+              if (counter) counter.textContent = String(best + 1).padStart(2, '0');
+            },
           },
         });
 
@@ -144,30 +106,23 @@ export function Work() {
           const name = panel.querySelector('[data-name]');
           const accent = (panel as HTMLElement).dataset.accent ?? 'cobalt';
           // RTL travel: panels enter from the left edge and move right.
-          const at = { trigger: panel, containerAnimation: move } as const;
-          const st = { ...at, scrub: true } as const;
+          const st = { trigger: panel, containerAnimation: move, scrub: true } as const;
 
           if (i > 0) {
-            // The window opens while the picture settles behind it. The window is
-            // scaled and the picture counter-scaled, so the browser only moves
-            // finished layers (an animated clip-path would repaint every frame).
-            const frame = media as HTMLElement;
-            const picture = inner as HTMLElement;
-            const reveal = (p: number) => {
-              const sx = 0.6 + 0.4 * p;
-              const sy = 0.68 + 0.32 * p;
-              const zoom = 1.3 - 0.3 * p;
-              frame.style.transform = `scale(${sx}, ${sy})`;
-              picture.style.transform = `scale(${1 / sx}, ${1 / sy}) translateX(${10 * (1 - p)}%) scale(${zoom})`;
-            };
-            reveal(0);
-            ScrollTrigger.create({
-              ...at,
-              start: 'right left',
-              end: 'center center',
-              onUpdate: (self) => reveal(self.progress),
-              onRefresh: (self) => reveal(self.progress),
-            });
+            gsap.fromTo(
+              media,
+              { clipPath: 'inset(16% 20% 16% 20% round 28px)' },
+              {
+                clipPath: 'inset(0% 0% 0% 0% round 20px)',
+                ease: 'none',
+                scrollTrigger: { ...st, start: 'right left', end: 'center center' },
+              },
+            );
+            gsap.fromTo(
+              inner,
+              { scale: 1.3, xPercent: 10 },
+              { scale: 1, xPercent: 0, ease: 'none', scrollTrigger: { ...st, start: 'right left', end: 'center center' } },
+            );
             gsap.fromTo(
               name,
               { xPercent: 30, opacity: 0 },
@@ -175,14 +130,11 @@ export function Work() {
             );
           }
           gsap.to(el, {
-            backgroundColor: ACCENT_BG[accent] ?? ACCENT_BG.cobalt,
+            '--work-bg': ACCENT_BG[accent] ?? ACCENT_BG.cobalt,
             ease: 'none',
             scrollTrigger: { ...st, start: 'right 35%', end: 'right 75%' },
           });
         });
-
-        // The mobile layout animates the same elements differently.
-        return () => gsap.set(q('[data-media], [data-media-inner]'), { clearProps: 'transform' });
       });
 
       mm.add(MQ_MOBILE, () => {
@@ -216,12 +168,12 @@ export function Work() {
   return (
     <section id="work" ref={root} className={`section ${styles.work}`} data-theme="dark" aria-labelledby="work-title">
       <div className={styles.frameFx} aria-hidden="true">
-        {['top', 'right', 'bottom', 'left'].map((side) => (
-          <i key={side} data-sheet={side} />
-        ))}
-        {['top', 'left', 'bottom', 'right'].map((side) => (
-          <i key={side} data-line={side} />
-        ))}
+        <div className={styles.frameWin}>
+          <i data-b="top" />
+          <i data-b="left" />
+          <i data-b="bottom" />
+          <i data-b="right" />
+        </div>
       </div>
 
       <div className={styles.head}>

@@ -22,7 +22,7 @@ h2{font-size:clamp(38px,5.6vw,84px)}a{color:inherit}
 .in{max-width:1280px;margin-inline:auto;padding-inline:clamp(18px,5vw,64px)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:fixed;top:8px;right:8px;z-index:99;background:var(--leaf);padding:10px 18px;transform:translateY(-80px)}.skip:focus{transform:none}
-#water{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;background:var(--plum) url(img/lanes.webp) 50% 50%/cover}
+#water{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;background:var(--plum) url(img/lanes.jpg) 50% 50%/cover}
 #prints{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #boat{position:fixed;left:0;top:0;width:84px;height:64px;margin:-40px 0 0 -42px;z-index:30;pointer-events:none;opacity:0;transition:opacity .4s}
 .btn{display:inline-flex;align-items:center;min-height:54px;padding:8px 30px;background:var(--leaf);color:var(--plum);font:800 20px "Rubik",sans-serif;text-decoration:none;border:0;cursor:pointer;border-radius:30px 26px 34px 24px/26px 32px 24px 30px;transition:border-radius .5s,transform .3s}
@@ -220,7 +220,7 @@ if(gl){
  ['R','oA','sA','oB','sB','org','fr','tm','rd'].forEach(n=>u[n]=gl.getUniformLocation(P,n));
  gl.uniform1f(u.rd,RM?0:1);gt=tex();cv.style.background='none';
  const zero=document.createElement('canvas');zero.width=zero.height=2;
- for(const s of SC){s.p=tex();s.m=tex(zero);s.t=tex(zero);const i=new Image;i.onload=()=>{s.p=tex(i);s.iw=i.naturalWidth;s.ih=i.naturalHeight;s.ok=1};i.src=`img/${s.f}.webp`;if(s.w){const k=new Image;k.onload=()=>{s.m=tex(k)};k.src=`img/${s.f}-m.png`}}
+ for(const s of SC){s.p=tex();s.m=tex(zero);s.t=tex(zero);const i=new Image;i.onload=()=>{s.p=tex(i);s.iw=i.naturalWidth;s.ih=i.naturalHeight;s.ok=1};i.src=`img/${s.f}.jpg`;if(s.w){const k=new Image;k.onload=()=>{s.m=tex(k)};k.src=`img/${s.f}-m.png`}}
 }
 const fit=s=>{const iw=s.iw||1600,ih=s.ih||1066,w=cv.width,h=cv.height,k=Math.max(w/iw,h/ih),sw=iw*k,sh=ih*k,fx=w/h<.9&&s.fm?s.fm:s.fx;return[cl(w/2-fx*sw,w-sw,0),cl(h/2-s.fy*sh,h-sh,0),sw,sh]};
 function size(){W=innerWidth;H=innerHeight;const ph=cv.clientHeight||H;R=Math.min(devicePixelRatio||1,1.5);cv.width=W*R;cv.height=ph*R;GW=W<821?110:210;GH=Math.round(GW*ph/W);h0=new Float32Array(GW*GH);h1=new Float32Array(GW*GH);gb=new Uint8Array(GW*GH*4);
@@ -266,10 +266,10 @@ function hop(){const R0=J.getBoundingClientRect();if(R0.bottom<-100||R0.top>H+10
  l.v+=.75;l.y+=l.v;if(l.y>0){l.y=0;l.v=l.v>3?-l.v*.38:0}l.e.style.transform=l.y?`translateY(${l.y}px) rotate(${(l.k||0)*Math.min(1,-l.y/60)}deg)`:''}}
 
 /* ================= seasons ================= */
-const SE=[['בריכה גדולה','#0d7fae','#ffffff','שישה מסלולים, 25 מטר','מים בטמפרטורה של 28 מעלות כל השנה. שני מסלולים שמורים לשחייה איטית, ושניים לאימון.',['עומק','מ־1.20 ועד 2.10 מטר'],['מסלולים','6, עם חבלי הפרדה'],'<img src="img/lanes.webp" alt="מבט מלמעלה על בריכה עם מסלולים וחבלי הפרדה באדום ולבן">'],
-['בריכת ילדים','#ffcf3d','#0b2e55','פסיפס, גלגלים וכדור','רדודה, מחוממת ומוקפת גדר נמוכה. הציוד הצף כבר במים, אין צורך להביא.',['עומק','45 סנטימטר'],['טמפרטורה','32 מעלות'],'<img src="img/small.webp" alt="בריכת ילדים עם פסיפס צבעוני, גלגלי ים וכדור">'],
-['חדר כושר','#e8473a','#ffffff','משקולות, הליכונים ושקט','חדר אחד גדול, באותן שעות ובאותה הפרדה של הבריכה. בלי מסכים ובלי מוזיקה רועשת.',['ציוד','30 עמדות'],['ליווי','מדריך או מדריכה, לפי השעות'],'<img src="img/gym.webp" alt="שתי משקולות יד וקטלבל על רקע צהוב">'],
-['מלתחות','#bdeff0','#0b2e55','תא סגור לכל אחד','תאי הלבשה עם דלת, מקלחות עם מחיצות ולוקרים גדולים. המעבר לבריכה מקורה.',['לוקרים','160, עם מנעול אישי'],['נגישות','מקלחת ומעלון מים נגישים'],'<img src="img/flip.webp" alt="זוג כפכפים צהובים עם רצועה אדומה">']];
+const SE=[['בריכה גדולה','#0d7fae','#ffffff','שישה מסלולים, 25 מטר','מים בטמפרטורה של 28 מעלות כל השנה. שני מסלולים שמורים לשחייה איטית, ושניים לאימון.',['עומק','מ־1.20 ועד 2.10 מטר'],['מסלולים','6, עם חבלי הפרדה'],'<img src="img/lanes.jpg" alt="מבט מלמעלה על בריכה עם מסלולים וחבלי הפרדה באדום ולבן">'],
+['בריכת ילדים','#ffcf3d','#0b2e55','פסיפס, גלגלים וכדור','רדודה, מחוממת ומוקפת גדר נמוכה. הציוד הצף כבר במים, אין צורך להביא.',['עומק','45 סנטימטר'],['טמפרטורה','32 מעלות'],'<img src="img/small.jpg" alt="בריכת ילדים עם פסיפס צבעוני, גלגלי ים וכדור">'],
+['חדר כושר','#e8473a','#ffffff','משקולות, הליכונים ושקט','חדר אחד גדול, באותן שעות ובאותה הפרדה של הבריכה. בלי מסכים ובלי מוזיקה רועשת.',['ציוד','30 עמדות'],['ליווי','מדריך או מדריכה, לפי השעות'],'<img src="img/gym.jpg" alt="שתי משקולות יד וקטלבל על רקע צהוב">'],
+['מלתחות','#bdeff0','#0b2e55','תא סגור לכל אחד','תאי הלבשה עם דלת, מקלחות עם מחיצות ולוקרים גדולים. המעבר לבריכה מקורה.',['לוקרים','160, עם מנעול אישי'],['נגישות','מקלחת ומעלון מים נגישים'],'<img src="img/flip.jpg" alt="זוג כפכפים צהובים עם רצועה אדומה">']];
 const tabs=document.querySelector('.tabs'),sec=$('seasons');let sn=0;
 tabs.innerHTML=SE.map((s,i)=>`<button role="tab" id="t${i}" aria-controls="panel" aria-selected="${!i}" tabindex="${i?-1:0}">${s[0]}</button>`).join('');
 function setS(i,f){sn=i;const s=SE[i];sec.style.setProperty('--bg',s[1]);sec.style.setProperty('--fg',s[2]);[...tabs.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(f)tabs.children[i].focus();$('stext').innerHTML=`<h3>${s[3]}</h3><p>${s[4]}</p><dl><dt>${s[5][0]}</dt><dd dir="rtl">${s[5][1]}</dd><dt>${s[6][0]}</dt><dd>${s[6][1]}</dd></dl>`;$('spic').innerHTML=s[7];if(!RM)$('spic').firstChild.animate([{transform:'scale(1.25) rotate(-3deg)',opacity:.2},{transform:'none',opacity:1}],{duration:800,easing:'cubic-bezier(.2,.8,.2,1)'})}

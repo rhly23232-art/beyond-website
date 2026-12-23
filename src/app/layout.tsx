@@ -135,6 +135,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </SmoothScroll>
         {/* Vercel Web Analytics exists only on Vercel deployments */}
         {process.env.VERCEL === '1' && process.env.NEXT_PUBLIC_STATIC_PREVIEW !== '1' && <Analytics />}
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );

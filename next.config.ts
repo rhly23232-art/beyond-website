@@ -21,19 +21,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    const cache = (value: string) => [{ key: 'Cache-Control', value }];
-    const forever = cache('public, max-age=31536000, immutable');
-    // Not versioned by name, so a replaced file shows up within a day.
-    const day = cache('public, max-age=86400, stale-while-revalidate=604800');
-    return [
-      { source: '/(.*)', headers: securityHeaders },
-      { source: '/prototypes/:path*.(webp|png|mp4)', headers: day },
-      { source: '/prototypes/:path*/:file(gsap.min.js|ScrollTrigger.min.js|lenis.min.js)', headers: day },
-      { source: '/catalog/img/:path*', headers: day },
-      { source: '/prototypes/:path*.woff2', headers: forever },
-      // Requested with ?v=<content hash> — see scripts/build-previews.mjs.
-      { source: '/work/previews/:path*', headers: forever },
-    ];
+    return [{ source: '/(.*)', headers: securityHeaders }];
   },
 };
 
