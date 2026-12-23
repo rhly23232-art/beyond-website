@@ -74,7 +74,7 @@ export type Project = {
 export const workIntro = {
   kicker: 'תיק עבודות',
   title: 'תיק עבודות',
-  lead: 'שישה־עשר פרויקטים ושישה־עשר עולמות: עשרה אתרי תדמית, שלוש חנויות, שני אתרי שירות וקורסים וזהות מותגית אחת. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
+  lead: 'חמישה־עשר פרויקטים וחמישה־עשר עולמות: תשעה אתרי תדמית, שלוש חנויות, שני אתרי שירות וקורסים וזהות מותגית אחת. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
   dragHint: 'גללו כדי לנוע בין הפרויקטים',
   next: {
     kicker: 'הפרויקט הבא',
@@ -166,29 +166,6 @@ export const projects: Project[] = [
     media: {
       cover: { embed: '/prototypes/ofir/index.html?embed=1', title: 'אופיר: המסך הראשון' },
       desktop: { embed: '/prototypes/ofir/index.html?embed=1&at=sum', title: 'אופיר: מחשבון המחיר' },
-    },
-  },
-  {
-    slug: 'gachelet',
-    status: 'published',
-    concept: true,
-    name: 'גחלת',
-    sector: 'אתר תדמית · קייטרינג בשרי',
-    summary:
-      'אתר שמדליקים בלחיצה ארוכה. הגחלים מתלהטות, הצילום נשרף ונפתח לרשת בוערת, ובגלילה עובר יום עבודה שלם: מהקצב בארבע וחצי בבוקר ועד השולחן הערוך בערב.',
-    url: '/prototypes/gachelet/index.html',
-    disciplines: ['Brand Experience', 'Motion', 'UX', 'Creative Dev'],
-    challenge:
-      'מי שמזמין קייטרינג רואה תפריטים כמעט זהים. את מה שבאמת מבדיל, שעות של אש, עישון וסבלנות, הוא פוגש רק באירוע.',
-    solution:
-      'הצתה בלחיצה, חמש תחנות ביום אחד ששורפות זו את זו, סטייק שנפרס בגלילה, תפריט קצר עם צילום שנגרר אחרי העכבר, ומחשבון שבו גוררים גחלים ומקבלים ק״ג בשר, צוות והערכת מחיר.',
-    thinking:
-      'האש היא גם הסיפור וגם המנגנון: היא פותחת את האתר, מעבירה בין התמונות ומודדת כמויות. כתב כבד וקצר, כמו צעקה מהמטבח.',
-    layout: 'wide',
-    accent: 'tangerine',
-    media: {
-      desktop: { embed: '/prototypes/gachelet/index.html?embed=1', title: 'גחלת: האתר' },
-      mobile: { embed: '/prototypes/gachelet/index.html?embed=1', title: 'גחלת במובייל' },
     },
   },
   {
