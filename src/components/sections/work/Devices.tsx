@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { ProjectAccent, ProjectMedia } from '@/content/projects';
 import { isEmbed } from '@/content/projects';
 import { LiveFrame } from '@/components/case/LiveFrame';
+import previews from '@/content/previews.json';
 import styles from './Devices.module.css';
 
 /* ------------------------------------------------------------------ */
@@ -40,9 +41,35 @@ export function AbstractScreen({ kind, accent }: { kind: 'desktop' | 'mobile' | 
   );
 }
 
+type Preview = { id: string; v: string; widths: number[] };
+
+/** The pre-rendered still of an embedded prototype (scripts/build-previews.mjs). */
+const previewOf = (embed: string, kind: 'desktop' | 'mobile') =>
+  (previews as Record<string, Preview | undefined>)[`${kind}:${embed}`];
+
 function Screen({ image, kind, accent, sizes }: { image?: ProjectMedia; kind: 'desktop' | 'mobile' | 'cover'; accent: ProjectAccent; sizes: string }) {
   if (isEmbed(image)) {
-    return <LiveFrame bare src={image.embed} kind={kind === 'mobile' ? 'mobile' : 'desktop'} title={image.title} className={styles.live} />;
+    const frame = kind === 'mobile' ? 'mobile' : 'desktop';
+    const preview = previewOf(image.embed, frame);
+    if (preview) {
+      const url = (w: number) => `/work/previews/${preview.id}-${w}.webp?v=${preview.v}`;
+      return (
+        // eslint-disable-next-line @next/next/no-img-element -- already sized, compressed and versioned at build time
+        <img
+          src={url(preview.widths[1])}
+          srcSet={preview.widths.map((w) => `${url(w)} ${w}w`).join(', ')}
+          sizes={sizes}
+          width={frame === 'mobile' ? 390 : 1440}
+          height={frame === 'mobile' ? 844 : 900}
+          alt={image.title}
+          loading="lazy"
+          decoding="async"
+          className={styles.still}
+        />
+      );
+    }
+    // A new prototype without a preview yet: run it live.
+    return <LiveFrame bare src={image.embed} kind={frame} title={image.title} className={styles.live} />;
   }
   if (image) {
     return <Image src={image.src} alt={image.alt} fill sizes={sizes} className={styles.img} />;

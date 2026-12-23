@@ -250,7 +250,22 @@
   width: 54%;
 }
 
-/* ---- Live prototypes (no screenshots) ---------------------------------- */
+/* ---- Still previews of the prototypes ----------------------------------- */
+.still {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+.phoneScreen .still {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ---- Live prototypes (fallback until a preview is built) ---------------- */
 .live {
   position: absolute;
   inset: 0;

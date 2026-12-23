@@ -151,10 +151,10 @@ footer{margin-top:80px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 30px;j
   <h2>מה יהיה לכן בידיים</h2>
   <p class="lead">גללו, והסריגה תיפרם עד לתמונה. עברו עליה, והיא תיסרג שוב מתחת ליד.</p>
   <div class="grid">
-    <figure class="g1"><canvas data-knit="img/balls.jpg" data-ar="1.63" data-cell="13" role="img" aria-label="פקעות צמר באדום, שמנת, חרדל, בורדו וטורקיז"></canvas><figcaption>צמר: איך קוראים תווית, ומה ההבדל בין כותנה למרינו</figcaption></figure>
-    <figure class="g2"><canvas data-knit="img/spools.jpg" data-ar=".8" data-cell="10" role="img" aria-label="שלושה סלילי חוט תפירה ומחט"></canvas><figcaption>חוט, מחט ומתח נכון</figcaption></figure>
-    <figure class="g3"><canvas data-knit="img/buttons.jpg" data-ar="1.7" data-cell="12" role="img" aria-label="כפתורים בגדלים ובצבעים שונים על רקע אפרסק"></canvas><figcaption>גימור: כפתורים, לולאות ורוכסנים</figcaption></figure>
-    <figure class="g4"><canvas data-knit="img/pins.jpg" data-ar="1.15" data-cell="11" role="img" aria-label="כרית סיכות אדומה עם סיכות צבעוניות"></canvas><figcaption>גזרות, סיכות ומדידה</figcaption></figure>
+    <figure class="g1"><canvas data-knit="img/balls.webp" data-ar="1.63" data-cell="13" role="img" aria-label="פקעות צמר באדום, שמנת, חרדל, בורדו וטורקיז"></canvas><figcaption>צמר: איך קוראים תווית, ומה ההבדל בין כותנה למרינו</figcaption></figure>
+    <figure class="g2"><canvas data-knit="img/spools.webp" data-ar=".8" data-cell="10" role="img" aria-label="שלושה סלילי חוט תפירה ומחט"></canvas><figcaption>חוט, מחט ומתח נכון</figcaption></figure>
+    <figure class="g3"><canvas data-knit="img/buttons.webp" data-ar="1.7" data-cell="12" role="img" aria-label="כפתורים בגדלים ובצבעים שונים על רקע אפרסק"></canvas><figcaption>גימור: כפתורים, לולאות ורוכסנים</figcaption></figure>
+    <figure class="g4"><canvas data-knit="img/pins.webp" data-ar="1.15" data-cell="11" role="img" aria-label="כרית סיכות אדומה עם סיכות צבעוניות"></canvas><figcaption>גזרות, סיכות ומדידה</figcaption></figure>
   </div>
 </div></section>
 
@@ -171,7 +171,7 @@ footer{margin-top:80px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 30px;j
 </div></section>
 
 <section class="care"><div class="in">
-  <canvas data-knit="img/cones.jpg" data-ar=".78" data-cell="12" role="img" aria-label="שלושה קונוסים של חוט בבורדו, אדום וחרדל"></canvas>
+  <canvas data-knit="img/cones.webp" data-ar=".78" data-cell="12" role="img" aria-label="שלושה קונוסים של חוט בבורדו, אדום וחרדל"></canvas>
   <div><h2>הכול מחכה על השולחן</h2>
   <dl><div><dt>ערכה אישית</dt><dd>זוג מסרגות עץ, ארבע פקעות, מספריים וסרט מדידה. הערכה שלך גם אחרי הקורס.</dd></div>
   <div><dt>מכונה לכל משתתפת</dt><dd>שמונה עמדות תפירה. אין תור, ואפשר להישאר חצי שעה אחרי השיעור לסיים שורה.</dd></div>
@@ -289,7 +289,7 @@ const hc=$('hero'),mob=()=>innerWidth<821;
 const hero=new Knit(hc,{cell:mob()?5.5:10.5,inn:RM||EMBED?1:0,
  fit:(W,H)=>{if(W/H<.9){const w=W*2.15,h=w/1.5;return[W/2-w*.49,H*.30,w,h]}const w=Math.max(W,H*1.45),h=w/1.5;return[(W-w)/2,H-h*.87,w,h]},
  onsize(){if(!gl)return;const c=document.createElement('canvas');c.width=this.W;c.height=this.H;const x=c.getContext('2d'),m=this.W/this.H<.9;let fs=this.W*(m?.36:.25);x.font=`${fs}px "Varela Round"`;const want=this.W*(m?.9:.66);fs*=want/x.measureText('קירשנבוים').width;fs=Math.min(fs,this.H*(m?.16:.215));x.font=`${fs}px "Varela Round"`;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillStyle=x.strokeStyle='#fff';x.lineWidth=fs*.05;x.lineJoin='round';const y=this.H*(m?.175:.178);['חיה','קירשנבוים'].forEach((w,i)=>{const q=y+i*fs*(m?1.02:.86);x.fillText(w,this.W/2,q);x.strokeText(w,this.W/2,q)});if(this.tt)gl.deleteTexture(this.tt);this.tt=tex(c);this.cell=m?5.5:10.5}});
-load(hero,'img/hero.jpg');document.fonts.load('40px "Varela Round"','חיה').then(()=>hero.size());
+load(hero,'img/hero.webp');document.fonts.load('40px "Varela Round"','חיה').then(()=>hero.size());
 
 /* ---------- gallery tiles ---------- */
 const tiles=[...document.querySelectorAll('[data-knit]')].map(c=>{c.style.aspectRatio=c.dataset.ar;const k=new Knit(c,{cell:+c.dataset.cell,inv:1});load(k,c.dataset.knit);return k});

@@ -21,6 +21,7 @@ npm run dev                  # http://localhost:3000
 | `npm run build` / `npm start` | בנייה והרצה בפרודקשן |
 | `npm run typecheck` / `npm run lint` | בדיקות טיפוסים ו-ESLint |
 | `npm run brand` | מחולל מחדש את קובצי הלוגו (SVG) מהגאומטריה |
+| `node scripts/build-previews.mjs` | מחולל מחדש את תצוגות הפרויקטים בעמוד הבית (דורש Playwright ואתר רץ) |
 | `node scripts/build-images.mjs` | מחולל מחדש OG, אייקונים ו-favicon (דורש Playwright) |
 
 ---
@@ -61,7 +62,7 @@ db/schema.sql          סכמת טבלת הפניות
 - **אבות הטיפוס** נמצאים ב-`public/prototypes/<slug>/index.html`. כל אחד מהם הוא קובץ HTML עצמאי. הגופנים מקומיים, ב-`public/prototypes/fonts/`.
 - **ארבעת האתרים המצולמים** (`miftach`, `shluvim`, `fine-gold`, `dolce`) חולקים את `public/prototypes/lib/`: ספריות GSAP ו-Lenis, גופנים, ו-`kit.js` (גלילה, סמן, פופ־אפ, טפסים). התמונות שלהם ב-`<slug>/img/` בפורמט WebP, והן מ-Pexels, מלבד תכשיטי FINE GOLD (פרט לטבעת במסך הראשון), שנוצרו בתלת־ממד במיוחד לאתר. הטפסים והתשלום בהם להדגמה בלבד ולא שולחים דבר.
 - **עמודי ה-Case Study** נמצאים בכתובת `/work/<slug>`, והתוכן שלהם ב-`src/content/cases.ts`: מחקר, פרסונות, מסע משתמש, ארכיטקטורת מידע, זרימות, סקיצות, מערכת עיצוב, מסכים, פיתוח, ולידציה וסיכום.
-- **בלי צילומי מסך:** כל התצוגות של הפרויקטים, גם בעמוד הבית, הן אבות הטיפוס עצמם, חיים ומוקטנים (`src/components/case/LiveFrame.tsx`). כך התצוגה חדה בכל גודל. שימו לב: ארבעת האתרים המצולמים, KAV ואילה ויינשטיין כוללים צילומים, ובגלישה מסוננת ייתכן שהם ימתינו לאישור.
+- **תצוגות בעמוד הבית:** תמונות WebP קלות של אבות הטיפוס, ב-`public/work/previews/`. הן מחליפות את האתרים החיים שרצו קודם בתוך העמוד והאטו את הגלילה. אחרי שינוי באב טיפוס או הוספת פרויקט מריצים את האתר (`npm run build && npm start`) ואז `node scripts/build-previews.mjs` (או עם שם: `node scripts/build-previews.mjs kav`). פרויקט בלי תצוגה מוכנה מוצג חי. בעמודי ה-Case Study אבות הטיפוס חיים (`src/components/case/LiveFrame.tsx`), ונטענים רק כשהם קרובים למסך.
 - פרמטרים לתצוגה מוקטנת: `?embed=1` (כולם), `&at=<id>` לגלילה לאזור (KAV, דיו, FINE GOLD ועוד).
 
 ### הוספת פרויקטים אמיתיים
@@ -115,6 +116,15 @@ db/schema.sql          סכמת טבלת הפניות
 2. בפרויקט ב-Vercel: **Storage → Create Database → Neon (Postgres)** ומחברים לפרויקט — `DATABASE_URL` נוסף אוטומטית.
 3. ב-**Settings → Environment Variables** מוסיפים: `NEXT_PUBLIC_SITE_URL`, `ADMIN_PASSWORD`, `IP_HASH_SALT`, ואם רוצים גם התראות במייל — משתני Resend.
 4. **Redeploy** — והאתר באוויר. דומיין משלכם מחברים תחת **Settings → Domains**.
+
+---
+
+## ביצועים
+
+- **תמונות:** WebP, עד 1920 פיקסלים לרוחב. בקטלוג יש לכל תמונה גם גרסה קטנה לכרטיס (`-s.webp`).
+- **תנועה:** בזמן גלילה משנים רק `transform` ו-`opacity`. בלי `filter`, `backdrop-filter`, `mask` או `clip-path` על אלמנטים שזזים.
+- **לולאות אנימציה** רצות רק כשהאלמנט על המסך (`tickWhileVisible` ב-`src/lib/gsap.ts`).
+- **מטמון:** תמונות באבות הטיפוס ובקטלוג נשמרות בדפדפן יום אחד (`next.config.ts`). אם מחליפים תמונה באותו שם, מבקר חוזר עשוי לראות את הישנה עד יום.
 
 ---
 

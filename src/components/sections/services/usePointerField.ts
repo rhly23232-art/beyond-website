@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, type RefObject } from 'react';
-import { gsap } from '@/lib/gsap';
+import { tickWhileVisible } from '@/lib/gsap';
 import { isMotionReduced } from '@/lib/motion';
 
 type Options = {
@@ -19,7 +19,7 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
  * Tracks the pointer inside an element as normalised coordinates, smooths it,
  * and exposes it as CSS variables (--px / --py). When the pointer is not
  * inside, an optional idle path keeps the graphic alive (unless motion is
- * reduced). Runs only while `active`.
+ * reduced). Runs only while `active` and on screen.
  */
 export function usePointerField(ref: RefObject<HTMLElement | null>, { active, idle, onUpdate, ease = 0.12 }: Options) {
   useEffect(() => {
@@ -59,9 +59,9 @@ export function usePointerField(ref: RefObject<HTMLElement | null>, { active, id
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerdown', move);
     el.addEventListener('pointerleave', leave);
-    gsap.ticker.add(tick);
+    const stop = tickWhileVisible(el, tick);
     return () => {
-      gsap.ticker.remove(tick);
+      stop();
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerdown', move);
       el.removeEventListener('pointerleave', leave);

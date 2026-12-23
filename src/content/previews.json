@@ -1,0 +1,197 @@
+{
+  "desktop:/prototypes/ayala/index.html?embed=1": {
+    "id": "ayala-desktop",
+    "v": "852e19bf",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/chalon/index.html?embed=1": {
+    "id": "chalon-desktop",
+    "v": "c7b931cd",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/chaya/index.html?embed=1": {
+    "id": "chaya-desktop",
+    "v": "3f52d2fd",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/classa-site/index.html?embed=1": {
+    "id": "classa-site-desktop",
+    "v": "bbc0be78",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/country/index.html?embed=1": {
+    "id": "country-desktop",
+    "v": "a15477e9",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/dolce/index.html?embed=1": {
+    "id": "dolce-desktop",
+    "v": "163e3f35",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/fine-gold/index.html?embed=1": {
+    "id": "fine-gold-desktop",
+    "v": "fc660dd3",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/fine-gold/index.html?embed=1&at=sum": {
+    "id": "fine-gold-sum-desktop",
+    "v": "5667614d",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/kav/index.html?embed=1": {
+    "id": "kav-desktop",
+    "v": "69c8de1d",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/miftach/index.html?embed=1": {
+    "id": "miftach-desktop",
+    "v": "1c6e5d47",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "desktop:/prototypes/shluvim/index.html?embed=1": {
+    "id": "shluvim-desktop",
+    "v": "0c64aafe",
+    "widths": [
+      800,
+      1440,
+      2160
+    ]
+  },
+  "mobile:/prototypes/ayala/index.html?embed=1": {
+    "id": "ayala-mobile",
+    "v": "15802c1d",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/chalon/index.html?embed=1": {
+    "id": "chalon-mobile",
+    "v": "d1bef4a5",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/chaya/index.html?embed=1": {
+    "id": "chaya-mobile",
+    "v": "5f5e0221",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/classa-site/index.html?embed=1": {
+    "id": "classa-site-mobile",
+    "v": "954a9763",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/country/index.html?embed=1": {
+    "id": "country-mobile",
+    "v": "bbbfdd7a",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/dolce/index.html?embed=1": {
+    "id": "dolce-mobile",
+    "v": "0fac388b",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/dyo/index.html?embed=1": {
+    "id": "dyo-mobile",
+    "v": "47c3b7b8",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/dyo/index.html?embed=1&at=check": {
+    "id": "dyo-check-mobile",
+    "v": "7e53dc7a",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/dyo/index.html?embed=1&at=config": {
+    "id": "dyo-config-mobile",
+    "v": "a103b2eb",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/kav/index.html?embed=1": {
+    "id": "kav-mobile",
+    "v": "1475f75f",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/miftach/index.html?embed=1": {
+    "id": "miftach-mobile",
+    "v": "0542fde0",
+    "widths": [
+      390,
+      780
+    ]
+  },
+  "mobile:/prototypes/shluvim/index.html?embed=1": {
+    "id": "shluvim-mobile",
+    "v": "7c95cff6",
+    "widths": [
+      390,
+      780
+    ]
+  }
+}

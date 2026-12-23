@@ -24,7 +24,7 @@ h2{font-size:clamp(42px,6.4vw,118px)}
 
 /* pointer: a small plate that turns as it travels */
 .dish{width:0;height:0}
-.dish i{position:absolute;width:44px;height:44px;margin:-22px;background:url(img/p-dust.webp) 50%/contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),opacity .3s}
+.dish i{position:absolute;width:44px;height:44px;margin:-22px;background:url(img/p-dust.webp) 50%/contain;border-radius:50%;box-shadow:0 6px 8px rgba(0,0,0,.4);transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),opacity .3s}
 .dish span{position:absolute;width:104px;margin:-52px;height:104px;display:grid;place-content:center;text-align:center;font-weight:600;font-size:16px;line-height:1.15;color:var(--ink);opacity:0;transition:opacity .25s;padding:16px}
 .dish[data-on=talk] i{width:112px;height:112px;margin:-56px}
 .dish[data-on=talk] span{opacity:1}
@@ -52,7 +52,7 @@ h2{font-size:clamp(42px,6.4vw,118px)}
 .deck{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#1d110a url(img/table.webp) 50%/cover;color:#fff;isolation:isolate;touch-action:pan-y}
 .deck::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(14,7,3,.72),rgba(14,7,3,.1) 60%)}
 .deck canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.plate{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);filter:drop-shadow(0 26px 22px rgba(0,0,0,.42)) drop-shadow(0 5px 5px rgba(0,0,0,.35));will-change:transform}
+.plate{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;box-shadow:0 26px 22px rgba(0,0,0,.42),0 5px 5px rgba(0,0,0,.35);will-change:transform}
 .plate img{width:100%;height:100%;border-radius:50%;will-change:transform;user-select:none;-webkit-user-drag:none}
 .pa{--x:28%;--y:59%;--s:76vh}.pb{--x:52%;--y:27%;--s:31vh}.pc{--x:3%;--y:31%;--s:36vh}.pd{--x:52.5%;--y:86%;--s:27vh}.pe{--x:4%;--y:95%;--s:40vh}
 .deck::after{content:"";position:absolute;inset:0;z-index:1;background:url(img/linen.webp) 50%/cover;opacity:0}
@@ -78,7 +78,7 @@ h2{font-size:clamp(42px,6.4vw,118px)}
 .nest{position:relative;height:560svh;background:var(--linen)}
 .nest .pin{position:sticky;top:0;height:100svh;overflow:hidden;background:url(img/linen.webp) 50%/cover}
 .nest .pile{position:absolute;left:33%;top:50%;width:0;height:0}
-.nest .pile>img{position:absolute;max-width:none;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;filter:drop-shadow(0 18px 16px rgba(24,38,48,.34)) drop-shadow(0 3px 3px rgba(24,38,48,.25))}
+.nest .pile>img{position:absolute;max-width:none;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;box-shadow:0 18px 16px rgba(24,38,48,.34),0 3px 3px rgba(24,38,48,.25);will-change:transform}
 .nest .txt{position:absolute;right:var(--gut);top:50%;width:min(38vw,700px);transform:translateY(-50%)}
 .nest h2{font-size:clamp(44px,5.8vw,108px);margin-bottom:clamp(22px,4vh,48px)}
 .nest li{font-size:clamp(20px,2vw,34px);line-height:1.3;padding:.32em 0;opacity:.24;transition:opacity .5s,transform .7s var(--ease)}
@@ -91,7 +91,7 @@ h2{font-size:clamp(42px,6.4vw,118px)}
 .roll .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .roll h2{position:absolute;right:0;bottom:21vh;white-space:nowrap;font-size:min(38vh,34vw);line-height:.9;will-change:transform;padding-inline:8vw}
 .roll h2 i{display:inline-block;font-style:normal;will-change:transform;transform-origin:50% 100%}
-.roll img{position:absolute;left:0;bottom:15.5vh;width:min(46vh,62vw);height:min(46vh,62vw);max-width:none;border-radius:50%;will-change:transform;filter:drop-shadow(0 22px 20px rgba(50,4,8,.5))}
+.roll img{position:absolute;left:0;bottom:15.5vh;width:min(46vh,62vw);height:min(46vh,62vw);max-width:none;border-radius:50%;will-change:transform;box-shadow:0 22px 20px rgba(50,4,8,.5)}
 .roll p{position:absolute;right:var(--gut);bottom:5.4vh;max-width:34em;font-size:clamp(17px,1.35vw,22px)}
 
 /* shop */
@@ -138,7 +138,7 @@ h2{font-size:clamp(42px,6.4vw,118px)}
 .lay .what{color:rgba(255,255,255,.78);margin-bottom:22px;max-width:30em}
 .top-view{grid-column:6/13;position:relative;aspect-ratio:1.42;background:url(img/linen.webp) 50%/cover;box-shadow:0 40px 90px rgba(0,0,0,.6)}
 .top-view .runner{position:absolute;inset:31% 0;background:url(img/table.webp) 50%/cover;opacity:0}
-.top-view img{position:absolute;left:0;top:0;border-radius:50%;filter:drop-shadow(0 9px 8px rgba(24,38,48,.4));will-change:transform}
+.top-view img{position:absolute;left:0;top:0;border-radius:50%;box-shadow:0 9px 8px rgba(24,38,48,.4);will-change:transform}
 @media(max-width:900px){.lay .ctl,.top-view{grid-column:1/-1}.top-view{grid-row:2;aspect-ratio:1.15}.kit{flex-wrap:wrap}}
 
 /* broken */
@@ -390,7 +390,7 @@ gsap.ticker.add(() => {
     const t = clamp((N.p + 0.1 - i * 0.125) / 0.24), e = 1 - (1 - t) ** 3, k = 1 - e;
     lis[i].classList.toggle('in', t > 0.6);
     im.style.transform = `translate(${cx + from[i][0] * innerWidth * k * 0.8}px,${cy + from[i][1] * innerHeight * k * 0.8}px) scale(${1 + zz * 22}) rotate(${k * 520 * (i % 2 ? 1 : -1) + N.p * 60 * (i % 2 ? -1 : 1) + ptr.nx * (6 - i)}deg)`;
-    im.style.filter = z > 0.15 ? 'none' : '';
+    im.style.boxShadow = z > 0.15 ? 'none' : '';
   });
   ntxt.style.opacity = 1 - clamp(z * 4);
   flood.style.opacity = clamp((z - 0.72) / 0.2);

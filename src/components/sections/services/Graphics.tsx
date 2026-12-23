@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { gsap } from '@/lib/gsap';
+import { gsap, tickWhileVisible } from '@/lib/gsap';
 import { isMotionReduced } from '@/lib/motion';
 import type { ServiceGraphic } from '@/content/services';
 import { usePointerField } from './usePointerField';
@@ -435,8 +435,7 @@ function NetworkGraphic({ active }: GraphicProps) {
         pulses[i].setAttribute('y', String(y - 3));
       });
     };
-    gsap.ticker.add(tick);
-    return () => gsap.ticker.remove(tick);
+    return tickWhileVisible(svg, tick);
   }, [active, links]);
 
   return (

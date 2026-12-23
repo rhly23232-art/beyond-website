@@ -21,31 +21,33 @@
   position: absolute;
 }
 
-/* Focused cobalt light behind the object */
+/* Every layer here sits in a 3D scene that moves with the pointer and the scroll,
+   so none of them uses filter, mask or clip-path: those are redone every frame. */
+
+/* Focused light behind the object */
 .flare {
   inset: -30%;
   background: radial-gradient(closest-side, rgb(245 246 248 / 0.088), rgb(245 246 248 / 0.018) 55%, transparent 75%);
   transform: translateZ(-260px);
-  filter: blur(10px);
 }
 
 /* Faint echo of the frame far behind — gives the space depth */
 .ghost {
   inset: 2%;
+  width: 96%;
+  height: 96%;
+  overflow: visible;
   transform: translateZ(-190px);
-  border: 1px solid rgb(245 246 248 / 0.12);
-  clip-path: polygon(0 0, 62% 0, 62% 6%, 94% 38%, 100% 38%, 100% 100%, 0 100%);
+  fill: none;
+  stroke: rgb(245 246 248 / 0.12);
 }
 
 .gridPlate {
   inset: 10%;
+  width: 80%;
+  height: 80%;
   transform: translateZ(-120px);
-  border-radius: var(--r-xl);
-  background-image:
-    linear-gradient(rgb(245 246 248 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(245 246 248 / 0.07) 1px, transparent 1px);
-  background-size: 8.333% 8.333%;
-  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  fill: none;
 }
 
 /* Matte glass: frosted, slightly lit from the top-left */
@@ -78,10 +80,6 @@
   transform: translateZ(var(--z));
 }
 
-.arrowFront {
-  filter: drop-shadow(0 0 18px rgb(245 246 248 / 0.077));
-}
-
 .lime {
   left: var(--x);
   top: var(--y);
@@ -92,13 +90,22 @@
   box-shadow:
     0 0 18px rgb(199 243 74 / 0.4),
     0 0 50px rgb(199 243 74 / 0.15);
+}
+
+/* The breathing glow is a second shadow that only fades, so it never repaints. */
+.lime::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    0 0 26px rgb(199 243 74 / 0.3),
+    0 0 80px rgb(199 243 74 / 0.12);
+  opacity: 0;
   animation: lime-breathe 5s ease-in-out infinite;
 }
 
 @keyframes lime-breathe {
   50% {
-    box-shadow:
-      0 0 26px rgb(199 243 74 / 0.55),
-      0 0 80px rgb(199 243 74 / 0.22);
+    opacity: 1;
   }
 }
