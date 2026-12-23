@@ -369,8 +369,12 @@ date.addEventListener('change', () => { if (date.value && new Date(`${date.value
 Kit.form($('#form'), (d) => { const x = $('#done'), day = new Date(`${d.d}T12:00`).toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' }); $('#form').hidden = true; x.hidden = false; x.innerHTML = '<h3></h3><p></p>'; $('h3', x).textContent = `תודה, ${d.n}.`; $('p', x).textContent = `${day}. זהו פרויקט קונספט, ולכן ההזמנה לא נשלחה. באתר פעיל תתקבל כאן הודעת אישור.`; x.focus(); });
 
 /* ——— Header tone, headings, pointer, offer ——— */
-const hdr = $('#hdr'); $$('[data-tone]').forEach((s) => ScrollTrigger.create({ trigger: s, start: 'top 45px', end: 'bottom 45px', onToggle: (t) => { if (t.isActive) { hdr.classList.toggle('light', s.dataset.tone !== 'dark'); hdr.classList.toggle('bar', s.dataset.tone === 'bar'); } } }));
-ScrollTrigger.create({ trigger: '#pour', start: 'top top', end: 'bottom bottom', onUpdate: (s) => { if (s.isActive || s.progress === 1) hdr.classList.toggle('light', s.progress < 0.24); } });
+const hdr = $('#hdr'), tones = $$('[data-tone]');
+gsap.ticker.add(() => {
+  const at = tones.find((x) => { const r = x.getBoundingClientRect(); return r.top <= 45 && r.bottom > 45; }); let tone = at ? at.dataset.tone : 'dark';
+  if (at === pourS) { const r = at.getBoundingClientRect(); tone = -r.top / (r.height - innerHeight) < 0.24 ? 'light' : 'dark'; }
+  hdr.classList.toggle('light', tone !== 'dark'); hdr.classList.toggle('bar', tone === 'bar');
+});
 ['#top', '#pour', '#case', '#layers', '#ten', '#pack'].forEach((x) => ScrollTrigger.create({ trigger: x, start: 'top 60%', end: 'bottom 60%', id: 'q', onToggle: () => document.body.classList.toggle('quiet', ScrollTrigger.getAll().some((t) => t.vars.id === 'q' && t.isActive)) }));
 if (scrollY < 10) document.body.classList.add('quiet');
 if (!Kit.reduced) $$('.ten h2,.pack h2,footer h2').forEach((h) => gsap.from(Kit.words(h), { yPercent: -112, duration: 1.1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%' } }));
