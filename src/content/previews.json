@@ -46,7 +46,7 @@
   },
   "desktop:/prototypes/dolce/index.html?embed=1": {
     "id": "dolce-desktop",
-    "v": "163e3f35",
+    "v": "f89e6171",
     "widths": [
       800,
       1440,
@@ -140,7 +140,7 @@
   },
   "mobile:/prototypes/dolce/index.html?embed=1": {
     "id": "dolce-mobile",
-    "v": "0fac388b",
+    "v": "afc25d5f",
     "widths": [
       390,
       780
