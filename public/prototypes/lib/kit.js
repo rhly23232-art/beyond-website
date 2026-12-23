@@ -32,6 +32,9 @@
   };
   K.go = (el, offset = 0) => {
     if (!el) return;
+    /* inside an open dialog the page is locked: go once it has closed */
+    const dlg = document.querySelector('dialog[open]');
+    if (dlg) { dlg.addEventListener('close', () => setTimeout(() => K.go(el, offset)), { once: true }); return; }
     if (K.lenis) K.lenis.scrollTo(el, { offset, duration: 1.4 });
     else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + offset, behavior: K.reduced ? 'auto' : 'smooth' });
   };

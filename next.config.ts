@@ -13,9 +13,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
-  // The gold-jewellery concept was renamed; keep previously shared links working.
+  // Two concepts were renamed; keep previously shared links working.
   async redirects() {
-    return [{ source: '/prototypes/ofir/:path*', destination: '/prototypes/fine-gold/:path*', permanent: true }];
+    return [
+      { source: '/prototypes/ofir/:path*', destination: '/prototypes/fine-gold/:path*', permanent: true },
+      { source: '/prototypes/zigug/:path*', destination: '/prototypes/dolce/:path*', permanent: true },
+    ];
   },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
