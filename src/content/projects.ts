@@ -74,7 +74,6 @@ export type Project = {
 export const workIntro = {
   kicker: 'תיק עבודות',
   title: 'תיק עבודות',
-  lead: 'אחד־עשר פרויקטים ואחד־עשר עולמות: חמישה אתרי תדמית, שלוש חנויות, שני אתרי שירות וקורסים וזהות מותגית אחת. המסכים כאן הם אבות הטיפוס עצמם — חיים.',
   dragHint: 'גללו כדי לנוע בין הפרויקטים',
   next: {
     kicker: 'הפרויקט הבא',
@@ -100,98 +99,6 @@ export const workIntro = {
 
 export const projects: Project[] = [
   {
-    slug: 'miftach',
-    status: 'published',
-    concept: true,
-    name: 'מפתח',
-    sector: 'אתר תדמית · סטודיו לאדריכלות',
-    summary:
-      'קיר שלם נפתח כמו תריס, ומאחוריו בית מואר. הגלילה היא הליכה אחת רצופה בתוך צילומים אמיתיים: נכנסים דרך חלון לסלון, דרך דלת לקשת אבן, ומשם אל החזית הלבנה.',
-    url: '/prototypes/miftach/index.html',
-    disciplines: ['Brand Experience', 'Creative Dev', 'UX', 'UI'],
-    challenge:
-      'תמונות של בתים יפים יש לכל אדריכל. מה שקשה להעביר במסך הוא המעבר: איך מרגיש לעבור מחדר לחדר, ומי חשב על זה.',
-    solution:
-      'קיר פתיחה משנים־עשר להבי צילום, מסע דרך הפתחים של הבית, שרטוט שהופך לבטון מתחת לעכבר, פרויקטים שמתהפכים כמו תריסים, מניפת חומרים ומדרגות שמסתובבות עם שלבי העבודה.',
-    thinking:
-      'מפתח הוא גם פתח וגם צרור. לכן כל מעבר באתר הוא כניסה דרך משהו, והסמן הוא כוונת שרטוט שמודדת את המסך במטרים.',
-    layout: 'wide',
-    accent: 'brass',
-    media: {
-      desktop: { embed: '/prototypes/miftach/index.html?embed=1', title: 'מפתח: האתר' },
-      mobile: { embed: '/prototypes/miftach/index.html?embed=1', title: 'מפתח במובייל' },
-    },
-  },
-  {
-    slug: 'shluvim',
-    status: 'published',
-    concept: true,
-    name: 'שלובים',
-    sector: 'חנות אינטרנט · כלי בית',
-    summary:
-      'חנות כלי בית שמתחילה בקסם של שולחן: מושכים את המפה, והצלחות נשארות. אחר כך הן מסתחררות מתחת לעכבר, נכנסות זו בזו בגלילה, ומסתדרות סביב שולחן לפי מספר הסועדים.',
-    url: '/prototypes/shluvim/index.html',
-    disciplines: ['E-commerce', 'UX', 'UI', 'Creative Dev'],
-    challenge:
-      'חנויות כלי בית נראות כמו מחסן: מאות ריבועים לבנים ומסננים. הלקוחה לא קונה צלחת, היא מדמיינת שולחן, ואת זה הקטלוג לא מראה.',
-    solution:
-      'מפת פשתן שמתקמטת ונשלפת בזמן אמת, ערימה שנבנית מחמש צלחות, חנות עם סינון בשרי, חלבי ופרווה, מחשבון שעורך שולחן לשניים ועד ארבעה־עשר סועדים, וסל שנראה כמו שולחן ערוך.',
-    thinking:
-      'כל כלי באתר הוא צילום אמיתי שנגזר מהרקע שלו, ולכן אפשר לסובב אותו, לגלגל ולהניח. המשחק מלמד בדיוק מה שהחנות מוכרת: כלים שמחזיקים מעמד.',
-    layout: 'wide',
-    accent: 'mist',
-    media: {
-      desktop: { embed: '/prototypes/shluvim/index.html?embed=1', title: 'שלובים: האתר' },
-      mobile: { embed: '/prototypes/shluvim/index.html?embed=1', title: 'שלובים במובייל' },
-    },
-  },
-  {
-    slug: 'ofir',
-    status: 'published',
-    concept: true,
-    name: 'אופיר',
-    sector: 'חנות ואתר תדמית · תכשיטי זהב',
-    summary:
-      'חדר חשוך, וטבעת שרואים רק היכן שהעכבר מאיר. הגלילה צוללת דרך הטבעת אל יציקה של 1,064 מעלות, הזהב הנוזלי מציף את המסך, ומשם לתכשיטים תלויים על חוט ולמחשבון מחיר גלוי.',
-    url: '/prototypes/ofir/index.html',
-    disciplines: ['Luxury', 'E-commerce', 'Creative Dev', 'UI'],
-    challenge:
-      'תכשיט זהב הוא קנייה של אמון. רוב האתרים מראים תמונה ומחיר, בלי להסביר על מה משלמים ומה ההבדל בין 14 ל־21 קראט.',
-    solution:
-      'כניסה באור של העכבר, צלילה דרך הטבעת, משטח זהב שאפשר לערבב, זכוכית מגדלת של צורף, חישוב שמפריד בין זהב לעבודה, מיחזור של תכשיט ישן והדמיית חריטה על הטבעת.',
-    thinking:
-      'הזהב מצולם ולא צבוע: גם הכותרות והכפתורים גזורים מצילום של מתכת. האור נשאר אצל המבקר לאורך כל האתר, כי זהב נראה רק כשמישהו מאיר עליו.',
-    layout: 'split',
-    accent: 'brass',
-    media: {
-      cover: { embed: '/prototypes/ofir/index.html?embed=1', title: 'אופיר: המסך הראשון' },
-      desktop: { embed: '/prototypes/ofir/index.html?embed=1&at=sum', title: 'אופיר: מחשבון המחיר' },
-    },
-  },
-  {
-    slug: 'zigug',
-    status: 'published',
-    concept: true,
-    name: 'זיגוג',
-    sector: 'חנות ואתר תדמית · קונדיטוריה לעוגות ויטרינה',
-    summary:
-      'חלון ראווה מלא אדים, והשם כתוב בו באצבע. מנגבים עם העכבר ומגלים עוגה. בהמשך זיגוג פטל נשפך על המסך, מגש עוגות מסתובב בגלילה, ופרוסה נפתחת לשכבות.',
-    url: '/prototypes/zigug/index.html',
-    disciplines: ['Brand Experience', 'E-commerce', 'UI', 'Creative Dev'],
-    challenge:
-      'עוגת ויטרינה נקנית בעיניים, דרך זכוכית. באתר רגיל היא הופכת לתמונה קטנה ליד מחיר, והרגע שבו נצמדים לחלון הולך לאיבוד.',
-    solution:
-      'זגוגית מאודה שאפשר לנגב, זיגוג שנוזל בגלילה, ויטרינה תלת־ממדית של עשר עוגות עם השתקפות, פרוסה שמתפרקת לשכבות, וקופסה של ארבע, שש או תשע שממלאים, סוגרים ומזמינים.',
-    thinking:
-      'זיגוג הוא גם הזכוכית וגם הציפוי המבריק, ולכן כל אפקט באתר שייך לאחד מהם. צבעי הפטל והפיסטוק נדגמו מהעוגות עצמן.',
-    layout: 'wide',
-    accent: 'indigo',
-    media: {
-      desktop: { embed: '/prototypes/zigug/index.html?embed=1', title: 'זיגוג: האתר' },
-      mobile: { embed: '/prototypes/zigug/index.html?embed=1', title: 'זיגוג במובייל' },
-    },
-  },
-  {
     slug: 'classa',
     status: 'published',
     concept: true,
@@ -213,29 +120,6 @@ export const projects: Project[] = [
     media: {
       desktop: { embed: '/prototypes/classa-site/index.html?embed=1', title: 'CLASSA: אתר הסטודיו' },
       mobile: { embed: '/prototypes/classa-site/index.html?embed=1', title: 'CLASSA: אתר הסטודיו במובייל' },
-    },
-  },
-  {
-    slug: 'kav',
-    status: 'published',
-    concept: true,
-    name: 'KAV',
-    sector: 'אתר תדמית · בית שעונים ירושלמי',
-    summary:
-      'אתר תדמית לבית שעונים ירושלמי: גלריה של שעוני יוקרה אמיתיים מ־Rolex, Omega ו־Breitling. בהירו לוח השעון נפתח למסך מלא בגלילה, הגלריה נגללת לרוחב, וכרטיסי המותגים נערמים זה על זה עד לקביעת ביקור בבוטיק.',
-    href: '/work/kav',
-    disciplines: ['Brand Experience', 'UX', 'UI', 'Creative Dev'],
-    challenge:
-      'בית שעונים עצמאי לא ינצח את Rolex ו־Omega בקטלוג. הוא צריך אתר שמרגיש כמו הבוטיק עצמו, ובמוצר במחיר כזה המכירה קורית בפגישה, ולכן האתר צריך להביא את המבקר לביקור.',
-    solution:
-      'חוויית גלילה אחת: לוח שעון שנפתח למסך מלא, גלריה אופקית נעוצה של 13 שעונים, תקריב שמתרחב, כרטיסי מותגים נערמים, קו זמן של הסדנה וטופס קביעת ביקור.',
-    thinking:
-      'צילום אמיתי וגלילה צמודה עובדים יחד: כל גלילה מקרבת את השעון, עד שהוא ממלא את המסך. רקע כהה, Google Sans ושקט טיפוגרפי משדרים יוקרה.',
-    layout: 'wide',
-    accent: 'brass',
-    media: {
-      desktop: { embed: '/prototypes/kav/index.html?embed=1', title: 'KAV: אתר התדמית' },
-      mobile: { embed: '/prototypes/kav/index.html?embed=1', title: 'KAV במובייל' },
     },
   },
   {
@@ -262,6 +146,29 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'country',
+    status: 'published',
+    concept: true,
+    name: 'הקאנטרי ברמות',
+    sector: 'אתר שירות · בריכה שכונתית וחדר כושר',
+    summary:
+      'אתר לבריכה שכונתית ולחדר כושר, שכולו פני מים. סירת נייר שטה אחרי העכבר, לוח השעות הוא מסלולי שחייה עם הפרדה בין גברים לנשים, ולחיצה על שעה פותחת הזמנה.',
+    url: '/prototypes/country/index.html',
+    disciplines: ['Service Design', 'UX', 'UI', 'Creative Dev'],
+    challenge:
+      'השאלה הראשונה של כל מי שנכנס היא מתי השעות שלי, והתשובה מוסתרת בדרך כלל בטבלה צפופה או בקובץ. צריך לענות עליה בשנייה, גם בנייד.',
+    solution:
+      'שורת מצב שאומרת מי נמצא עכשיו בבריכה, לוח שבועי שבו כל יום הוא מסלול, סינון לפי קבוצה, הזמנה שמציגה רק שעות מתאימות, וכרטיס כניסה. מסביב: מתקנים, מסלול הגעה ורשימת ציוד.',
+    thinking:
+      'המים הם הסיבה לבוא, ולכן הם זזים באמת ומגיבים לכל תנועה. שני צבעים קבועים, כחול לגברים וצהוב לנשים, עוברים מהלוח לטופס, כך שאי אפשר להתבלבל בשעה.',
+    layout: 'wide',
+    accent: 'brass',
+    media: {
+      desktop: { embed: '/prototypes/country/index.html?embed=1', title: 'הקאנטרי ברמות: האתר' },
+      mobile: { embed: '/prototypes/country/index.html?embed=1', title: 'הקאנטרי ברמות במובייל' },
+    },
+  },
+  {
     slug: 'chaya',
     status: 'published',
     concept: true,
@@ -285,26 +192,118 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'country',
+    slug: 'miftach',
     status: 'published',
     concept: true,
-    name: 'הקאנטרי ברמות',
-    sector: 'אתר שירות · בריכה שכונתית וחדר כושר',
+    name: 'מפתח',
+    sector: 'אתר תדמית · סטודיו לאדריכלות',
     summary:
-      'אתר לבריכה שכונתית ולחדר כושר, שכולו פני מים. סירת נייר שטה אחרי העכבר, לוח השעות הוא מסלולי שחייה עם הפרדה בין גברים לנשים, ולחיצה על שעה פותחת הזמנה.',
-    url: '/prototypes/country/index.html',
-    disciplines: ['Service Design', 'UX', 'UI', 'Creative Dev'],
+      'קיר שלם נפתח כמו תריס, ומאחוריו בית מואר. הגלילה היא הליכה אחת רצופה בתוך צילומים אמיתיים: נכנסים דרך חלון לסלון, דרך דלת לקשת אבן, ומשם אל החזית הלבנה.',
+    url: '/prototypes/miftach/index.html',
+    disciplines: ['Brand Experience', 'Creative Dev', 'UX', 'UI'],
     challenge:
-      'השאלה הראשונה של כל מי שנכנס היא מתי השעות שלי, והתשובה מוסתרת בדרך כלל בטבלה צפופה או בקובץ. צריך לענות עליה בשנייה, גם בנייד.',
+      'תמונות של בתים יפים יש לכל אדריכל. מה שקשה להעביר במסך הוא המעבר: איך מרגיש לעבור מחדר לחדר, ומי חשב על זה.',
     solution:
-      'שורת מצב שאומרת מי נמצא עכשיו בבריכה, לוח שבועי שבו כל יום הוא מסלול, סינון לפי קבוצה, הזמנה שמציגה רק שעות מתאימות, וכרטיס כניסה. מסביב: מתקנים, מסלול הגעה ורשימת ציוד.',
+      'קיר פתיחה משנים־עשר להבי צילום, מסע דרך הפתחים של הבית, שרטוט שהופך לבטון מתחת לעכבר, פרויקטים שמתהפכים כמו תריסים, מניפת חומרים ומדרגות שמסתובבות עם שלבי העבודה.',
     thinking:
-      'המים הם הסיבה לבוא, ולכן הם זזים באמת ומגיבים לכל תנועה. שני צבעים קבועים, כחול לגברים וצהוב לנשים, עוברים מהלוח לטופס, כך שאי אפשר להתבלבל בשעה.',
+      'מפתח הוא גם פתח וגם צרור. לכן כל מעבר באתר הוא כניסה דרך משהו, והסמן הוא כוונת שרטוט שמודדת את המסך במטרים.',
     layout: 'wide',
     accent: 'brass',
     media: {
-      desktop: { embed: '/prototypes/country/index.html?embed=1', title: 'הקאנטרי ברמות: האתר' },
-      mobile: { embed: '/prototypes/country/index.html?embed=1', title: 'הקאנטרי ברמות במובייל' },
+      desktop: { embed: '/prototypes/miftach/index.html?embed=1', title: 'מפתח: האתר' },
+      mobile: { embed: '/prototypes/miftach/index.html?embed=1', title: 'מפתח במובייל' },
+    },
+  },
+  {
+    slug: 'fine-gold',
+    status: 'published',
+    concept: true,
+    name: 'FINE GOLD',
+    sector: 'חנות ואתר תדמית · תכשיטי זהב',
+    summary:
+      'חדר חשוך, וטבעת שרואים רק היכן שהעכבר מאיר. הגלילה צוללת דרך הטבעת אל יציקה של 1,064 מעלות, הזהב הנוזלי מציף את המסך, ומשם לתכשיטים תלויים על חוט ולמחשבון מחיר גלוי.',
+    url: '/prototypes/fine-gold/index.html',
+    disciplines: ['Luxury', 'E-commerce', 'Creative Dev', 'UI'],
+    challenge:
+      'תכשיט זהב הוא קנייה של אמון. רוב האתרים מראים תמונה ומחיר, בלי להסביר על מה משלמים ומה ההבדל בין 14 ל־21 קראט.',
+    solution:
+      'כניסה באור של העכבר, צלילה דרך הטבעת, משטח זהב שאפשר לערבב, זכוכית מגדלת של צורף, חישוב שמפריד בין זהב לעבודה, מיחזור של תכשיט ישן והדמיית חריטה על הטבעת.',
+    thinking:
+      'הזהב מצולם ולא צבוע: גם הכותרות והכפתורים גזורים מצילום של מתכת. האור נשאר אצל המבקר לאורך כל האתר, כי זהב נראה רק כשמישהו מאיר עליו.',
+    layout: 'split',
+    accent: 'brass',
+    media: {
+      cover: { embed: '/prototypes/fine-gold/index.html?embed=1', title: 'FINE GOLD: המסך הראשון' },
+      desktop: { embed: '/prototypes/fine-gold/index.html?embed=1&at=sum', title: 'FINE GOLD: מחשבון המחיר' },
+    },
+  },
+  {
+    slug: 'shluvim',
+    status: 'published',
+    concept: true,
+    name: 'שלובים',
+    sector: 'חנות אינטרנט · כלי בית',
+    summary:
+      'חנות כלי בית שמתחילה בקסם של שולחן: מושכים את המפה, והצלחות נשארות. אחר כך הן מסתחררות מתחת לעכבר, נכנסות זו בזו בגלילה, ומסתדרות סביב שולחן לפי מספר הסועדים.',
+    url: '/prototypes/shluvim/index.html',
+    disciplines: ['E-commerce', 'UX', 'UI', 'Creative Dev'],
+    challenge:
+      'חנויות כלי בית נראות כמו מחסן: מאות ריבועים לבנים ומסננים. הלקוחה לא קונה צלחת, היא מדמיינת שולחן, ואת זה הקטלוג לא מראה.',
+    solution:
+      'מפת פשתן שמתקמטת ונשלפת בזמן אמת, ערימה שנבנית מחמש צלחות, חנות עם סינון בשרי, חלבי ופרווה, מחשבון שעורך שולחן לשניים ועד ארבעה־עשר סועדים, וסל שנראה כמו שולחן ערוך.',
+    thinking:
+      'כל כלי באתר הוא צילום אמיתי שנגזר מהרקע שלו, ולכן אפשר לסובב אותו, לגלגל ולהניח. המשחק מלמד בדיוק מה שהחנות מוכרת: כלים שמחזיקים מעמד.',
+    layout: 'wide',
+    accent: 'mist',
+    media: {
+      desktop: { embed: '/prototypes/shluvim/index.html?embed=1', title: 'שלובים: האתר' },
+      mobile: { embed: '/prototypes/shluvim/index.html?embed=1', title: 'שלובים במובייל' },
+    },
+  },
+  {
+    slug: 'zigug',
+    status: 'published',
+    concept: true,
+    name: 'זיגוג',
+    sector: 'חנות ואתר תדמית · קונדיטוריה לעוגות ויטרינה',
+    summary:
+      'חלון ראווה מלא אדים, והשם כתוב בו באצבע. מנגבים עם העכבר ומגלים עוגה. בהמשך זיגוג פטל נשפך על המסך, מגש עוגות מסתובב בגלילה, ופרוסה נפתחת לשכבות.',
+    url: '/prototypes/zigug/index.html',
+    disciplines: ['Brand Experience', 'E-commerce', 'UI', 'Creative Dev'],
+    challenge:
+      'עוגת ויטרינה נקנית בעיניים, דרך זכוכית. באתר רגיל היא הופכת לתמונה קטנה ליד מחיר, והרגע שבו נצמדים לחלון הולך לאיבוד.',
+    solution:
+      'זגוגית מאודה שאפשר לנגב, זיגוג שנוזל בגלילה, ויטרינה תלת־ממדית של עשר עוגות עם השתקפות, פרוסה שמתפרקת לשכבות, וקופסה של ארבע, שש או תשע שממלאים, סוגרים ומזמינים.',
+    thinking:
+      'זיגוג הוא גם הזכוכית וגם הציפוי המבריק, ולכן כל אפקט באתר שייך לאחד מהם. צבעי הפטל והפיסטוק נדגמו מהעוגות עצמן.',
+    layout: 'wide',
+    accent: 'indigo',
+    media: {
+      desktop: { embed: '/prototypes/zigug/index.html?embed=1', title: 'זיגוג: האתר' },
+      mobile: { embed: '/prototypes/zigug/index.html?embed=1', title: 'זיגוג במובייל' },
+    },
+  },
+  {
+    slug: 'kav',
+    status: 'published',
+    concept: true,
+    name: 'KAV',
+    sector: 'אתר תדמית · בית שעונים ירושלמי',
+    summary:
+      'אתר תדמית לבית שעונים ירושלמי: גלריה של שעוני יוקרה אמיתיים מ־Rolex, Omega ו־Breitling. בהירו לוח השעון נפתח למסך מלא בגלילה, הגלריה נגללת לרוחב, וכרטיסי המותגים נערמים זה על זה עד לקביעת ביקור בבוטיק.',
+    href: '/work/kav',
+    disciplines: ['Brand Experience', 'UX', 'UI', 'Creative Dev'],
+    challenge:
+      'בית שעונים עצמאי לא ינצח את Rolex ו־Omega בקטלוג. הוא צריך אתר שמרגיש כמו הבוטיק עצמו, ובמוצר במחיר כזה המכירה קורית בפגישה, ולכן האתר צריך להביא את המבקר לביקור.',
+    solution:
+      'חוויית גלילה אחת: לוח שעון שנפתח למסך מלא, גלריה אופקית נעוצה של 13 שעונים, תקריב שמתרחב, כרטיסי מותגים נערמים, קו זמן של הסדנה וטופס קביעת ביקור.',
+    thinking:
+      'צילום אמיתי וגלילה צמודה עובדים יחד: כל גלילה מקרבת את השעון, עד שהוא ממלא את המסך. רקע כהה, Google Sans ושקט טיפוגרפי משדרים יוקרה.',
+    layout: 'wide',
+    accent: 'brass',
+    media: {
+      desktop: { embed: '/prototypes/kav/index.html?embed=1', title: 'KAV: אתר התדמית' },
+      mobile: { embed: '/prototypes/kav/index.html?embed=1', title: 'KAV במובייל' },
     },
   },
   {

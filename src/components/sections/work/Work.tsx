@@ -186,7 +186,6 @@ export function Work() {
            
             kicker={workIntro.kicker}
             titleLines={[workIntro.title]}
-            lead={workIntro.lead}
             reveal="skew"
             size="xl"
             mark
