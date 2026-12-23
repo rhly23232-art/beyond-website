@@ -65,7 +65,6 @@ export function ProjectPanel({ project }: { project: Project }) {
 
       <div className={styles.info}>
         <p className={styles.meta}>
-          {project.concept && <span className={styles.conceptTag}>{L.concept}</span>}
           <span>{project.sector}</span>
           {project.year && <span className="en">· {project.year}</span>}
         </p>

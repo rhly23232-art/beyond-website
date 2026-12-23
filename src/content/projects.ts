@@ -2,7 +2,7 @@
  * Selected Work — project data model.
  *
  * The published projects are self-initiated CONCEPT projects (marked
- * `concept: true` and labelled on the site). No clients, results or
+ * `concept: true`; the portfolio panels show no label). No clients, results or
  * testimonials are invented: `result` is left empty on purpose.
  *
  * IMPORTANT: no projects, clients, results or testimonials are invented here.
@@ -93,7 +93,6 @@ export const workIntro = {
     template: 'תבנית לפרויקט',
     visit: 'לאתר החי',
     view: 'לצפייה בפרויקט המלא',
-    concept: 'פרויקט קונספט',
   },
 };
 
