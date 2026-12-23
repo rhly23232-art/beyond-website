@@ -5,35 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DOLCE · קונדיטוריה מעוצבת (פרויקט קונספט)</title>
 <meta name="description" content="DOLCE, קונדיטוריה מעוצבת. עוגות בעבודת יד, מהסקיצה ועד ההגשה. אתר קונספט מאת BEYOND.">
-<meta name="theme-color" content="#160e0c">
+<meta name="theme-color" content="#0f0d0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23faf3ee'/%3E%3Cpath d='M8 12h48v20c0 5-7 5-7 0v-3c0-5-7-5-7 0v18c0 6-8 6-8 0V32c0-5-7-5-7 0v6c0 5-7 5-7 0v-8c0-5-6-5-6 0v3c0 5-6 5-6 0z' fill='%23b5144f'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/cake.webp">
+<link rel="preload" as="image" href="img/hero.webp">
 <link rel="stylesheet" href="../lib/fonts.css">
 <link rel="stylesheet" href="../lib/base.css">
 <style>
-:root{--night:#160e0c;--plum:#2a1a16;--rasp:#a3102f;--cream:#f4f0ea;--pist:#f3cfc9;--ink:#1f1512;--soft:rgba(31,21,18,.78);--gut:clamp(20px,4.6vw,88px);--ease:cubic-bezier(.16,1,.3,1)}
+:root{--night:#0f0d0c;--plum:#1c1917;--onyx:#141110;--cream:#f5f0e6;--gold:#cfa75a;--ink:#17130f;--soft:rgba(23,19,15,.78);--gut:clamp(20px,4.6vw,88px);--ease:cubic-bezier(.16,1,.3,1)}
 body{background:var(--cream);color:var(--ink);font:400 clamp(17px,1.25vw,21px)/1.55 Heebo,Arial,sans-serif}
-::selection{background:var(--rasp);color:#fff}
-:focus-visible{outline:3px solid var(--rasp);outline-offset:4px}
-.night :focus-visible,.window :focus-visible{outline-color:var(--pist)}
+::selection{background:var(--onyx);color:var(--cream)}
+:focus-visible{outline:3px solid var(--onyx);outline-offset:4px}
+.night :focus-visible,.window :focus-visible{outline-color:var(--gold)}
 h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:1}
 h2{font-size:clamp(46px,7vw,132px)}
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:40px;background:var(--rasp);color:#fff;font-weight:700;isolation:isolate}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:40px;background:var(--onyx) url(img/marble.webp) 30% 62%/900px auto;color:var(--cream);font-weight:700;isolation:isolate;box-shadow:inset 0 0 0 1px rgba(207,167,90,.55)}
+.window .btn,.top:not(.light) .btn{background:var(--cream);color:var(--ink)}.raw .top .btn{background:var(--onyx);color:var(--cream)}
 /* glaze runs down the button */
-.btn::before{content:"";position:absolute;z-index:-1;left:-4%;right:-4%;top:-192%;height:190%;background:var(--pist);clip-path:polygon(0 0,100% 0,100% 72%,95% 79%,89% 72%,82% 84%,76% 100%,69% 82%,60% 74%,52% 90%,45% 78%,36% 74%,29% 94%,22% 79%,13% 73%,7% 84%,0 74%);transition:transform .75s var(--ease)}
+.btn::before{content:"";position:absolute;z-index:-1;left:-4%;right:-4%;top:-192%;height:190%;background:linear-gradient(100deg,#b98a3c,#ecd08c 45%,#c79a4b);clip-path:polygon(0 0,100% 0,100% 72%,95% 79%,89% 72%,82% 84%,76% 100%,69% 82%,60% 74%,52% 90%,45% 78%,36% 74%,29% 94%,22% 79%,13% 73%,7% 84%,0 74%);transition:transform .75s var(--ease)}
 .btn:hover::before{transform:translateY(84%)}
 .btn:hover{color:var(--ink)}
 .btn{transition:color .35s}
 
-/* pointer: a drop of paint */
+/* pointer: a light scatter of gold dust */
 .bead{width:0;height:0}
-.bead i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff9aa8 0 7%,#d42a4c 24%,var(--rasp) 68%);box-shadow:0 5px 12px rgba(18,10,8,.35);will-change:transform}
-.bead span{position:absolute;width:112px;margin:-56px;height:112px;border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:700;font-size:17px;line-height:1.1;background:var(--pist);color:var(--ink);transform:scale(0);transition:transform .5s var(--ease)}
+.bead span{position:absolute;width:112px;margin:-56px;height:112px;border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:600;font-size:17px;line-height:1.1;background:var(--onyx);color:var(--cream);box-shadow:inset 0 0 0 1px var(--gold);transform:scale(0);transition:transform .5s var(--ease)}
 .bead[data-on=talk] span{transform:none}
-.bead[data-on=near] i{width:46px;height:46px;margin:-23px}
 .bead[data-on=gone]{opacity:0}
+.dust{position:fixed;inset:0;width:100%;height:100%;z-index:151;pointer-events:none}
+.dusty,.dusty *{cursor:none!important}.dusty input:not([type=radio]){cursor:text!important}
 
-.top{position:fixed;inset:0 0 auto;z-index:60;height:86px;padding:0 var(--gut);display:flex;align-items:center;gap:32px;color:#fff;transition:color .5s,background .5s,height .5s var(--ease)}
+.top{position:fixed;inset:0 0 auto;z-index:60;height:86px;padding:0 var(--gut);display:flex;align-items:center;gap:32px;color:var(--cream);transition:color .5s,background .5s,height .5s var(--ease)}
 .top.light,.raw .top{color:var(--ink)}
 .top.bar{height:70px;background:var(--cream)}
 .logo{font-size:32px;font-weight:800;letter-spacing:-.05em;min-height:44px;display:flex;align-items:center;position:relative}
@@ -46,12 +47,12 @@ h2{font-size:clamp(46px,7vw,132px)}
 @media(max-width:820px){.top nav{display:none}.top .btn{margin-inline-start:auto}.top{height:70px}}
 
 /* canvas: a pencil sketch that the pointer paints in */
-.window{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--night);color:#fff;isolation:isolate}
+.window{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--night);color:var(--cream);isolation:isolate}
 .window>img,.window canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .window>img{object-position:42% 60%}
-.window .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,rgba(18,10,8,.93) 14%,rgba(18,10,8,.72) 40%,rgba(18,10,8,0) 78%);opacity:0;transition:opacity 1s}
+.window .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,rgba(15,13,12,.93) 14%,rgba(15,13,12,.72) 40%,rgba(15,13,12,0) 78%);opacity:0;transition:opacity 1s}
 .window .shine{position:absolute;inset:-20%;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.13) 44%,rgba(255,255,255,.04) 50%,transparent 50.4%,transparent 54%,rgba(255,255,255,.09) 55%,transparent 58%);opacity:0;transition:opacity 1s;will-change:transform}
-.window .shade::before{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(rgba(18,10,8,.75),transparent)}
+.window .shade::before{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(rgba(15,13,12,.75),transparent)}
 .clear .shade,.clear .shine{opacity:1}
 .wipe{position:absolute;inset:0;z-index:3;width:100%;touch-action:pan-y;display:flex;align-items:flex-end;padding:0 var(--gut) clamp(34px,7vh,72px);text-align:right;color:var(--ink);transition:opacity .4s,visibility .4s}
 .wipe span{font-size:clamp(23px,2.3vw,40px);font-weight:600;line-height:1.2;letter-spacing:-.02em}
@@ -63,25 +64,26 @@ h2{font-size:clamp(46px,7vw,132px)}
 .hero h1 i{display:block;font-style:normal;transform:translateY(120%)}
 .hero p{margin:24px 0 28px;max-width:25em}
 .late{opacity:0}
-@media(max-width:820px),(orientation:portrait){.hero{left:var(--gut);width:auto;bottom:30px}.hero h1{font-size:clamp(46px,13.6vw,88px)}.hero p{margin:14px 0 20px}.window>img{object-position:47% 60%}.window .shade{background:linear-gradient(0deg,rgba(18,10,8,.95) 32%,rgba(18,10,8,0) 66%)}}
+@media(max-width:820px),(orientation:portrait){.hero{left:var(--gut);width:auto;bottom:30px}.hero h1{font-size:clamp(46px,13.6vw,88px)}.hero p{margin:14px 0 20px}.window>img{object-position:47% 60%}.window .shade{background:linear-gradient(0deg,rgba(15,13,12,.95) 32%,rgba(15,13,12,0) 66%)}}
 
 /* glaze */
 .pourover{position:relative;height:340svh;background:var(--cream)}
+.sheet:not(.wet),.layers .pin,.pack{background:var(--cream) url(img/marble-cream.webp) 50%/cover}
 .pourover .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .sheet{position:absolute;inset:0;display:grid;align-content:start;padding:15vh var(--gut) 0}
-.sheet h2{font-size:min(13vw,21.5vh);line-height:.9;color:var(--rasp)}
-.sheet.wet{background:var(--rasp) url(img/cake.webp) 51% 73%/780% auto;will-change:clip-path;clip-path:inset(0 0 100% 0)}
-.sheet.wet::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(150,8,62,.3),rgba(120,6,50,.5))}
-.sheet.wet h2{position:relative;color:#fff}
-.pourover .facts{position:absolute;z-index:3;inset:auto var(--gut) clamp(34px,7vh,72px);display:flex;gap:clamp(24px,5vw,96px);color:#fff}
+.sheet h2{font-size:min(13vw,21.5vh);line-height:.9;color:var(--onyx)}
+.sheet.wet{background:var(--onyx) url(img/marble.webp) 51% 73%/max(125vw,190svh) auto;will-change:clip-path;clip-path:inset(0 0 100% 0)}
+.sheet.wet::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(15,13,12,.72) 8%,rgba(15,13,12,0) 62%),linear-gradient(180deg,rgba(15,13,12,0) 55%,rgba(15,13,12,.75))}
+.sheet.wet h2{position:relative;color:var(--cream)}
+.pourover .facts{position:absolute;z-index:3;inset:auto var(--gut) clamp(34px,7vh,72px);display:flex;gap:clamp(24px,5vw,96px);color:var(--cream)}
 .pourover .facts p{max-width:17em;opacity:0}
 .pourover .facts b{display:block;font-size:clamp(30px,3vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
-@media(max-width:820px){.sheet h2{font-size:18.4vw}.sheet.wet{background-size:auto 420%}.sheet{padding-top:110px}.pourover .facts{flex-direction:column;gap:14px}}
+@media(max-width:820px){.sheet h2{font-size:18.4vw}.sheet{padding-top:110px}.pourover .facts{flex-direction:column;gap:14px}}
 
 /* turntable */
-.case{position:relative;height:900svh;background:var(--night);color:#fff}
+.case{position:relative;height:900svh;background:var(--night);color:var(--cream)}
 .case .pin{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1700px;perspective-origin:50% 40%}
-.case .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(62% 58% at 45% 42%,#5a3328,transparent 76%)}
+.case .pin::before{content:"";position:absolute;inset:0;background:url(img/marble.webp) 50%/cover;opacity:.42}
 .drum{position:absolute;left:45%;top:43%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .drum figure{position:absolute;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) calc(var(--w)/-2);left:0;top:0;border-radius:3px;overflow:hidden;-webkit-box-reflect:below 10px linear-gradient(transparent 74%,rgba(0,0,0,.32));will-change:filter;background:var(--plum)}
 .drum img{width:100%;height:100%;object-fit:cover}
@@ -91,7 +93,7 @@ h2{font-size:clamp(46px,7vw,132px)}
 .tag h3{grid-column:1/8;font-size:clamp(40px,5.6vw,108px)}
 .tag p{grid-column:8/11;line-height:1.4}
 .tag div{grid-column:11/13;text-align:left;font-weight:800;font-size:clamp(28px,2.6vw,48px);line-height:1;letter-spacing:-.03em}
-.tag div small{display:block;font-size:17px;font-weight:600;letter-spacing:0;margin-top:10px;color:var(--pist)}
+.tag div small{display:block;font-size:17px;font-weight:600;letter-spacing:0;margin-top:10px;color:var(--gold)}
 @media(max-width:820px){.tag h3{grid-column:1/-1}.tag p{grid-column:1/9}.tag div{grid-column:9/13}.drum{left:50%;top:49%}.case h2{top:92px;font-size:9.4vw;max-width:none;left:var(--gut)}}
 
 /* anatomy: the design drawing of one cake */
@@ -101,41 +103,41 @@ h2{font-size:clamp(46px,7vw,132px)}
 .cakecut{position:absolute;left:0;top:50%;width:min(60vw,104svh);translate:0 -48%;mix-blend-mode:multiply}
 .cakecut img{width:100%;display:block;-webkit-mask:linear-gradient(90deg,#000 74%,transparent),linear-gradient(#000,#000);mask:linear-gradient(90deg,#000 84%,transparent 99%),linear-gradient(transparent,#000 12% 88%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .wires{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.wires path{fill:none;stroke:var(--ink);stroke-width:1.5}.wires circle{fill:var(--rasp);stroke:#fff;stroke-width:3}
+.wires path{fill:none;stroke:var(--ink);stroke-width:1.5}.wires circle{fill:var(--gold);stroke:var(--onyx);stroke-width:2}
 .layers ol{position:absolute;z-index:3;right:var(--gut);top:36%;width:min(25vw,430px);display:grid;gap:clamp(12px,2.3vh,26px)}
 .layers li{opacity:0;line-height:1.35;font-size:clamp(17px,1.2vw,20px)}
 .layers li b{display:block;font-size:clamp(21px,1.75vw,32px);font-weight:500;letter-spacing:-.03em}
 @media(max-width:820px),(orientation:portrait){.cakecut{width:min(116vw,64svh);left:-9vw;top:auto;bottom:7svh;translate:none}.layers h2{top:92px;font-size:13vw}.layers ol{top:calc(92px + 17vw);width:auto;left:var(--gut);display:block}.layers li{position:absolute;inset:0 0 auto}.layers li b{font-size:26px}}
 
 /* morning */
-.ten{position:relative;height:120svh;min-height:760px;overflow:hidden;color:#fff;background:var(--night)}
+.ten{position:relative;height:120svh;min-height:760px;overflow:hidden;color:var(--cream);background:var(--night)}
 .ten img{position:absolute;inset:-7%;width:114%;height:114%;max-width:none;object-fit:cover;will-change:transform}
-.ten::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,10,8,.88),rgba(18,10,8,0) 62%)}
+.ten::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,13,12,.88),rgba(15,13,12,0) 62%)}
 .ten div{position:absolute;z-index:2;inset:auto var(--gut) clamp(50px,9vh,110px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
 .ten h2{grid-column:1/10;font-size:clamp(48px,7.6vw,146px)}.ten p{grid-column:10/13}
 @media(max-width:820px){.ten h2,.ten p{grid-column:1/-1}}
 
 /* box */
-.pack{overflow-x:clip;background:var(--cream);padding:clamp(100px,11vw,200px) var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,4vw,70px) 24px;align-items:start}
+.pack{overflow-x:clip;padding:clamp(100px,11vw,200px) var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,4vw,70px) 24px;align-items:start}
 .pack header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:26px 60px}
 .pack h2{max-width:7.4em}
 .sizes{display:flex;gap:8px;border:0}
 .sizes label{cursor:pointer}.sizes input{position:absolute;opacity:0;width:1px;height:1px}
-.sizes span{display:grid;place-content:center;width:74px;height:74px;border-radius:18px;font-size:30px;font-weight:800;box-shadow:inset 0 0 0 2px rgba(31,21,18,.25);transition:background .3s,color .3s}
-.sizes span:hover{box-shadow:inset 0 0 0 2px var(--rasp)}.sizes :checked+span{background:var(--rasp);color:#fff;box-shadow:none}
-.sizes :focus-visible+span{outline:3px solid var(--rasp);outline-offset:4px}
+.sizes span{display:grid;place-content:center;width:74px;height:74px;border-radius:18px;font-size:30px;font-weight:800;box-shadow:inset 0 0 0 2px rgba(23,19,15,.25);transition:background .3s,color .3s}
+.sizes span:hover{box-shadow:inset 0 0 0 2px var(--onyx)}.sizes :checked+span{background:var(--onyx);color:var(--cream);box-shadow:none}
+.sizes :focus-visible+span{outline:3px solid var(--onyx);outline-offset:4px}
 .sweets{grid-column:1/7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
 .sweets button{text-align:center;line-height:1.2;font-weight:700;display:block}
 .sweets img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;margin-bottom:12px;transition:transform .8s var(--ease),box-shadow .4s}
-.sweets button:hover img{transform:translateY(-8px) rotate(8deg);box-shadow:0 18px 26px rgba(31,21,18,.25)}
+.sweets button:hover img{transform:translateY(-8px) rotate(8deg);box-shadow:0 18px 26px rgba(23,19,15,.25)}
 .sweets button:active img{transform:scale(.94)}
 .sweets small{display:block;font-size:16px;font-weight:400;color:var(--soft);margin-top:3px}
 .crate{grid-column:8/13;position:sticky;top:96px}
-.crate .bx{position:relative;aspect-ratio:1.12;background:#fff;border-radius:14px;padding:16px;box-shadow:0 34px 60px rgba(31,21,18,.2),inset 0 0 0 1px rgba(31,21,18,.1);perspective:1100px}
-.cells{display:grid;height:100%;gap:9px;grid-template-columns:repeat(var(--c),minmax(0,1fr));background:#f1e6de;padding:9px;border-radius:7px;box-shadow:inset 0 5px 14px rgba(31,21,18,.2)}
-.cells button{position:relative;border-radius:8px;background:#fbf6f1;box-shadow:inset 0 2px 6px rgba(31,21,18,.13);overflow:hidden}
+.crate .bx{position:relative;aspect-ratio:1.12;background:#fff;border-radius:14px;padding:16px;box-shadow:0 34px 60px rgba(23,19,15,.2),inset 0 0 0 1px rgba(23,19,15,.1);perspective:1100px}
+.cells{display:grid;height:100%;gap:9px;grid-template-columns:repeat(var(--c),minmax(0,1fr));background:#ebe2d0;padding:9px;border-radius:7px;box-shadow:inset 0 5px 14px rgba(23,19,15,.2)}
+.cells button{position:relative;border-radius:8px;background:#faf5ea;box-shadow:inset 0 2px 6px rgba(23,19,15,.13);overflow:hidden}
 .cells img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.flap{position:absolute;inset:0;border-radius:14px;background:#fff;display:grid;place-content:center;justify-items:center;text-align:center;color:var(--rasp);transform-origin:50% 0;transform:rotateX(112deg);opacity:0;transition:transform 1.1s var(--ease),opacity .25s;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(31,21,18,.12)}
+.flap{position:absolute;inset:0;border-radius:14px;background:#fff;display:grid;place-content:center;justify-items:center;text-align:center;color:var(--onyx);transform-origin:50% 0;transform:rotateX(112deg);opacity:0;transition:transform 1.1s var(--ease),opacity .25s;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(23,19,15,.12)}
 .flap b{font-size:clamp(50px,6vw,104px);font-weight:800;letter-spacing:-.06em;line-height:1}
 .full .flap{transform:none;opacity:1}
 .crate .row{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 14px;font-weight:700}
@@ -143,13 +145,13 @@ h2{font-size:clamp(46px,7vw,132px)}
 .crate form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .crate form>*:nth-child(3),.crate form .btn{grid-column:1/-1}
 .crate label{font-weight:700;font-size:17px}
-.crate form input{width:100%;min-height:52px;border:2px solid rgba(31,21,18,.24);border-radius:12px;background:#fff;padding:0 14px;font-size:18px}
-.crate form input:focus{border-color:var(--rasp)}
-.crate .err{color:#a30d40;font-weight:600}
+.crate form input{width:100%;min-height:52px;border:2px solid rgba(23,19,15,.24);border-radius:12px;background:#fff;padding:0 14px;font-size:18px}
+.crate form input:focus{border-color:var(--onyx)}
+.crate .err{color:#8a3b12;font-weight:600}
 .crate .undo{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
 .done h3{font-size:clamp(32px,3vw,54px);margin-bottom:12px}
 @media(max-width:900px){.sweets,.crate{grid-column:1/-1}.crate{position:relative;top:0}.sweets{grid-template-columns:repeat(3,minmax(0,1fr))}}
-footer{background:var(--rasp);color:#fff;padding:clamp(60px,7vw,120px) var(--gut) 38px;display:grid;gap:clamp(40px,5vw,90px)}
+footer{background:linear-gradient(rgba(15,13,12,.45),rgba(15,13,12,.45)),var(--onyx) url(img/marble.webp) 50% 30%/cover;color:var(--cream);padding:clamp(60px,7vw,120px) var(--gut) 38px;display:grid;gap:clamp(40px,5vw,90px)}
 footer h2{max-width:9em}
 footer div{display:flex;flex-wrap:wrap;gap:12px 44px;justify-content:space-between;font-size:16px;padding-inline-end:150px}
 footer a{text-decoration:underline;text-underline-offset:4px}
@@ -157,18 +159,18 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 
 /* offer: lift the lid */
 .gift{width:min(900px,94vw)}
-.gift .base{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:500px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 60px 110px rgba(10,0,10,.6);perspective:1900px;animation:up .9s var(--ease)}
+.gift .base{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:500px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 60px 110px rgba(0,0,0,.6);perspective:1900px;animation:up .9s var(--ease)}
 @keyframes up{from{transform:translateY(100px);opacity:0}}
-.gift .inside{position:relative;grid-column:2;border-radius:8px;background:url(img/gold.webp) 40% 60%/cover;box-shadow:inset 0 8px 24px rgba(31,21,18,.5)}
+.gift .inside{position:relative;grid-column:2;border-radius:8px;background:url(img/gold.webp) 40% 60%/cover;box-shadow:inset 0 8px 24px rgba(23,19,15,.5)}
 .gift .txt{grid-column:1;grid-row:1;padding:clamp(20px,3.6vw,46px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;color:var(--ink)}
 .gift h2{font-size:clamp(38px,4.7vw,66px)}
-.gift .lid{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#fff,#f3ebe6);display:grid;place-content:center;color:var(--rasp);transform-origin:50% 0;animation:lid 1.7s .8s cubic-bezier(.6,0,.2,1) both;pointer-events:none;backface-visibility:hidden;box-shadow:0 20px 50px rgba(31,21,18,.3);z-index:3}
-.gift .lid::before{content:"";position:absolute;inset:0 auto 0 22%;width:26px;background:var(--rasp)}
+.gift .lid{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#fff,#efe6d5);display:grid;place-content:center;color:var(--onyx);transform-origin:50% 0;animation:lid 1.7s .8s cubic-bezier(.6,0,.2,1) both;pointer-events:none;backface-visibility:hidden;box-shadow:0 20px 50px rgba(23,19,15,.3);z-index:3}
+.gift .lid::before{content:"";position:absolute;inset:0 auto 0 22%;width:30px;background:linear-gradient(100deg,#b98a3c,#ecd08c 45%,#c79a4b)}
 .gift .lid b{font-size:clamp(72px,12vw,170px);font-weight:800;letter-spacing:-.07em;line-height:1}
 @keyframes lid{0%,8%{transform:none}22%{transform:rotateX(7deg)}100%{transform:rotateX(128deg);visibility:hidden}}
 .gift .x{position:absolute;z-index:4;left:22px;top:22px;width:50px;height:50px;border-radius:14px;background:#fff;color:var(--ink);font-size:28px}
-.offer-tab{position:fixed;z-index:55;left:20px;bottom:20px;min-height:56px;padding:0 20px;border-radius:16px;background:#fff;color:var(--rasp);font-weight:800;font-size:18px;box-shadow:0 12px 30px rgba(31,21,18,.3);transition:transform .5s var(--ease),opacity .4s,visibility .4s}
-.offer-tab::before{content:"";position:absolute;inset:-9px 0 auto;height:20px;border-radius:10px 10px 4px 4px;background:var(--rasp);transform-origin:0 100%;transition:transform .5s var(--ease)}
+.offer-tab{position:fixed;z-index:55;left:20px;bottom:20px;min-height:56px;padding:0 20px;border-radius:16px;background:#fff;color:var(--onyx);font-weight:800;font-size:18px;box-shadow:0 12px 30px rgba(23,19,15,.3);transition:transform .5s var(--ease),opacity .4s,visibility .4s}
+.offer-tab::before{content:"";position:absolute;inset:-9px 0 auto;height:20px;border-radius:10px 10px 4px 4px;background:var(--gold);transform-origin:0 100%;transition:transform .5s var(--ease)}
 .offer-tab:hover::before{transform:rotate(-13deg) translateY(-5px)}
 .quiet .offer-tab{opacity:0;visibility:hidden}
 @media(max-width:640px){.gift .base{grid-template-columns:1fr;grid-template-rows:200px auto}.gift .inside{grid-column:1;grid-row:1}.gift .txt{grid-row:2}}
@@ -177,7 +179,7 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 </head>
 <body class="raw">
 <a class="skip" href="#pack">דלגו להזמנה</a>
-<div class="cursor bead" aria-hidden="true"><i></i><span data-label></span></div>
+<div class="cursor bead" aria-hidden="true"><span data-label></span></div>
 
 <header class="top" id="hdr">
   <a class="logo" href="#top" aria-label="DOLCE, לראש העמוד"><span lang="en" dir="ltr">DOLCE</span></a>
@@ -205,12 +207,12 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 </section>
 
 <section class="layers" id="layers" data-tone="light" aria-labelledby="lh">
-  <div class="pin"><h2 id="lh">העיצוב שבפנים</h2><div class="cakecut" id="cut"><img src="img/slice.webp" alt="פרוסת מוס פטל בשכבות מדויקות, מעוטרת בתות, בפרח ובעיטור שוקולד" loading="lazy"></div><svg class="wires" id="wires" aria-hidden="true"></svg>
-    <ol id="lab"><li><b>עיטור שוקולד</b>נמשך ביד ומתקשה לצורה</li><li><b>זיגוג תות</b>גימור מבריק בצבע אחיד</li><li><b>מוס פטל</b>מרקם קל בגוון ורוד עדין</li><li><b>קונפי יערות</b>קו כהה שמדגיש את השכבות</li><li><b>בסיס שקדים</b>שכבה דקה ופריכה</li></ol></div>
+  <div class="pin"><h2 id="lh">העיצוב שבפנים</h2><div class="cakecut" id="cut"><img src="img/slice.webp" alt="פרוסת מוס וניל ושוקולד בשכבות מדויקות, מעוטרת בתות, בפרח ובעיטור שוקולד" loading="lazy"></div><svg class="wires" id="wires" aria-hidden="true"></svg>
+    <ol id="lab"><li><b>עיטור שוקולד</b>נמשך ביד ומתקשה לצורה</li><li><b>זיגוג קקאו</b>גימור שחור ואחיד</li><li><b>מוס וניל</b>מרקם קל בגוון שמנת</li><li><b>קרם שוקולד</b>קו כהה שמדגיש את השכבות</li><li><b>בסיס שקדים</b>שכבה דקה ופריכה</li></ol></div>
 </section>
 
 <section class="ten" id="ten" data-tone="dark" aria-labelledby="th">
-  <img src="img/coral.webp" alt="קינוחים בצורת פרח בגוון אפרסק על צלחות קרמיקה כחולות" loading="lazy" id="tenimg">
+  <img src="img/studio.webp" alt="עוגות שוקולד מוארכות עם נשיקות קרם על רקע שחור" loading="lazy" id="tenimg">
   <div><h2 id="th">ביקור בסטודיו</h2><p>פגישת עיצוב וטעימות בתיאום מראש. ימים א׳ עד ה׳ 10:00 עד 19:00, יום שישי 8:00 עד 13:00.</p></div>
 </section>
 
@@ -297,7 +299,7 @@ else {
 const shine = $('#shine'), wimg = $('.window>img');
 gsap.ticker.add((time) => { if (scrollY > innerHeight) return; if (fog) fog(time); if (Kit.reduced) return; shine.style.transform = `translateX(${ptr.nx * -13}%)`; if (G.sweep >= 1) wimg.style.transform = `scale(1.05) translate(${ptr.nx * -0.9}%,${ptr.ny * -0.8 + (scrollY / innerHeight) * 9}%)`; });
 
-/* ——— Glaze runs over the page like paint ——— */
+/* ——— Black marble pours over the page like glaze ——— */
 const pourS = $('#pour'), wet = $('#wet'), facts = $$('.facts p'), runsN = innerWidth < 700 ? 7 : 13; let gp = 0;
 const lens = Array.from({ length: runsN }, (_, i) => 0.35 + 0.65 * Math.abs(Math.sin(i * 2.4 + 1)));
 gsap.ticker.add((time) => {
@@ -312,7 +314,7 @@ gsap.ticker.add((time) => {
 });
 
 /* ——— Turntable ——— */
-const cakes = [['swirl', 'ספירלה', 'עוגת וניל בציפוי קרם, בקו אחד רציף', 320, 'חלבי'], ['ruby', 'רובי', 'אקלר בזיגוג תות ונשיקות מרנג', 32, 'חלבי'], ['lemon', 'הדרים', 'טארט לימון עם פרוסות תפוז מיובשות', 260, 'חלבי'], ['praline', 'פרלין', 'שוקולד מריר וקרם אגוזי לוז', 38, 'פרווה'], ['meringue', 'גלים', 'רולדת מרנג לאירוע, בקישוט זהב', 680, 'פרווה'], ['rose', 'ורד', 'מקרון במילוי קרם ופטל טרי', 36, 'חלבי'], ['fig', 'תאנה', 'טארט תאנים אישי ורוטב פירות יער', 46, 'חלבי'], ['truffle', 'קקאו', 'טארט שוקולד וקצפת פרלין', 44, 'חלבי'], ['strata', 'שכבות', 'שוקולד וקרם אגוזים בשכבות דקות', 38, 'פרווה'], ['tower', 'מגדל', 'מקרונים בגוני קפה, קרמל ווניל', 120, 'חלבי']];
+const cakes = [['swirl', 'ספירלה', 'עוגת וניל בציפוי קרם, בקו אחד רציף', 320, 'חלבי'], ['cubes', 'זהב', 'קוביות שוקולד מריר ועלי זהב', 90, 'פרווה'], ['lemon', 'הדרים', 'טארט לימון עם פרוסות תפוז מיובשות', 260, 'חלבי'], ['praline', 'פרלין', 'שוקולד מריר וקרם אגוזי לוז', 38, 'פרווה'], ['meringue', 'גלים', 'רולדת מרנג לאירוע, בקישוט זהב', 680, 'פרווה'], ['caramel', 'קרמל', 'עוגת קרמל ברוטב טופי', 42, 'חלבי'], ['fig', 'תאנה', 'טארט תאנים אישי ורוטב פירות יער', 46, 'חלבי'], ['truffle', 'קקאו', 'טארט שוקולד וקצפת פרלין', 44, 'חלבי'], ['strata', 'שכבות', 'שוקולד וקרם אגוזים בשכבות דקות', 38, 'פרווה'], ['tower', 'מגדל', 'מקרונים בגוני קפה, קרמל ווניל', 120, 'חלבי']];
 const drum = $('#drum'), caseS = $('#case'), CN = cakes.length; let R = 0, ta = 0, sel = -1;
 cakes.forEach(([im, n]) => { const f = document.createElement('figure'); f.innerHTML = `<img src="img/${im}.webp" alt="${n}" loading="lazy">`; drum.append(f); }); const figs = $$('figure', drum);
 const cyl = () => { const tall = innerHeight > innerWidth, h = innerHeight * (tall ? 0.44 : 0.54), w = Math.min(h * 0.8, innerWidth * 0.68); drum.style.setProperty('--w', `${w}px`); drum.style.setProperty('--h', `${h}px`); R = (w / 2 / Math.tan(Math.PI / CN)) * 1.16; figs.forEach((f, i) => { f.style.transform = `rotateY(${(-i * 360) / CN}deg) translateZ(${R}px)`; }); }; cyl(); addEventListener('resize', cyl);
@@ -344,8 +346,8 @@ gsap.ticker.add(() => {
 const tenimg = $('#tenimg'); gsap.ticker.add(() => { const r = $('#ten').getBoundingClientRect(); if (Kit.reduced || r.top > innerHeight || r.bottom < 0) return; tenimg.style.transform = `translate(${ptr.nx * -2.6}%,${ptr.ny * -2 + (r.top / innerHeight) * -5}%)`; });
 
 /* ——— Box ——— */
-const bites = [['ruby', 'רובי', 24, '50% 52%'], ['rose', 'ורד', 24, '50% 62%'], ['peach', 'אפרסק', 22, '50% 50%'], ['praline', 'פרלין', 22, '50% 55%'], ['lemon', 'הדרים', 20, '50% 50%'], ['fig', 'תאנה', 26, '50% 50%'], ['truffle', 'קקאו', 24, '50% 50%'], ['tower', 'מקרון', 16, '50% 92%']];
-const DAIRY = new Set(['ruby', 'rose', 'peach', 'lemon', 'fig', 'truffle', 'tower']); let box = [];
+const bites = [['cubes', 'זהב', 18, '40% 60%'], ['caramel', 'קרמל', 24, '50% 50%'], ['peach', 'וניל', 22, '50% 50%'], ['praline', 'פרלין', 22, '50% 55%'], ['lemon', 'הדרים', 20, '50% 50%'], ['fig', 'תאנה', 26, '50% 50%'], ['truffle', 'קקאו', 24, '50% 50%'], ['tower', 'מקרון', 16, '50% 92%']];
+const DAIRY = new Set(['caramel', 'peach', 'lemon', 'fig', 'truffle', 'tower']); let box = [];
 $('#sweets').innerHTML = bites.map(([im, n, p, o], i) => `<button type="button" data-i="${i}" data-cur="למארז"><img src="img/${im}.webp" alt="" style="object-position:${o}" loading="lazy">${n}<small>${nis(p)}, ${DAIRY.has(im) ? 'חלבי' : 'פרווה'}</small></button>`).join('');
 const cells = $('#cells'), cap = () => +$('.sizes :checked').value;
 function fill(added) {
@@ -368,11 +370,25 @@ Kit.form($('#form'), (d) => { const x = $('#done'), day = new Date(`${d.d}T12:00
 
 /* ——— Header tone, headings, pointer, offer ——— */
 const hdr = $('#hdr'); $$('[data-tone]').forEach((s) => ScrollTrigger.create({ trigger: s, start: 'top 45px', end: 'bottom 45px', onToggle: (t) => { if (t.isActive) { hdr.classList.toggle('light', s.dataset.tone !== 'dark'); hdr.classList.toggle('bar', s.dataset.tone === 'bar'); } } }));
-ScrollTrigger.create({ trigger: '#pour', start: 'top top', end: 'bottom bottom', onUpdate: (s) => { if (s.isActive) hdr.classList.toggle('light', s.progress < 0.24); } });
+ScrollTrigger.create({ trigger: '#pour', start: 'top top', end: 'bottom bottom', onUpdate: (s) => { if (s.isActive || s.progress === 1) hdr.classList.toggle('light', s.progress < 0.24); } });
 ['#top', '#pour', '#case', '#layers', '#ten', '#pack'].forEach((x) => ScrollTrigger.create({ trigger: x, start: 'top 60%', end: 'bottom 60%', id: 'q', onToggle: () => document.body.classList.toggle('quiet', ScrollTrigger.getAll().some((t) => t.vars.id === 'q' && t.isActive)) }));
 if (scrollY < 10) document.body.classList.add('quiet');
 if (!Kit.reduced) $$('.ten h2,.pack h2,footer h2').forEach((h) => gsap.from(Kit.words(h), { yPercent: -112, duration: 1.1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%' } }));
-const bead = $('.bead i'); let ang = 0, px = 0, py = 0; gsap.ticker.add(() => { const vx = ptr.sx - px, vy = ptr.sy - py; px = ptr.sx; py = ptr.sy; if (ptr.v > 1) ang = Math.atan2(vy, vx); const s = Math.min(0.75, ptr.v * 0.022); bead.style.transform = `rotate(${ang}rad) scale(${1 + s},${1 - s * 0.55}) rotate(${-ang}rad)`; });
+/* gold dust: a tight scatter marks the pointer, grains fall off behind it */
+if (Kit.fine && !Kit.reduced && !Kit.embed) {
+  const cv = document.createElement('canvas'), k = cv.getContext('2d'), dlg = $('#offer'), hues = ['#8f6524', '#b98a3c', '#d9b25f', '#f3dc9a'], grains = []; cv.className = 'dust'; document.documentElement.classList.add('dusty'); document.body.append(cv);
+  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5, fit = () => { const q = Math.min(devicePixelRatio, 2); cv.width = innerWidth * q; cv.height = innerHeight * q; k.setTransform(q, 0, 0, q, 0, 0); }; fit(); addEventListener('resize', fit);
+  const core = Array.from({ length: 52 }, (_, i) => ({ a: i * 2.4, d: Math.abs(gauss()) * 17, s: 0.6 + Math.random() * 1.2, h: hues[i % 4], p: Math.random() * 6 })); let lx = ptr.x, ly = ptr.y, spread = 1;
+  gsap.ticker.add((t) => {
+    const host = dlg.open ? dlg : document.body; if (cv.parentNode !== host) host.append(cv, $('.bead'));
+    const { x, y } = ptr, dx = x - lx, dy = y - ly, far = Math.hypot(dx, dy), on = $('.bead').dataset.on; k.clearRect(0, 0, innerWidth, innerHeight); if (!ptr.seen || on === 'gone') { lx = x; ly = y; return; }
+    const n = Math.min(11, far / 4) + (Math.random() < 0.16 ? 1 : 0);
+    for (let i = 0; i < n && grains.length < 320; i++) { const f = Math.random(); grains.push({ x: lx + dx * f + gauss() * 8, y: ly + dy * f + gauss() * 8, vx: dx * 0.035 + gauss() * 0.45, vy: dy * 0.035 + gauss() * 0.4 - 0.1, s: 0.4 + Math.random() ** 2 * 1.5, h: hues[(Math.random() * 4) | 0], l: 1, d: 0.009 + Math.random() * 0.014, p: Math.random() * 6 }); }
+    lx = x; ly = y; spread = lerp(spread, on === 'near' ? 1.7 : 1, 0.12);
+    for (let i = grains.length - 1; i >= 0; i--) { const g = grains[i]; g.l -= g.d; if (g.l <= 0) { grains.splice(i, 1); continue; } g.vx *= 0.97; g.vy = g.vy * 0.97 + 0.02; g.x += g.vx; g.y += g.vy; k.globalAlpha = Math.min(1, g.l * 1.6) * (0.6 + 0.4 * Math.sin(t * 9 + g.p)); k.fillStyle = g.h; k.beginPath(); k.arc(g.x, g.y, g.s, 0, 7); k.fill(); }
+    if (on !== 'talk') core.forEach((c) => { const a = c.a + t * 0.25, d = c.d * spread + Math.sin(t * 1.4 + c.p) * 1.2; k.globalAlpha = 0.75 + 0.25 * Math.sin(t * 5 + c.p); k.fillStyle = c.h; k.beginPath(); k.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, c.s, 0, 7); k.fill(); });
+  });
+}
 Kit.cursor($('.bead')); Kit.magnet();
 Kit.offer({ id: 'dolce', dialog: $('#offer'), tab: $('#tab'), after: 0.82 });
 </script>
