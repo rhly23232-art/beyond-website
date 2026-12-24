@@ -22,7 +22,7 @@
 --h2:clamp(40px,5.4vw,76px);--ease:cubic-bezier(.22,1,.36,1);--grad:linear-gradient(135deg,#2ff7ea,#ffc35a 50%,#ff4f7b);--gradv:linear-gradient(180deg,#2ff7ea,#ffc35a 52%,#ff4f7b)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto;scroll-padding-top:90px;background:var(--bg);overflow-x:clip}
-body{cursor:url(img/cursor-bird.png) 2 6,auto;margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+body{cursor:url(img/cursor-bird.png) 30 7,auto;margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:"Secular One",Heebo,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:var(--h2);line-height:1.04;letter-spacing:-.005em}
@@ -284,7 +284,7 @@ html.rd-open{overflow:hidden}
 /* songbird cursor, a little note over anything clickable (fine pointers only) */
 @media(pointer:fine){a,button,[role=button],label,summary,.art-in,.svk,.q,.pl-stage{cursor:url(img/cursor-note.png) 8 4,pointer!important}input,textarea{cursor:text!important}}
 /* logo bird */
-.brand .bird{width:52px;height:auto;flex:none;filter:drop-shadow(0 0 10px rgba(47,247,234,.35))}
+.brand .bird{width:62px;height:auto;flex:none;filter:drop-shadow(0 0 10px rgba(47,247,234,.35))}
 .hero .logo-bg{position:absolute;left:50%;top:50%;width:min(62vw,620px);transform:translate(-50%,-56%);opacity:.075;pointer-events:none;filter:blur(.3px) drop-shadow(0 0 40px rgba(47,247,234,.4));z-index:0}
 .fbird{display:block;width:clamp(70px,8vw,120px);margin:0 auto 6px;filter:drop-shadow(0 0 18px rgba(47,247,234,.35))}
 .hero h1 .sub{display:block;font-size:.42em;line-height:1.4;margin-top:.5em;color:var(--soft);font-family:Heebo,sans-serif;font-weight:400}
@@ -473,7 +473,7 @@ textarea{min-height:110px;resize:vertical}
 body.playing{padding-bottom:120px}
 
 footer{position:relative;color:var(--soft);padding:20px max(5vw,16px) 36px;font-size:15px;overflow:hidden}
-.fbig{display:block;width:min(92vw,1300px);margin:0 auto 28px;direction:ltr;overflow:visible}.fbig text{font:600 150px Rubik,sans-serif;letter-spacing:.06em}
+.fbig{display:block;width:min(92vw,1300px);margin:0 auto 28px;direction:ltr;overflow:visible}.fbig text{font:600 150px Rubik,sans-serif;letter-spacing:.01em}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;border-top:1px solid var(--line);padding-top:24px}
 footer .wrap>div{display:grid;gap:4px}
 @media(min-width:1280px){footer{padding-bottom:110px;font-size:13.5px}footer .wrap{max-width:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:28px;white-space:nowrap}footer .wrap>div,.fc{display:flex!important;align-items:center;gap:12px}footer .wrap nav.fl{flex-wrap:nowrap!important;gap:14px!important}footer .wrap>div>span::before{content:'·';margin-inline-end:14px;opacity:.5}footer .wrap>div>b+span::before{content:none}}
@@ -746,7 +746,7 @@ body.playing .fpill{bottom:136px}
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="site" id="nav">
   <div class="bar">
-    <a class="brand" href="#top" aria-label="רבקי כץ – לראש העמוד"><img class="bird" src="img/bird.svg" alt="" width="52" height="37"><span><b class="gt">RIVKI KATZ</b><small>רבקי כץ – הפקות אולפן</small></span></a>
+    <a class="brand" href="#top" aria-label="רבקי כץ – לראש העמוד"><img class="bird" src="img/bird.svg" alt="" width="54" height="38"><span><b class="gt">RIVKI KATZ</b><small>רבקי כץ – הפקות אולפן</small></span></a>
     <nav class="links" aria-label="ניווט ראשי"><a href="#about">מאחורי הצלילים</a><a href="#services">ההפקה שלך מתחילה כאן:)</a><a href="#reviews">מה שלקוחות מזמרים עלינו</a><a href="#portfolio">אז איך זה נשמע?</a><a href="#articles">סודות מהאולפן</a><a href="#contact">להשתמע:)</a></nav>
     <a class="btn main mag" href="#contact">לתיאום הקלטה</a>
     <button class="burger" id="burger" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
