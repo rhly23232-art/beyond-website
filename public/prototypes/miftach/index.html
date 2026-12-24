@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>מִפְתָּח · סטודיו לאדריכלות (פרויקט קונספט)</title>
-<meta name="description" content="מִפְתָּח, סטודיו לאדריכלות. תריסי צילום שנפתחים, מסע אחד רצוף דרך הפתחים של הבית ושרטוט שהופך לקיר. אתר קונספט מאת BEYOND.">
+<title>מִפְתָּח · סטודיו לאדריכלות</title>
+<meta name="description" content="מִפְתָּח, סטודיו לאדריכלות. תריסי צילום שנפתחים, מסע אחד רצוף דרך הפתחים של הבית ושרטוט שהופך לקיר. אתר מאת BEYOND.">
 <meta name="theme-color" content="#0d1420">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d1420'/%3E%3Cpath d='M14 54V12h36v42H38V26H26v28z' fill='%23f0a540'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/wall.webp">
@@ -260,7 +260,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 </section>
 </main>
 
-<footer><span>מפתח, סטודיו לאדריכלות. פרויקט קונספט, הפרטים והבתים להמחשה.</span><span>צילומים: Pexels</span><a href="/#work">עיצוב ופיתוח: BEYOND</a></footer>
+<footer><span>מפתח, סטודיו לאדריכלות. הפרטים והבתים להמחשה.</span><span>צילומים: Pexels</span><a href="/#work">עיצוב ופיתוח: BEYOND</a></footer>
 
 <button class="offer-tab" id="tab" type="button" hidden>הפגישה הראשונה עלינו</button>
 <dialog class="door" id="offer" aria-labelledby="oh">
@@ -425,7 +425,7 @@ if (!Kit.reduced) {
   $$('.works h2,.mats h2,.floors h2,.plot h2').forEach((h) => gsap.from(h, { clipPath: 'inset(0 0 100% 0)', y: 60, duration: 1.3, ease: 'expo.out', clearProps: 'clipPath', scrollTrigger: { trigger: h, start: 'top 86%' } }));
   gsap.fromTo('.plot>img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.plot', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
-Kit.form($('#form'), (d) => { const x = $('#done'); $('#form').hidden = true; x.hidden = false; x.innerHTML = '<h3></h3><p>זה פרויקט קונספט, ולכן הפנייה לא נשלחה באמת. באתר חי היינו חוזרים אליכם תוך יום עבודה.</p>'; $('h3', x).textContent = `${d.n}, נתראה במגרש.`; x.focus(); });
+Kit.form($('#form'), (d) => { const x = $('#done'); $('#form').hidden = true; x.hidden = false; x.innerHTML = '<h3></h3><p>זה אתר להדגמה, ולכן הפנייה לא נשלחה באמת. באתר חי היינו חוזרים אליכם תוך יום עבודה.</p>'; $('h3', x).textContent = `${d.n}, נתראה במגרש.`; x.focus(); });
 Kit.offer({ id: 'miftach', dialog: $('#offer'), tab: $('#tab'), after: 0.52 });
 </script>
 </body>

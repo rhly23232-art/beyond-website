@@ -2,7 +2,7 @@
  * Selected Work — project data model.
  *
  * The published projects are self-initiated CONCEPT projects (marked
- * `concept: true`; the portfolio panels show no label). No clients, results or
+ * `concept: true`; no label is shown on the site). No clients, results or
  * testimonials are invented: `result` is left empty on purpose.
  *
  * IMPORTANT: no projects, clients, results or testimonials are invented here.

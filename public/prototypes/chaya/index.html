@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>חיה קירשנבוים · קורסי תפירה וסריגה</title>
-<meta name="description" content="חיה קירשנבוים, קורסי תפירה וסריגה. אתר קונספט שבו כל תמונה נסרגת ונפרמת בתנועת העכבר ובגלילה.">
+<meta name="description" content="חיה קירשנבוים, קורסי תפירה וסריגה. אתר שבו כל תמונה נסרגת ונפרמת בתנועת העכבר ובגלילה.">
 <style>
 @font-face{font-family:"Varela Round";src:url(../fonts/varela-round-hebrew-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Varela Round";src:url(../fonts/varela-round-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -108,11 +108,10 @@ footer{margin-top:80px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 30px;j
 #yarn{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 .ball-on,.ball-on a,.ball-on button,.ball-on summary{cursor:none}
 .ball-on form,.ball-on form button{cursor:auto}
-.tag{position:fixed;bottom:12px;left:12px;z-index:50;background:var(--berry);color:var(--cream);font-size:13px;padding:4px 12px;border-radius:14px}
-.embed .tag{display:none}
+
 @media(max-width:820px){
  body{font-size:17px}
- .tag{display:none}header .logo{font-size:20px}header .btn{padding:6px 16px;font-size:16px}header nav{display:none}header .in{height:66px}
+ header .logo{font-size:20px}header .btn{padding:6px 16px;font-size:16px}header nav{display:none}header .in{height:66px}
  .hero .hint{display:none}.hero .label{left:18px;right:18px;width:auto;padding:22px 26px}.hero .label h1{font-size:24px}
  .syl .tw,.intro .in,.care .in,.faq .in,.contact .in{grid-template-columns:1fr}
  .intro svg{width:190%;margin-inline:-45%}
@@ -204,10 +203,9 @@ footer{margin-top:80px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 30px;j
 <section class="contact" id="contact"><div class="in">
   <div><h2>מתחילים בקצה של חוט</h2><p style="margin-top:18px;max-width:28em">השאירו פרטים, ואחזור אליכן במייל עם המקומות הפנויים ועם רשימת הצבעים של הערכה.</p><a class="mail" href="mailto:chaya@kirshenbaum.example" dir="ltr">chaya@kirshenbaum.example</a></div>
   <form class="label" id="f" novalidate><label>השם שלך<input name="n" autocomplete="name"></label><label>אימייל לחזרה<input name="e" type="email" dir="ltr" autocomplete="email"></label><label>איזה מסלול?<select name="a"><option>סריגה</option><option>תפירה</option><option>המשולב</option><option>עוד לא החלטתי</option></select></label><button class="btn">שליחת הרשמה</button><p id="ok" role="status"></p></form>
-</div><div class="in"><footer><span>חיה קירשנבוים, קורסי תפירה וסריגה</span><span>אתר קונספט בעיצוב ובפיתוח BEYOND</span></footer></div></section>
+</div><div class="in"><footer><span>חיה קירשנבוים, קורסי תפירה וסריגה</span><span>עיצוב ופיתוח: BEYOND</span></footer></div></section>
 </main>
 <canvas id="yarn" aria-hidden="true"></canvas>
-<span class="tag">פרויקט קונספט · BEYOND</span>
 <script>
 {
 const Q=new URLSearchParams(location.search),EMBED=Q.has('embed'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -345,7 +343,7 @@ function tick(t){
  hero.draw(t);scarf.draw(t);for(const k of tiles)k.draw(t);if(seen)ball();requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 
-$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('ok');if(!f.n.value.trim())return ok.textContent='חסר שם, כדי שאדע אל מי לחזור.',f.n.focus();if(!/^\S+@\S+\.\S+$/.test(f.e.value))return ok.textContent='כתובת המייל לא שלמה. בדקו שיש בה @ ונקודה.',f.e.focus();ok.textContent='תודה, '+f.n.value.trim()+'. זה אתר קונספט, ולכן ההרשמה לא נשלחה באמת.'});
+$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('ok');if(!f.n.value.trim())return ok.textContent='חסר שם, כדי שאדע אל מי לחזור.',f.n.focus();if(!/^\S+@\S+\.\S+$/.test(f.e.value))return ok.textContent='כתובת המייל לא שלמה. בדקו שיש בה @ ונקודה.',f.e.focus();ok.textContent='תודה, '+f.n.value.trim()+'. זה אתר להדגמה, ולכן ההרשמה לא נשלחה באמת.'});
 const at=Q.get('at');if(at&&$(at))setTimeout(()=>$(at).scrollIntoView(),200);
 }
 </script>

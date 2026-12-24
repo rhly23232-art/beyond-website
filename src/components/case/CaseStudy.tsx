@@ -102,7 +102,6 @@ export function CaseStudy({ c }: { c: CaseData }) {
               </Link>
               <p className={styles.heroKicker}>
                 <span className="en">Case Study {c.index} / 0{cases.length}</span>
-                <span className={styles.conceptBadge}>פרויקט קונספט</span>
               </p>
               <h1 id="case-title" className={styles.heroTitle}>
                 {c.name}

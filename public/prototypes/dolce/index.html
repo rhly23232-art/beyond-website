@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DOLCE · קונדיטוריה מעוצבת (פרויקט קונספט)</title>
-<meta name="description" content="DOLCE, קונדיטוריה מעוצבת. עוגות בעבודת יד, מהסקיצה ועד ההגשה. אתר קונספט מאת BEYOND.">
+<title>DOLCE · קונדיטוריה מעוצבת</title>
+<meta name="description" content="DOLCE, קונדיטוריה מעוצבת. עוגות בעבודת יד, מהסקיצה ועד ההגשה. אתר מאת BEYOND.">
 <meta name="theme-color" content="#0f0d0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23faf3ee'/%3E%3Cpath d='M8 12h48v20c0 5-7 5-7 0v-3c0-5-7-5-7 0v18c0 6-8 6-8 0V32c0-5-7-5-7 0v6c0 5-7 5-7 0v-8c0-5-6-5-6 0v3c0 5-6 5-6 0z' fill='%23b5144f'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/hero.webp">
@@ -225,7 +225,7 @@ footer a{text-decoration:underline;text-underline-offset:4px}
     <div class="done" id="done" hidden tabindex="-1"></div></div>
 </section>
 </main>
-<footer><h2>נשמח לעצב איתכם את העוגה הבאה.</h2><div><span>DOLCE, פרויקט קונספט. העוגות והמחירים להמחשה.</span><span>צילומים: Pexels</span><a href="/#work">עיצוב ופיתוח: BEYOND</a></div></footer>
+<footer><h2>נשמח לעצב איתכם את העוגה הבאה.</h2><div><span>DOLCE. העוגות והמחירים להמחשה.</span><span>צילומים: Pexels</span><a href="/#work">עיצוב ופיתוח: BEYOND</a></div></footer>
 
 <button class="offer-tab" id="tab" type="button" hidden>שישה במחיר ארבעה</button>
 <dialog class="gift" id="offer" aria-labelledby="oh"><div class="base"><div class="txt"><h2 id="oh">שישה קינוחים במחיר ארבעה.</h2><p>מארז היכרות להזמנה ראשונה, בכל הטעמים. עד סוף החודש.</p><a class="btn" href="#pack" data-close id="take">להרכבת המארז</a></div><div class="inside" role="img" aria-label="קוביות שוקולד מעוטרות בעלי זהב"></div><div class="lid" aria-hidden="true"><b lang="en" dir="ltr">DOLCE</b></div><button class="x" type="button" data-close aria-label="סגירה">×</button></div></dialog>
@@ -366,7 +366,7 @@ $$('.sizes input').forEach((i) => i.addEventListener('change', () => fill()));
 $('#take').addEventListener('click', () => { $('.sizes [value="6"]').checked = true; fill(); });
 const date = $('#d'); date.min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
 date.addEventListener('change', () => { if (date.value && new Date(`${date.value}T12:00`).getDay() === 6) { date.dataset.need = 'הסטודיו סגור בשבת. נא לבחור יום אחר'; date.value = ''; date.dispatchEvent(new Event('blur')); date.setAttribute('aria-invalid', 'true'); date.dispatchEvent(new Event('blur')); } else date.dataset.need = 'נא לבחור יום איסוף'; });
-Kit.form($('#form'), (d) => { const x = $('#done'), day = new Date(`${d.d}T12:00`).toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' }); $('#form').hidden = true; x.hidden = false; x.innerHTML = '<h3></h3><p></p>'; $('h3', x).textContent = `תודה, ${d.n}.`; $('p', x).textContent = `${day}. זהו פרויקט קונספט, ולכן ההזמנה לא נשלחה. באתר פעיל תתקבל כאן הודעת אישור.`; x.focus(); });
+Kit.form($('#form'), (d) => { const x = $('#done'), day = new Date(`${d.d}T12:00`).toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' }); $('#form').hidden = true; x.hidden = false; x.innerHTML = '<h3></h3><p></p>'; $('h3', x).textContent = `תודה, ${d.n}.`; $('p', x).textContent = `${day}. זהו אתר להדגמה, ולכן ההזמנה לא נשלחה. באתר פעיל תתקבל כאן הודעת אישור.`; x.focus(); });
 
 /* ——— Header tone, headings, pointer, offer ——— */
 const hdr = $('#hdr'), tones = $$('[data-tone]');
