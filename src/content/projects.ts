@@ -168,6 +168,29 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'fine-gold',
+    status: 'published',
+    concept: true,
+    name: 'FINE GOLD',
+    sector: 'חנות ואתר תדמית · תכשיטי זהב',
+    summary:
+      'חנות ואתר תדמית לתכשיטי זהב, שבנויים על אמון ושקיפות. הטבעת נחשפת רק היכן שהעכבר מאיר, הקולקציה מוצגת כסדרה אחידה, ומחשבון ההתאמה מפריד בין מחיר הזהב לעבודה ומציג את החריטה על התכשיט עוד לפני הרכישה.',
+    url: '/prototypes/fine-gold/index.html',
+    disciplines: ['Luxury', 'E-commerce', 'Creative Dev', 'UI'],
+    challenge:
+      'תכשיט זהב הוא רכישה שמבוססת על אמון. רוב האתרים מציגים תמונה ומחיר, בלי להסביר על מה משלמים ומה ההבדל בין 14 ל־21 קראט.',
+    solution:
+      'כניסה שבה העכבר הוא מקור האור, צלילה דרך הטבעת אל הקולקציה, זכוכית מגדלת של צורף, מחשבון שמפריד בין מחיר הזהב לעלות העבודה, והדמיה של חריטה אישית על הטבעת.',
+    thinking:
+      'הכותרות והכפתורים גזורים מצילום של זהב אמיתי, וכל תכשיטי הקולקציה נוצרו בתלת־ממד באותה תאורה ועל אותו רקע, לסדרה אחת עקבית. האור נשאר בידי המבקר לאורך כל האתר, כי זהב נחשף רק כשמאירים עליו.',
+    layout: 'split',
+    accent: 'brass',
+    media: {
+      cover: { embed: '/prototypes/fine-gold/index.html?embed=1', title: 'FINE GOLD: המסך הראשון' },
+      desktop: { embed: '/prototypes/fine-gold/index.html?embed=1&at=sum', title: 'FINE GOLD: מחשבון המחיר' },
+    },
+  },
+  {
     slug: 'rivki',
     status: 'published',
     name: 'רבקי כץ',
@@ -233,29 +256,6 @@ export const projects: Project[] = [
     media: {
       desktop: { embed: '/prototypes/miftach/index.html?embed=1', title: 'מפתח: האתר' },
       mobile: { embed: '/prototypes/miftach/index.html?embed=1', title: 'מפתח במובייל' },
-    },
-  },
-  {
-    slug: 'fine-gold',
-    status: 'published',
-    concept: true,
-    name: 'FINE GOLD',
-    sector: 'חנות ואתר תדמית · תכשיטי זהב',
-    summary:
-      'חנות ואתר תדמית לתכשיטי זהב, שבנויים על אמון ושקיפות. הטבעת נחשפת רק היכן שהעכבר מאיר, הקולקציה מוצגת כסדרה אחידה, ומחשבון ההתאמה מפריד בין מחיר הזהב לעבודה ומציג את החריטה על התכשיט עוד לפני הרכישה.',
-    url: '/prototypes/fine-gold/index.html',
-    disciplines: ['Luxury', 'E-commerce', 'Creative Dev', 'UI'],
-    challenge:
-      'תכשיט זהב הוא רכישה שמבוססת על אמון. רוב האתרים מציגים תמונה ומחיר, בלי להסביר על מה משלמים ומה ההבדל בין 14 ל־21 קראט.',
-    solution:
-      'כניסה שבה העכבר הוא מקור האור, צלילה דרך הטבעת אל הקולקציה, זכוכית מגדלת של צורף, מחשבון שמפריד בין מחיר הזהב לעלות העבודה, והדמיה של חריטה אישית על הטבעת.',
-    thinking:
-      'הכותרות והכפתורים גזורים מצילום של זהב אמיתי, וכל תכשיטי הקולקציה נוצרו בתלת־ממד באותה תאורה ועל אותו רקע, לסדרה אחת עקבית. האור נשאר בידי המבקר לאורך כל האתר, כי זהב נחשף רק כשמאירים עליו.',
-    layout: 'split',
-    accent: 'brass',
-    media: {
-      cover: { embed: '/prototypes/fine-gold/index.html?embed=1', title: 'FINE GOLD: המסך הראשון' },
-      desktop: { embed: '/prototypes/fine-gold/index.html?embed=1&at=sum', title: 'FINE GOLD: מחשבון המחיר' },
     },
   },
   {
